@@ -94,8 +94,10 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(
 
     const goTo = (index: number) => scrollToOffset(offsetOf(index));
 
-    const showIndicators = indicators && slides.length > 1;
-    const together = buttons && showIndicators && buttonsPosition === indicatorsPosition;
+    const scrollable = !(edges.start && edges.end);
+    const showButtons = buttons && scrollable;
+    const showIndicators = indicators && slides.length > 1 && scrollable;
+    const together = showButtons && showIndicators && buttonsPosition === indicatorsPosition;
 
     const button = (direction: 1 | -1) => (
       <Button
@@ -181,7 +183,7 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(
             </div>
           ))}
         </div>
-        {(buttons || showIndicators) && (
+        {(showButtons || showIndicators) && (
           <div className={carouselControlsStyles}>
             {together ? (
               <div className={carouselSlotStyles({ position: buttonsPosition })}>
@@ -191,7 +193,7 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(
               </div>
             ) : (
               <>
-                {buttons && (
+                {showButtons && (
                   <div className={carouselSlotStyles({ position: buttonsPosition })}>
                     {button(-1)}
                     {button(1)}

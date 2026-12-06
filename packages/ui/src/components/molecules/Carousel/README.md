@@ -33,6 +33,7 @@ import { Carousel, Showcase } from '@inzumer/ui-library';
   a gallery; screen readers hear `slideLabel` for the current slide
 - `indicatorsPosition`, `buttonsPosition` — `start`, `center` (default) or `end`; when both share a side they go together (previous · indicators · next), otherwise each sits on its side of the same row
 - `buttons` — show the previous/next buttons (default `true`); without them people scroll or use the indicators
+- Buttons and indicators only appear while the cards overflow the track: when every card fits (for example in a wide grid layout) the carousel shows just the cards
 - `indicatorsLabel`, `goToLabel(index, total)` — names of the indicators group and of each
   indicator (`"Go to slide 3"` by default: translate it)
 - `slideLabel(index, total)` — name of each slide, `"1 / 5"` by default

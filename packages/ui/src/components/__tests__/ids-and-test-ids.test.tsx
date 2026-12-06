@@ -22,7 +22,7 @@ import {
 } from '@components';
 import { render, screen } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 /** Every interactive element: the id it is given, and the same value as its data-testid. */
 const expectIds = (element: HTMLElement, id: string) => {
@@ -31,6 +31,10 @@ const expectIds = (element: HTMLElement, id: string) => {
 };
 
 describe('ids and test ids', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it('mirrors the id of the atoms into data-testid', () => {
     expect.hasAssertions();
     render(
@@ -80,6 +84,7 @@ describe('ids and test ids', () => {
 
   it('gives ids to the elements molecules render themselves', async () => {
     expect.hasAssertions();
+    vi.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockReturnValue(600);
     render(
       <>
         <Accordion summary="More" summaryId="faq-button-more">
