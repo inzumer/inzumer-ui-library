@@ -63,4 +63,83 @@ describe('Navbar', () => {
 
     expect(trigger).toHaveAttribute('aria-expanded', 'false');
   });
+
+  it('should open a group of links below its button and close it', () => {
+    render(
+      <Navbar
+        links={[
+          ...links,
+          {
+            id: 'nav-mas',
+            track: 'home.nav.button.mas',
+            label: 'Más',
+            items: [
+              { id: 'nav-mas-profesionales', href: '/professionals', label: 'Profesionales' },
+              { href: '/help', label: 'Ayuda', current: true },
+            ],
+          },
+        ]}
+      />,
+    );
+    const more = screen.getByRole('button', { name: 'Más' });
+    const panel = document.getElementById(more.getAttribute('aria-controls') ?? '');
+
+    expect(more).toHaveAttribute('aria-expanded', 'false');
+    expect(more).toHaveAttribute('data-track', 'home.nav.button.mas');
+    expect(panel).not.toBeVisible();
+
+    fireEvent.click(more);
+
+    expect(more).toHaveAttribute('aria-expanded', 'true');
+    expect(panel).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Ayuda' })).toHaveAttribute('aria-current', 'page');
+
+    fireEvent.click(screen.getByRole('link', { name: 'Profesionales' }));
+
+    expect(more).toHaveAttribute('aria-expanded', 'false');
+
+    fireEvent.click(more);
+    fireEvent.click(more);
+
+    expect(more).toHaveAttribute('aria-expanded', 'false');
+
+    fireEvent.click(more);
+    screen.getByRole('link', { name: 'Ayuda' }).focus();
+    fireEvent.keyDown(screen.getByRole('link', { name: 'Ayuda' }), { key: 'Escape' });
+
+    expect(more).toHaveAttribute('aria-expanded', 'false');
+    expect(more).toHaveFocus();
+
+    fireEvent.click(more);
+    fireEvent.pointerDown(document.body);
+
+    expect(more).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('should list a group under its label in the small-screen menu', () => {
+    render(
+      <Navbar
+        links={[
+          {
+            id: 'nav-mas',
+            label: 'Más de Notedoc',
+            items: [
+              { id: 'nav-mas-ayuda', track: 'home.nav.link.ayuda', href: '/help', label: 'Ayuda' },
+            ],
+          },
+        ]}
+        menu={{ label: 'Abrir menú', closeLabel: 'Cerrar menú' }}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir menú' }));
+
+    const menu = screen.getByRole('dialog');
+
+    expect(menu).toHaveTextContent('Más de Notedoc');
+    expect(menu.querySelector('#nav-mas-ayuda-menu')).toHaveAttribute(
+      'data-track',
+      'home.nav.link.ayuda',
+    );
+  });
 });

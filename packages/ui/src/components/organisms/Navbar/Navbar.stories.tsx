@@ -44,3 +44,23 @@ export const WithMenu: Story = {
   },
   parameters: { viewport: { defaultViewport: 'mobile1' } },
 };
+
+export const WithGroup: Story = {
+  args: {
+    align: 'center',
+    links: [
+      { href: '#learn', label: 'Aprender' },
+      { href: '#recipes', label: 'Recetas' },
+      {
+        id: 'nav-mas',
+        label: 'Más',
+        items: [
+          { id: 'nav-mas-blog', href: '#blog', label: 'Blog' },
+          { id: 'nav-mas-ayuda', href: '#help', label: 'Ayuda' },
+          { id: 'nav-mas-contacto', href: '#contact', label: 'Contacto' },
+        ],
+      },
+    ],
+    menu: { label: 'Abrir menú', closeLabel: 'Cerrar menú', id: 'nav-menu' },
+  },
+};
