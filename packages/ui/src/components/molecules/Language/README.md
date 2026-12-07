@@ -26,6 +26,21 @@ const [value, setValue] = useState('es');
 - No i18n library wiring included — call your i18n library's language-change function from
   `onChange` yourself
 - `options[].id` — stable id (and `data-testid`) for each option, e.g. analytics click triggers
+- `options[].href` — renders that option as a link (`<a href hreflang>`) so the switch works on
+  static sites without passing a function: clicking or pressing Enter opens the page, Arrow keys only
+  move focus, and `onChange` becomes optional
+
+```astro
+<Language
+  client:idle
+  aria-label="Idioma"
+  value="es"
+  options={[
+    { value: 'es', label: 'ES', href: '/' },
+    { value: 'en', label: 'EN', href: '/en' },
+  ]}
+/>
+```
 
 ## Accessibility
 
