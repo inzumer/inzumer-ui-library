@@ -117,15 +117,57 @@ describe('Language', () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 
-  it('should render a decorative sliding indicator behind the selected option', () => {
-    const { container } = render(<Language options={options} value="es" onChange={vi.fn()} />);
-    const indicator = container.querySelector('[aria-hidden="true"]');
-    expect(indicator).toBeInTheDocument();
-    expect(indicator).toHaveClass('transition-[transform,width,height]');
+  it('should paint the selected option itself so it reads before hydration', () => {
+    render(<Language options={options} value="en" onChange={vi.fn()} />);
+    expect(screen.getByRole('radio', { name: 'EN' })).toHaveClass('bg-(--btn-primary-bg)');
+    expect(screen.getByRole('radio', { name: 'ES' })).not.toHaveClass('bg-(--btn-primary-bg)');
   });
 
   it('should apply a custom className alongside its own classes', () => {
     render(<Language options={options} value="es" onChange={vi.fn()} className="custom-class" />);
-    expect(screen.getByRole('radiogroup')).toHaveClass('custom-class', 'relative');
+    expect(screen.getByRole('radiogroup')).toHaveClass('custom-class', 'inline-flex');
+  });
+
+  describe('with links', () => {
+    const links = [
+      { value: 'es', label: 'ES', href: '/' },
+      { value: 'en', label: 'EN', href: '/en', id: 'nav-idioma-en' },
+      { value: 'it', label: 'IT', href: '/it' },
+    ];
+
+    it('should render each option as a link to its page', () => {
+      render(<Language aria-label="Idioma" options={links} value="es" />);
+
+      const english = screen.getByRole('radio', { name: 'EN' });
+
+      expect(english.tagName).toBe('A');
+      expect(english).toHaveAttribute('href', '/en');
+      expect(english).toHaveAttribute('hreflang', 'en');
+      expect(english).toHaveAttribute('data-testid', 'nav-idioma-en');
+      expect(screen.getByRole('radio', { name: 'ES' })).toHaveAttribute('aria-checked', 'true');
+    });
+
+    it('should move focus with the arrow keys without leaving the page', async () => {
+      const user = userEvent.setup();
+      const onChange = vi.fn();
+      render(<Language options={links} value="es" onChange={onChange} />);
+
+      await user.tab();
+      await user.keyboard('{ArrowRight}');
+      expect(screen.getByRole('radio', { name: 'EN' })).toHaveFocus();
+      await user.keyboard('{ArrowRight}');
+      expect(screen.getByRole('radio', { name: 'IT' })).toHaveFocus();
+      expect(onChange).not.toHaveBeenCalled();
+    });
+
+    it('should work without onChange', async () => {
+      const user = userEvent.setup();
+      render(<Language options={options} value="es" />);
+
+      await user.click(screen.getByRole('radio', { name: 'EN' }));
+      await user.keyboard('{End}');
+
+      expect(screen.getByRole('radio', { name: 'IT' })).toHaveFocus();
+    });
   });
 });

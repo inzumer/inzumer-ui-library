@@ -53,3 +53,20 @@ export const Default: Story = {
     await expect(esOption).toHaveFocus();
   },
 };
+
+export const Links: Story = {
+  args: {
+    'aria-label': 'Idioma',
+    value: 'es',
+    options: [
+      { value: 'es', label: 'ES', href: '#es' },
+      { value: 'en', label: 'EN', href: '#en' },
+    ],
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    await expect(canvas.getByRole('radio', { name: 'EN' })).toHaveAttribute('href', '#en');
+    await expect(canvas.getByRole('radio', { name: 'ES' })).toHaveAttribute('aria-checked', 'true');
+  },
+};

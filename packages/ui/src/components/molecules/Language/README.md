@@ -1,6 +1,6 @@
 # Language
 
-A generic segmented option switch with a sliding indicator — despite the name, it isn't tied to
+A generic segmented option switch — despite the name, it isn't tied to
 i18n or any specific language list. Use it for any small, mutually-exclusive set of options
 (2–4ish) where every choice should stay visible at once, like a unit toggle or a view switcher —
 not just language pickers.
@@ -26,6 +26,21 @@ const [value, setValue] = useState('es');
 - No i18n library wiring included — call your i18n library's language-change function from
   `onChange` yourself
 - `options[].id` — stable id (and `data-testid`) for each option, e.g. analytics click triggers
+- `options[].href` — renders that option as a link (`<a href hreflang>`) so the switch works on
+  static sites without passing a function: clicking or pressing Enter opens the page, Arrow keys only
+  move focus, and `onChange` becomes optional
+
+```astro
+<Language
+  client:idle
+  aria-label="Idioma"
+  value="es"
+  options={[
+    { value: 'es', label: 'ES', href: '/' },
+    { value: 'en', label: 'EN', href: '/en' },
+  ]}
+/>
+```
 
 ## Accessibility
 
@@ -37,5 +52,5 @@ const [value, setValue] = useState('es');
 
 ## Notes
 
-- The sliding indicator measures the selected option's DOM position in a `useLayoutEffect`, so it
-  never flashes at the wrong spot on mount, and animates smoothly between options on change.
+- The selected option paints its own background (with a color transition), so it reads correctly in
+  server-rendered HTML before hydration and contrast checkers measure the right colors.
