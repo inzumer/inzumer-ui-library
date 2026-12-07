@@ -24,14 +24,28 @@ export interface ContactFormReason {
   track?: string;
 }
 
+export interface ContactFormCategoryOption {
+  value: string;
+  label: string;
+  track?: string;
+}
+
+export interface ContactFormCategory {
+  label: string;
+  placeholder: string;
+  error: string;
+  options: ContactFormCategoryOption[];
+}
+
 export interface ContactFormProps {
   labels: ContactFormLabels;
   reasons: ContactFormReason[];
+  category?: ContactFormCategory;
   email: string;
   titleAs?: 'h2' | 'h3';
   submitId?: string;
   submitTrack?: string;
-  fieldTracks?: Partial<Record<'name' | 'email' | 'reason' | 'message', string>>;
+  fieldTracks?: Partial<Record<'name' | 'email' | 'category' | 'reason' | 'message', string>>;
   className?: string;
   onSend?: (url: string) => void;
 }
@@ -40,6 +54,7 @@ export interface ContactFormProps {
 export const ContactForm = ({
   labels,
   reasons,
+  category,
   email,
   titleAs = 'h2',
   submitId,
@@ -49,9 +64,17 @@ export const ContactForm = ({
   onSend = (url) => window.location.assign(url),
 }: ContactFormProps) => {
   const id = useId();
+  const categoryRef = useRef<HTMLButtonElement>(null);
   const reasonRef = useRef<HTMLButtonElement>(null);
+  const [categoryValue, setCategoryValue] = useState('');
+  const [categoryMissing, setCategoryMissing] = useState(false);
   const [reasonValue, setReasonValue] = useState('');
   const [reasonMissing, setReasonMissing] = useState(false);
+
+  const chooseCategory = (value: string) => {
+    setCategoryValue(value);
+    setCategoryMissing(false);
+  };
 
   const chooseReason = (value: string) => {
     setReasonValue(value);
@@ -60,9 +83,13 @@ export const ContactForm = ({
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!reasonValue) {
-      setReasonMissing(true);
-      reasonRef.current?.focus();
+    const missingCategory = Boolean(category) && !categoryValue;
+    const missingReason = !reasonValue;
+
+    setCategoryMissing(missingCategory);
+    setReasonMissing(missingReason);
+    if (missingCategory || missingReason) {
+      (missingCategory ? categoryRef : reasonRef).current?.focus();
 
       return;
     }
@@ -70,8 +97,11 @@ export const ContactForm = ({
     const data = new FormData(event.currentTarget);
     const field = (name: string) => String(data.get(name)).trim();
     const reason = reasons.find(({ value }) => value === field('reason'));
+    const categoryLabel = category?.options.find(({ value }) => value === categoryValue)?.label;
     const query = new URLSearchParams({
-      subject: `${reason?.label ?? labels.title} · ${field('name')}`,
+      subject: [reason?.label ?? labels.title, categoryLabel, field('name')]
+        .filter(Boolean)
+        .join(' · '),
       body: `${field('message')}\n\n${field('name')} · ${field('email')}`,
     });
 
@@ -106,6 +136,25 @@ export const ContactForm = ({
         autoComplete="email"
         required
       />
+      {category && (
+        <Dropdown
+          ref={categoryRef}
+          id={`${id}-category`}
+          {...idAttributes(undefined, fieldTracks.category)}
+          name="category"
+          label={category.label}
+          placeholder={category.placeholder}
+          options={category.options.map(({ value, label, track }) => ({
+            value,
+            label,
+            ...(track && { track }),
+          }))}
+          value={categoryValue}
+          onChange={chooseCategory}
+          {...(categoryMissing ? { error: category.error } : {})}
+          required
+        />
+      )}
       <Dropdown
         ref={reasonRef}
         id={`${id}-reason`}

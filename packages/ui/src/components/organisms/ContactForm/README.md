@@ -25,10 +25,13 @@ import { ContactForm } from '@inzumer/ui-library';
 - `labels` — `title`, `name`, `email`, `reason`, `reasonPlaceholder`, `reasonError`, `message`, `submit`, and the
   optional `namePlaceholder`, `emailPlaceholder`, `messagePlaceholder`, `hint`
 - `reasons` — `{ value, label, email? }`; a reason without `email` goes to `email`
+- `category` — optional second selector before the reason (for example, who signs up: person,
+  clinic or private doctor): `{ label, placeholder, error, options: { value, label, track? }[] }`.
+  It is required when present and its label goes into the subject (`Reason · Category · Name`)
 - `email` — general address
 - `titleAs` — heading level of the title, `h2` (default) or `h3`, to keep the page outline
 - `submitId` — stable id (and `data-testid`) for the submit button
-- `submitTrack`, `fieldTracks` (`name`, `email`, `reason`, `message`) and `reasons[].track` — `data-track` names for GTM
+- `submitTrack`, `fieldTracks` (`name`, `email`, `category`, `reason`, `message`) and `reasons[].track` — `data-track` names for GTM
 - `onSend(url)` — receives the `mailto:` link; opens it with `window.location.assign` by default
 
 ## Accessibility
@@ -37,4 +40,5 @@ import { ContactForm } from '@inzumer/ui-library';
   required ones are marked by the browser.
 - The reason is a `Dropdown`: themed list on every device, arrows, Home/End, Enter/Space, Escape
   and typeahead, announced as a combobox. Sending without a reason focuses it and shows
-  `reasonError` as its error.
+  `reasonError` as its error. With `category`, an empty category gets the focus first and shows
+  `category.error`.
