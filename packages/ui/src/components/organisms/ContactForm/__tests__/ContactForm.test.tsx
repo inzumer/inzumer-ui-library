@@ -98,4 +98,45 @@ describe('ContactForm', () => {
     expect(reason).toHaveTextContent('Support');
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
+
+  it('should ask for the category first and add it to the subject', async () => {
+    const onSend = vi.fn();
+    const user = userEvent.setup();
+    render(
+      <ContactForm
+        labels={labels}
+        reasons={reasons}
+        category={{
+          label: 'Sign up as',
+          placeholder: 'Choose an option',
+          error: 'Choose how you sign up',
+          options: [
+            { value: 'clinic', label: 'Clinic', track: 'category-clinic' },
+            { value: 'doctor', label: 'Doctor' },
+          ],
+        }}
+        fieldTracks={{ category: 'field-category' }}
+        email="hi@example.com"
+        onSend={onSend}
+      />,
+    );
+    const category = screen.getByRole('combobox', { name: /Sign up as/ });
+
+    expect(category).toHaveAttribute('data-track', 'field-category');
+
+    await fill('Support');
+
+    expect(onSend).not.toHaveBeenCalled();
+    expect(category).toHaveFocus();
+    expect(screen.getByRole('alert')).toHaveTextContent('Choose how you sign up');
+
+    await user.click(category);
+    await user.click(screen.getByRole('option', { name: 'Clinic' }));
+    await user.click(screen.getByRole('button', { name: 'Send message' }));
+
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(onSend).toHaveBeenCalledWith(
+      'mailto:help@example.com?subject=Support%20%C2%B7%20Clinic%20%C2%B7%20Ana&body=Hola%20equipo%0A%0AAna%20%C2%B7%20ana%40example.com',
+    );
+  });
 });

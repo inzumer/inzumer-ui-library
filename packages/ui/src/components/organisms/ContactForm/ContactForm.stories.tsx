@@ -51,3 +51,37 @@ export const Default: Story = {
     await expect(canvas.getByRole('form', { name: 'Escribinos' })).toBeValid();
   },
 };
+
+export const WithCategory: Story = {
+  args: {
+    labels: {
+      title: 'Sumate a la beta',
+      name: 'Nombre',
+      email: 'Email',
+      reason: 'Motivo',
+      reasonPlaceholder: 'Elegí un motivo',
+      reasonError: 'Elegí por qué nos escribís',
+      message: 'Mensaje',
+      submit: 'Quiero sumarme',
+    },
+    category: {
+      label: 'Tipo de registro',
+      placeholder: 'Elegí una opción',
+      error: 'Elegí cómo te registrás',
+      options: [
+        { value: 'person', label: 'Persona' },
+        { value: 'clinic', label: 'Clínica' },
+        { value: 'doctor', label: 'Médico particular' },
+      ],
+    },
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    await userEvent.click(canvas.getByRole('combobox', { name: /Tipo de registro/ }));
+    await userEvent.click(canvas.getByRole('option', { name: 'Clínica' }));
+    await expect(canvas.getByRole('combobox', { name: /Tipo de registro/ })).toHaveTextContent(
+      'Clínica',
+    );
+  },
+};
