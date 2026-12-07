@@ -38,6 +38,7 @@ const HOLD_DELAY_MS = 250;
 
 export type StoryItem = {
   id?: string;
+  track?: string;
   src: string;
   alt: string;
   title?: ReactNode;
@@ -67,7 +68,9 @@ export type StoriesProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
   onIndexChange?: (index: number) => void;
   onComplete?: () => void;
   closeId?: string;
+  closeTrack?: string;
   buttonIds?: { previous?: string; next?: string; pause?: string };
+  buttonTracks?: { previous?: string; next?: string; pause?: string };
 };
 
 /** Default name of each story, "2 / 5". */
@@ -92,7 +95,9 @@ export const Stories = forwardRef<HTMLDivElement, StoriesProps>(
       onIndexChange,
       onComplete,
       closeId,
+      closeTrack,
       buttonIds = {},
+      buttonTracks = {},
       className,
       ...props
     },
@@ -283,7 +288,7 @@ export const Stories = forwardRef<HTMLDivElement, StoriesProps>(
             role="group"
             aria-roledescription="slide"
             aria-label={storyLabel(current, total)}
-            {...idAttributes(item.id)}
+            {...idAttributes(item.id, item.track)}
             className={storiesSlideStyles}
           >
             <Image
@@ -311,6 +316,7 @@ export const Stories = forwardRef<HTMLDivElement, StoriesProps>(
                 {timed && (
                   <Button
                     id={buttonIds.pause}
+                    data-track={buttonTracks.pause}
                     type="button"
                     variant="ghost"
                     size="icon"
@@ -323,6 +329,7 @@ export const Stories = forwardRef<HTMLDivElement, StoriesProps>(
                 )}
                 <Button
                   id={closeId}
+                  data-track={closeTrack}
                   type="button"
                   variant="ghost"
                   size="icon"
@@ -336,7 +343,7 @@ export const Stories = forwardRef<HTMLDivElement, StoriesProps>(
             </div>
             <div className={storiesNavStyles}>
               <button
-                {...idAttributes(buttonIds.previous)}
+                {...idAttributes(buttonIds.previous, buttonTracks.previous)}
                 type="button"
                 aria-label={labels.previous}
                 className={cn(storiesNavButtonStyles, storiesPreviousStyles)}
@@ -344,7 +351,7 @@ export const Stories = forwardRef<HTMLDivElement, StoriesProps>(
                 {...holdProps}
               />
               <button
-                {...idAttributes(buttonIds.next)}
+                {...idAttributes(buttonIds.next, buttonTracks.next)}
                 type="button"
                 aria-label={labels.next}
                 className={cn(storiesNavButtonStyles, storiesNextStyles)}

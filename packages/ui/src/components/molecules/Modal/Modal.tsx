@@ -20,6 +20,7 @@ export type ModalProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
   footer?: ReactNode;
   closeLabel?: string;
   closeId?: string;
+  closeTrack?: string;
   closeOnBackdropClick?: boolean;
   maxHeight?: 'default' | 'tall';
 };
@@ -33,6 +34,7 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(
       footer,
       closeLabel,
       closeId,
+      closeTrack,
       closeOnBackdropClick = true,
       maxHeight = 'default',
       className,
@@ -65,6 +67,7 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(
               variant="ghost"
               size="icon"
               id={closeId}
+              data-track={closeTrack}
               aria-label={closeLabel}
               onClick={onClose}
               className={dialogCloseStyles}

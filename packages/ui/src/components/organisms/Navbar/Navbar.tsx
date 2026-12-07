@@ -5,6 +5,7 @@ import { navbarLinkStyles, navbarListStyles, navbarStyles } from './Navbar.style
 
 export interface NavbarLink {
   id?: string;
+  track?: string;
   href: string;
   label: string;
   current?: boolean;
@@ -31,10 +32,10 @@ export const Navbar = ({
     {brand && <div className="shrink-0">{brand}</div>}
     <nav aria-label={label} className="min-w-0 flex-1">
       <ul className={navbarListStyles({ align })}>
-        {links.map(({ id, href, label: text, current }) => (
+        {links.map(({ id, track, href, label: text, current }) => (
           <li key={href}>
             <a
-              {...idAttributes(id)}
+              {...idAttributes(id, track)}
               href={href}
               aria-current={current ? 'page' : undefined}
               className={navbarLinkStyles}

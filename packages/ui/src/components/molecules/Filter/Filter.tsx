@@ -16,6 +16,7 @@ export interface FilterOption<T extends string = string> {
   label: ReactNode;
   icon?: ReactNode;
   id?: string;
+  track?: string;
   tone?: PillTone;
   colors?: BadgeColors;
 }
@@ -32,6 +33,7 @@ export type FilterProps<T extends string = string> = Omit<
     previousLabel: string;
     nextLabel: string;
     buttonIds?: { previous?: string; next?: string };
+    buttonTracks?: { previous?: string; next?: string };
   };
 
 /** Single-choice filter: a row of chips that scrolls sideways, fading at the edges with arrows. */
@@ -43,6 +45,7 @@ export const Filter = <T extends string = string>({
   previousLabel,
   nextLabel,
   buttonIds = {},
+  buttonTracks = {},
   radius,
   className,
   ...props
@@ -53,6 +56,7 @@ export const Filter = <T extends string = string>({
     <div className={filterEdgeStyles({ side: direction < 0 ? 'start' : 'end' })}>
       <Button
         id={direction < 0 ? buttonIds.previous : buttonIds.next}
+        data-track={direction < 0 ? buttonTracks.previous : buttonTracks.next}
         type="button"
         variant="secondary"
         size="icon"
@@ -81,6 +85,7 @@ export const Filter = <T extends string = string>({
           <Chip
             key={option.value}
             id={option.id}
+            data-track={option.track}
             pressed={option.value === value}
             icon={option.icon}
             tone={option.tone}

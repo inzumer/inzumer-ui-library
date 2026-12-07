@@ -25,7 +25,8 @@ import { Dropdown } from '@inzumer/ui-library';
 - `label`, `options` (`{ value, label }[]`), `value` and `onChange(value)` — controlled
 - `hint` / `error` — same contract as `Input` and `Select`; `error` wins
 - `inputSize` (`sm` | `md` | `lg`), `disabled`
-- `id` — the trigger's id (analytics); the list and options derive theirs from it
+- `id` — the trigger's id (and test id); the list and options derive theirs from it
+- `data-track` — the trigger's name for GTM; `options[].track` names each option
 - `name` — submits the value with a surrounding `<form>` through a hidden input
 
 ## Notes

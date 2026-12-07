@@ -6,6 +6,7 @@ import { socialLinksStyles } from './SocialLinks.styles';
 
 export interface SocialLink {
   id?: string;
+  track?: string;
   href: string;
   label: string;
   icon: ReactNode;
@@ -28,9 +29,9 @@ export const SocialLinks = ({
   className,
 }: SocialLinksProps) => (
   <ul aria-label={label} className={cn(socialLinksStyles({ align }), className)}>
-    {links.map((link) => (
+    {links.map(({ track, ...link }) => (
       <li key={link.href}>
-        <IconLink {...link} size={size} variant={variant} external />
+        <IconLink {...link} data-track={track} size={size} variant={variant} external />
       </li>
     ))}
   </ul>

@@ -49,6 +49,7 @@ export interface CookieConsentProps {
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   getId?: (kind: 'button' | 'switch', name: string) => string;
+  getTrack?: (kind: 'button' | 'switch', name: string) => string;
   className?: string;
 }
 
@@ -63,6 +64,7 @@ interface CategoryListProps {
   onToggle: (id: string, enabled: boolean) => void;
   requiredLabel: string;
   switchId: (name: string) => string;
+  switchTrack: (name: string) => string | undefined;
 }
 
 const CategoryList = ({
@@ -71,6 +73,7 @@ const CategoryList = ({
   onToggle,
   requiredLabel,
   switchId,
+  switchTrack,
 }: CategoryListProps) => (
   <ul className={cookieCategoryListStyles}>
     {categories.map((category) => {
@@ -91,6 +94,7 @@ const CategoryList = ({
             ) : (
               <Switch
                 id={switchId(category.id)}
+                data-track={switchTrack(category.id)}
                 label={category.title}
                 checked={value[category.id] === true}
                 onCheckedChange={(checked) => onToggle(category.id, checked)}
@@ -117,11 +121,13 @@ export const CookieConsent = ({
   open,
   onOpenChange,
   getId,
+  getTrack,
   className,
 }: CookieConsentProps) => {
   const baseId = useId();
   const id = (kind: 'button' | 'switch', name: string) =>
     getId ? getId(kind, name) : `${baseId}-${kind}-${name}`;
+  const track = (kind: 'button' | 'switch', name: string) => getTrack?.(kind, name);
   const titleId = useId();
   const [innerOpen, setInnerOpen] = useState(false);
   const [draft, setDraft] = useState<CookieChoices>({});
@@ -154,6 +160,7 @@ export const CookieConsent = ({
           onToggle={toggle}
           requiredLabel={labels.required}
           switchId={(name) => id('switch', name)}
+          switchTrack={(name) => track('switch', name)}
         />
       </div>
     );
@@ -173,6 +180,7 @@ export const CookieConsent = ({
             <div className={cookieBannerActionsStyles}>
               <Button
                 id={id('button', 'accept')}
+                data-track={track('button', 'accept')}
                 type="button"
                 className={cookieBannerButtonStyles}
                 onClick={() => onChange(choicesFor(categories, true))}
@@ -181,6 +189,7 @@ export const CookieConsent = ({
               </Button>
               <Button
                 id={id('button', 'reject')}
+                data-track={track('button', 'reject')}
                 type="button"
                 variant="secondary"
                 className={cookieBannerButtonStyles}
@@ -190,6 +199,7 @@ export const CookieConsent = ({
               </Button>
               <Button
                 id={id('button', 'customize')}
+                data-track={track('button', 'customize')}
                 type="button"
                 variant="ghost"
                 className={cookieBannerButtonStyles}
@@ -210,6 +220,7 @@ export const CookieConsent = ({
           <>
             <Button
               id={id('button', 'cancel')}
+              data-track={track('button', 'cancel')}
               type="button"
               variant="ghost"
               onClick={() => setOpen(false)}
@@ -218,6 +229,7 @@ export const CookieConsent = ({
             </Button>
             <Button
               id={id('button', 'save')}
+              data-track={track('button', 'save')}
               type="button"
               onClick={() => {
                 onChange(draft);
@@ -240,6 +252,7 @@ export const CookieConsent = ({
           onToggle={toggle}
           requiredLabel={labels.required}
           switchId={(name) => id('switch', name)}
+          switchTrack={(name) => track('switch', name)}
         />
       </Modal>
     </>

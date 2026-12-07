@@ -18,6 +18,7 @@ export type MarqueeProps = HTMLAttributes<HTMLDivElement> & {
   pauseLabel?: string;
   playLabel?: string;
   buttonId?: string;
+  buttonTrack?: string;
 };
 
 export const Marquee = forwardRef<HTMLDivElement, MarqueeProps>(
@@ -30,6 +31,7 @@ export const Marquee = forwardRef<HTMLDivElement, MarqueeProps>(
       pauseLabel = 'Pause',
       playLabel = 'Play',
       buttonId,
+      buttonTrack,
       className,
       style,
       children,
@@ -74,6 +76,7 @@ export const Marquee = forwardRef<HTMLDivElement, MarqueeProps>(
         {animated && (
           <Button
             id={buttonId}
+            data-track={buttonTrack}
             type="button"
             variant="ghost"
             size="icon"

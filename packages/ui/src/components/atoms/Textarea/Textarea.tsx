@@ -23,7 +23,6 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           ref={ref}
           id={id}
           data-testid={idProp}
-          data-track={idProp}
           {...fieldAria(id, { hint, error })}
           className={cn(
             textareaStyles({ state: error ? 'error' : state, inputSize, resize }),

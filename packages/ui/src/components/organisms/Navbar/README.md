@@ -24,7 +24,7 @@ import { Navbar } from '@inzumer/ui-library';
 ## Props
 
 - `brand` — logo or name, on the start side
-- `links` — `href`, `label` and `current`
+- `links` — `href`, `label` and `current`, plus `id` (test id) and `track` (`data-track` for GTM)
 - `align` — `start` (next to the brand), `center` or `end` (default)
 - `actions` — nodes on the end side
 - `label` — name of the navigation ("Main" by default)

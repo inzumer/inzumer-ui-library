@@ -21,6 +21,7 @@ export type DrawerProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> &
     titleClassName?: string;
     closeLabel?: string;
     closeId?: string;
+    closeTrack?: string;
     footer?: ReactNode;
     closeOnBackdropClick?: boolean;
   };
@@ -37,6 +38,7 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(
       titleClassName,
       closeLabel,
       closeId,
+      closeTrack,
       footer,
       closeOnBackdropClick = true,
       className,
@@ -82,6 +84,7 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(
                   variant="ghost"
                   size="icon"
                   id={closeId}
+                  data-track={closeTrack}
                   aria-label={closeLabel}
                   onClick={onClose}
                   className="ml-auto size-11"

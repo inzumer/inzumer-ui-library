@@ -30,6 +30,7 @@ export type ShowcaseProps = Omit<HTMLAttributes<HTMLElement>, 'title'> &
     headingLevel?: 'h2' | 'h3' | 'h4';
     href?: string;
     linkId?: string;
+    linkTrack?: string;
     badge?: ReactNode;
     actions?: ReactNode;
   };
@@ -46,6 +47,7 @@ export const Showcase = forwardRef<HTMLElement, ShowcaseProps>(
       headingLevel = 'h3',
       href,
       linkId,
+      linkTrack,
       badge,
       actions,
       aspect,
@@ -66,7 +68,7 @@ export const Showcase = forwardRef<HTMLElement, ShowcaseProps>(
           )}
           <RichText as={headingLevel} variant="s1" className={showcaseTitleStyles}>
             {href ? (
-              <a {...idAttributes(linkId)} href={href} className={showcaseLinkStyles}>
+              <a {...idAttributes(linkId, linkTrack)} href={href} className={showcaseLinkStyles}>
                 {title}
               </a>
             ) : (

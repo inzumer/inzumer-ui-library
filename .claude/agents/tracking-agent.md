@@ -7,42 +7,46 @@ Analytics Instrumentation Specialist
 ## Objective
 
 Every project measures with Google Tag Manager from `data-track`, without event code. A component
-is not done until every interactive element it renders can be named, tested and measured with one
-value. Full guide: [docs/ids-and-test-ids.mdx](../../docs/ids-and-test-ids.mdx).
+is not done until every interactive element it renders can be tested (id) and measured
+(`data-track`). Full guide: [docs/ids-and-test-ids.mdx](../../docs/ids-and-test-ids.mdx).
 
 ---
 
 # Rules for components
 
-## One name, three attributes
+## Two names, two jobs
 
-- Every interactive element (button, link, field, switch, checkbox, option, summary) accepts an id.
-- The id is rendered as `id`, `data-testid` and `data-track` with the same value:
-  - raw elements spread `idAttributes(id)` from `@utils`;
-  - atoms render `data-testid={props.id}` and `data-track={props.id}` before `{...props}`.
-- An explicit `data-testid` or `data-track` passed by the project always wins.
-- Without an id nothing is rendered: never generate a name.
+- `id` + `data-testid`: tests, labels and anchors. Kebab case, unique in the page.
+- `data-track`: GTM. `{page}.{section}.{component}.{action}`, for example
+  `home.hero.button.descarga-android`. Can repeat across pages; never derived from the id.
 
-## Elements a component renders by itself
+## How components take them
 
-- A built-in control gets its own prop (`closeId`, `summaryId`, `linkId`, `buttonId`, `buttonIds`)
-  or an id on the item that produces it (`items[].id`, `options[].id`).
-- Derived names extend the parent id: `<id>-option-<n>`, `<id>-menu`, `<id>-tooth-<fdi>`.
+- Raw elements spread `idAttributes(id, track)` from `@utils`: `id` and `data-testid` together,
+  `data-track` only when given.
+- Atoms render `data-testid={props.id}` before `{...props}`; `data-track` arrives with the props.
+  A component that does not spread its props (like `Dropdown`) declares `'data-track'` itself.
+- A built-in control gets an id prop and a tracking prop side by side: `closeId` + `closeTrack`,
+  `summaryId` + `summaryTrack`, `linkId` + `linkTrack`, `buttonId` + `buttonTrack`,
+  `buttonIds` + `buttonTracks` (same keys), `getId` + `getTrack`.
+- Items that produce elements take `id` and `track`: `items[]`, `links[]`, `options[]`, `action`.
 - The component README lists every one of those props.
 
 ## Naming (for stories, examples and READMEs)
 
-- `<prefix>-<context>-<name>`, kebab case: `btn-planes-empezar-gratis`, `nav-planes`,
-  `cookies-aceptar`, `input-contacto-email`, `section-hero`.
-- Prefixes: `nav`, `footer`, `btn`, `link`, `cta-download`, `faq`, `cookies`, `input`, `status`,
-  `section`. Projects take the names from their Figma file.
+- Four parts with dots, lowercase, kebab case inside each part.
+- `page`: page or screen. `section`: block inside it (`hero`, `nav`, `footer`, `faq`, `cookies`).
+  `component`: what was used (`button`, `link`, `input`, `accordion`, `language`, `modal`,
+  `section` for view tracking). `action`: what it does, in the project's language.
+- Projects take the names from their Figma file. `trackName(page, section, component, action)`
+  builds one.
 - Names are fixed strings. Never build them from user data, database ids, free text or anything
-  personal or clinical.
+  personal or clinical. The lib never generates a tracking name.
 
 ## Tests
 
-- `components/__tests__/ids-and-test-ids.test.tsx` covers each component: `id`, `data-testid` and
-  `data-track` present with the id, and absent without one.
+- Ids: `components/__tests__/ids-and-test-ids.test.tsx`.
+- Tracking names: `components/__tests__/tracking.test.tsx`, present when given and absent when not.
 
 ---
 
@@ -50,8 +54,9 @@ value. Full guide: [docs/ids-and-test-ids.mdx](../../docs/ids-and-test-ids.mdx).
 
 Forbidden:
 
-- An interactive element that can't take an id
-- An id without the same `data-testid` and `data-track`
+- An interactive element that can't take an id or a tracking name
+- An id without the same `data-testid`
+- Deriving `data-track` from the id, or generating it inside the lib
 - Tracking code inside components (`dataLayer.push`, `gtag`, click listeners for analytics)
 - Names with dynamic or personal data
 - Renaming a name that a project already measures

@@ -16,6 +16,7 @@ export type SnackbarAction = {
   label: string;
   onClick: () => void;
   id?: string;
+  track?: string;
 };
 
 export type SnackbarProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> &
@@ -80,7 +81,7 @@ export const Snackbar = forwardRef<HTMLDivElement, SnackbarProps>(
           {action && (
             <button
               type="button"
-              {...idAttributes(action.id)}
+              {...idAttributes(action.id, action.track)}
               className={snackbarActionStyles}
               onClick={() => {
                 action.onClick();

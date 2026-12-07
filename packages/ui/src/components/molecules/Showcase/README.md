@@ -29,7 +29,7 @@ import { Button, Showcase } from '@inzumer/ui-library';
 
 - `src` + `alt`, or `media` — the photo (use `media` for your own optimized `<picture>` / `<img>`)
 - `title`, `subtitle` — text over the gradient; `headingLevel` (`h3` by default) for the outline
-- `href` / `linkId` — the whole card becomes one link, named by the title
+- `href` / `linkId` / `linkTrack` — the whole card becomes one link, named by the title, with its id and `data-track` name
 - `badge` — short label ("New", "Featured") right above the title
 - `actions` — buttons on the top-right corner that stay clickable above the link
 - `aspect` — `portrait` (3:4, default), `square` or `landscape` (4:3)

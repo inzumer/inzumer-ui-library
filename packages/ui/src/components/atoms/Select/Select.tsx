@@ -25,7 +25,6 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
             ref={ref}
             id={id}
             data-testid={idProp}
-            data-track={idProp}
             {...fieldAria(id, { hint, error })}
             className={cn(selectStyles({ state: error ? 'error' : state, inputSize }), className)}
             {...props}

@@ -4,72 +4,70 @@ import { Meta } from '@storybook/blocks';
 
 # Ids and Tracking
 
-Every project measures with **Google Tag Manager from `data-track`**: click and visibility triggers
-read that attribute, so a new metric needs a trigger, not code. One name per element serves three
-jobs:
+Every interactive element can carry two independent names:
 
-| Attribute     | Who reads it                  |
-| ------------- | ----------------------------- |
-| `data-track`  | GTM triggers (clicks, views)  |
-| `data-testid` | Tests (unit and e2e)          |
-| `id`          | Labels, anchors, `aria-*` ids |
+| Attribute            | Who reads it                   | Shape                                   |
+| -------------------- | ------------------------------ | --------------------------------------- |
+| `id` + `data-testid` | Tests, labels, anchors         | kebab case, unique in the page          |
+| `data-track`         | Google Tag Manager (analytics) | `{page}.{section}.{component}.{action}` |
 
-That only works if **every interactive element can get a name**, including the ones a component
-renders inside itself.
+They are separate on purpose: an id must be unique and stay stable for tests, while the tracking
+name describes where the action happens so a report reads on its own. Projects measure with GTM
+from `data-track` only, without event code: a new metric needs a trigger, not code.
 
-## The rule
+## Ids
 
 - Every interactive element (button, link, field, switch, option, summary) accepts an id.
-- An element with an id also gets the **same value as `data-testid` and `data-track`**.
-- An explicit `data-testid` or `data-track` still wins. Use it when the tracking name must differ
-  from the id, for example the same action rendered twice on one page (ids must stay unique,
-  tracking names may repeat).
-- Without an id, nothing is added: no generated `data-testid` or `data-track`.
-- Sections and other non-interactive blocks the project wants to see in view take `data-track`
-  directly, with the `section` prefix.
+- An element with an id also gets the **same value as `data-testid`**. An explicit `data-testid`
+  still wins.
+- Without an id, nothing is added: no generated `data-testid`.
 
-## Naming
-
-Names come from the design file (Figma) and never change once measured. Kebab case, in the
-project's main language, with this shape:
+## Tracking names
 
 ```
-<prefix>-<context>-<name>
+{page}.{section}.{component}.{action}
 ```
 
-| Prefix         | What it is                               | Example                          |
-| -------------- | ---------------------------------------- | -------------------------------- |
-| `nav`          | Top navigation and its menu              | `nav-planes`, `nav-descargar`    |
-| `footer`       | Footer links                             | `footer-contacto`                |
-| `btn`          | Buttons                                  | `btn-planes-empezar-gratis`      |
-| `link`         | Loose links in the content               | `link-inicio`                    |
-| `cta-download` | Store buttons, with position and store   | `cta-download-hero-appstore`     |
-| `faq`          | Questions that open                      | `faq-pagos`                      |
-| `cookies`      | Consent banner buttons and switches      | `cookies-aceptar`                |
-| `input`        | Fields, selects, switches and checkboxes | `input-contacto-email`           |
-| `status`       | Results worth counting (sent, error)     | `status-contacto-enviado`        |
-| `section`      | Blocks to measure in view                | `section-hero`, `section-planes` |
+| Part        | What it is                              | Examples                                                    |
+| ----------- | --------------------------------------- | ----------------------------------------------------------- |
+| `page`      | The page or screen                      | `home`, `planes`, `contacto`, `historial`                   |
+| `section`   | The block inside the page               | `hero`, `nav`, `footer`, `faq`, `cookies`                   |
+| `component` | What was used                           | `button`, `link`, `input`, `accordion`, `language`, `modal` |
+| `action`    | What it does, in the project's language | `descarga-android`, `enviar`, `cerrar`                      |
 
-Never put personal or health data, ids from the database, or free text in a name: they are fixed
-strings, so GTM only ever receives what the design defined.
+Example: `home.hero.button.descarga-android`.
+
+- Lowercase, dots between the four parts, kebab case inside each part.
+- Names come from the design file (Figma) and never change once measured.
+- Never put personal or health data, database ids or free text in a name: they are fixed strings,
+  so GTM only ever receives what the design defined.
+- Without a tracking name, nothing is added: the lib never generates one.
+- `trackName(page, section, component, action)` from the lib builds one.
+- Sections the project wants to see in view take `data-track` on their wrapper, with `section` as
+  the component: `home.planes.section.view`.
 
 ## How each component takes them
 
-| Component                                                       | Prop                                                                 |
-| --------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `Button`, `Chip`, `Link`, `IconLink`                            | `id`                                                                 |
-| `Input`, `Textarea`, `Select`, `Switch`, `Checkbox`, `Dropdown` | `id` (`Dropdown` options get `<id>-option-<n>`)                      |
-| `Accordion`                                                     | `summaryId`                                                          |
-| `Breadcrumbs`                                                   | `id` on each item                                                    |
-| `Carousel`, `Filter`                                            | `buttonIds` (`previous`, `next`; `Carousel` also `indicator(index)`) |
-| `Language`                                                      | `id` on each option                                                  |
-| `Navbar`                                                        | `id` on each link                                                    |
-| `SocialLinks`                                                   | `id` on each link                                                    |
-| `Showcase`                                                      | `linkId`                                                             |
-| `Marquee`                                                       | `buttonId`                                                           |
-| `Modal`, `BottomSheet`, `Drawer`                                | `closeId` (the built-in close button)                                |
-| `CookieConsent`                                                 | `getId(kind, name)` for its buttons and switches                     |
-| `Odontogram`, `ToothSurfaces`                                   | `id` (teeth get `<id>-tooth-<fdi>`, surfaces `<id>-surface-<code>`)  |
+Atoms (`Button`, `Chip`, `Link`, `IconLink`, `Input`, `Textarea`, `Select`, `Switch`, `Checkbox`)
+and `Dropdown` take `id` and `data-track` like any HTML attribute. Elements a component renders by
+itself have their own props:
+
+| Component                        | Id prop                                              | Tracking prop                                 |
+| -------------------------------- | ---------------------------------------------------- | --------------------------------------------- |
+| `Accordion`                      | `summaryId`                                          | `summaryTrack`                                |
+| `Breadcrumbs`                    | `items[].id`                                         | `items[].track`                               |
+| `Carousel`                       | `buttonIds` (`previous`, `next`, `indicator(index)`) | `buttonTracks` (same keys)                    |
+| `Filter`                         | `buttonIds` (`previous`, `next`), `options[].id`     | `buttonTracks`, `options[].track`             |
+| `Language`                       | `options[].id`                                       | `options[].track`                             |
+| `Navbar`                         | `links[].id`                                         | `links[].track`                               |
+| `SocialLinks`                    | `links[].id`                                         | `links[].track`                               |
+| `Showcase`                       | `linkId`                                             | `linkTrack`                                   |
+| `Marquee`                        | `buttonId`                                           | `buttonTrack`                                 |
+| `Modal`, `BottomSheet`, `Drawer` | `closeId`                                            | `closeTrack`                                  |
+| `Snackbar`                       | `action.id`                                          | `action.track`                                |
+| `Stories`                        | `closeId`, `buttonIds`, `items[].id`                 | `closeTrack`, `buttonTracks`, `items[].track` |
+| `CookieConsent`                  | `getId(kind, name)`                                  | `getTrack(kind, name)`                        |
+| `Dropdown` options               | `<id>-option-<n>`                                    | `options[].track`                             |
 
 ## In Google Tag Manager
 
@@ -79,16 +77,19 @@ strings, so GTM only ever receives what the design defined.
   one: _Click Element_ is the exact node clicked (it can be the icon), so a plain attribute variable
   is not enough. Custom JavaScript variables need `unsafe-eval`, which the projects' CSP blocks, so
   this lookup lives in a custom variable template.
-- **Views**: an _Element Visibility_ trigger on `[data-track^="section-"]`, event `section_view`
+- **Views**: an _Element Visibility_ trigger on `[data-track*=".section."]`, event `section_view`
   with `section_id`.
 - **Scroll**: the built-in scroll depth trigger (25, 50, 75 and 100).
+- Because the name has four fixed parts, reports can split it by page, section, component and
+  action.
 
 ## When you build a component
 
-- Raw elements: spread `idAttributes(id)` from `@utils`, which renders `id`, `data-testid` and
-  `data-track` together (and nothing without an id).
-- Atoms: render `data-testid={props.id}` and `data-track={props.id}` before `{...props}`, so a given
-  id doubles as test id and tracking name, and an explicit attribute still wins.
-- An element the component renders by itself needs its own id prop (`closeId`, `summaryId`) or an
-  id on the item that produces it (`items[].id`).
-- Cover it in `components/__tests__/ids-and-test-ids.test.tsx`.
+- Raw elements: spread `idAttributes(id, track)` from `@utils`, which renders `id` and
+  `data-testid` together, and `data-track` only when a tracking name is given.
+- Atoms: render `data-testid={props.id}` before `{...props}`, so a given id doubles as the test id;
+  `data-track` arrives with the rest of the props.
+- An element the component renders by itself needs an id prop and a tracking prop side by side
+  (`closeId` and `closeTrack`), or `id` and `track` on the item that produces it.
+- Cover ids in `components/__tests__/ids-and-test-ids.test.tsx` and tracking names in
+  `components/__tests__/tracking.test.tsx`.

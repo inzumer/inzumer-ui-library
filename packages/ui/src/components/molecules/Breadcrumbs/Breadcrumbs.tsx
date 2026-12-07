@@ -12,6 +12,7 @@ import {
 
 export interface BreadcrumbItem {
   id?: string;
+  track?: string;
   label: ReactNode;
   href: string;
 }
@@ -28,7 +29,13 @@ export const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
       <ol className={breadcrumbsListStyles}>
         {items.map((item, index) => (
           <li key={item.id ?? index} className={breadcrumbsItemStyles}>
-            <Link id={item.id} href={item.href} underline="none" className={breadcrumbsLinkStyles}>
+            <Link
+              id={item.id}
+              data-track={item.track}
+              href={item.href}
+              underline="none"
+              className={breadcrumbsLinkStyles}
+            >
               <RichText as="span" variant="s3">
                 {item.label}
               </RichText>

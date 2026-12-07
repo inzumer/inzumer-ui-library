@@ -24,6 +24,7 @@ import {
 export interface DropdownOption {
   value: string;
   label: string;
+  track?: string;
 }
 
 export type DropdownProps = VariantProps<typeof selectStyles> & {
@@ -35,6 +36,7 @@ export type DropdownProps = VariantProps<typeof selectStyles> & {
   error?: string;
   disabled?: boolean;
   id?: string;
+  'data-track'?: string;
   name?: string;
   className?: string;
 };
@@ -51,6 +53,7 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(
       error,
       disabled,
       id: idProp,
+      'data-track': track,
       name,
       inputSize,
       state,
@@ -164,7 +167,7 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(
             ref={ref}
             id={id}
             data-testid={idProp}
-            data-track={idProp}
+            data-track={track}
             type="button"
             role="combobox"
             aria-haspopup="listbox"
@@ -205,7 +208,7 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(
                   key={option.value}
                   id={`${id}-option-${index}`}
                   data-testid={idProp && `${idProp}-option-${index}`}
-                  data-track={idProp && `${idProp}-option-${index}`}
+                  data-track={option.track}
                   role="option"
                   aria-selected={selected}
                   onPointerDown={(event) => event.preventDefault()}

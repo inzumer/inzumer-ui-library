@@ -4,6 +4,7 @@ import { languageOptionStyles, languageStyles } from './Language.styles';
 
 export interface LanguageOption {
   id?: string;
+  track?: string;
   value: string;
   label: string;
   href?: string;
@@ -68,7 +69,7 @@ export const Language = forwardRef<HTMLDivElement, LanguageProps>(
           const selected = option.value === value;
 
           const optionProps = {
-            ...idAttributes(option.id),
+            ...idAttributes(option.id, option.track),
             ref: (node: HTMLElement | null) => {
               if (node) {
                 buttonRefs.current.set(option.value, node);

@@ -11,6 +11,7 @@ import {
 export type AccordionProps = Omit<DetailsHTMLAttributes<HTMLDetailsElement>, 'title'> & {
   summary: ReactNode;
   summaryId?: string;
+  summaryTrack?: string;
   summaryClassName?: string;
   contentClassName?: string;
 };
@@ -18,12 +19,21 @@ export type AccordionProps = Omit<DetailsHTMLAttributes<HTMLDetailsElement>, 'ti
 /** Collapsible section on native `<details>`: accessible, find-in-page, no JS to toggle. */
 export const Accordion = forwardRef<HTMLDetailsElement, AccordionProps>(
   (
-    { summary, summaryId, summaryClassName, contentClassName, className, children, ...props },
+    {
+      summary,
+      summaryId,
+      summaryTrack,
+      summaryClassName,
+      contentClassName,
+      className,
+      children,
+      ...props
+    },
     ref,
   ) => (
     <details ref={ref} className={cn(accordionStyles, className)} {...props}>
       <summary
-        {...idAttributes(summaryId)}
+        {...idAttributes(summaryId, summaryTrack)}
         className={cn(accordionSummaryStyles, summaryClassName)}
       >
         {summary}

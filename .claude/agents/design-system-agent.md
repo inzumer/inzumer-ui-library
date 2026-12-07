@@ -75,7 +75,7 @@ Forbidden:
 - Hardcoded colors
 - One-off spacing values
 - Inconsistent radius values
-- Interactive elements that can't take an id, or an id without the same `data-testid` and `data-track` (tests and GTM read them; see the `tracking-agent` and docs/ids-and-test-ids.mdx)
+- Interactive elements that can't take an id (with the same `data-testid`) and a `data-track` name (tests and GTM read them; see the `tracking-agent` and docs/ids-and-test-ids.mdx)
 
 ## Token Architecture Strategy
 

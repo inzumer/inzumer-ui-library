@@ -52,7 +52,9 @@ const categories = [
 - `labels` — `title`, `description` (banner), `accept`, `reject`, `customize`,
   `preferencesTitle`, `preferencesDescription?`, `save`, `cancel`, `required`
 - `getId(kind, name)` — stable ids for buttons (`accept`, `reject`, `customize`, `save`,
-  `cancel`) and switches (category id), e.g. analytics click triggers
+  `cancel`) and switches (category id), also their test ids
+- `getTrack(kind, name)` — the same elements' `data-track` names for GTM
+  (`home.cookies.button.aceptar`)
 
 ## Notes
 

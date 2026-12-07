@@ -22,7 +22,7 @@ import { Chip, Marquee } from '@inzumer/ui-library';
 - `direction`: `left` (default) | `right`
 - `gap` — space between items, any CSS length; `2rem` by default
 - `pauseLabel` / `playLabel` / `buttonId` — the pause button's names, translated by you, and its
-  tracking id
+  id; `buttonTrack` is its `data-track` name for GTM
 
 ## Accessibility
 
