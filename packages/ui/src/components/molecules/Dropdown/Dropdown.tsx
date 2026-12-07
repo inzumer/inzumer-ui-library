@@ -171,7 +171,6 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(
             data-testid={idProp}
             type="button"
             role="combobox"
-            aria-haspopup="listbox"
             aria-expanded={open}
             aria-controls={listId}
             aria-labelledby={`${labelId} ${id}`}
