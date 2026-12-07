@@ -17,7 +17,15 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     if (asChild) {
       const slotRef = ref as unknown as Ref<HTMLElement>;
 
-      return <Slot ref={slotRef} className={classes} data-testid={props.id} {...props} />;
+      return (
+        <Slot
+          ref={slotRef}
+          className={classes}
+          data-testid={props.id}
+          data-track={props.id}
+          {...props}
+        />
+      );
     }
 
     return (
@@ -25,6 +33,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         className={classes}
         data-testid={props.id}
+        data-track={props.id}
         {...props}
         {...(loading && { disabled: true, 'aria-busy': true })}
       />

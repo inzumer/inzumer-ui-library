@@ -32,6 +32,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
             ref={ref}
             id={id}
             data-testid={idProp}
+            data-track={idProp}
             type="checkbox"
             role="switch"
             checked={checked}

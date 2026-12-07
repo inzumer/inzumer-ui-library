@@ -20,6 +20,7 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>(
         rel={isExternal ? 'noopener noreferrer' : rel}
         className={cn(linkStyles({ underline }), className)}
         data-testid={props.id}
+        data-track={props.id}
         {...props}
       />
     );

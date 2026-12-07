@@ -28,6 +28,7 @@ export const Chip = forwardRef<HTMLButtonElement, ChipProps>(
       )}
       style={badgeColorStyle({ colors, tone }, style)}
       data-testid={props.id}
+      data-track={props.id}
       {...props}
     >
       {icon && <BadgeIcon>{icon}</BadgeIcon>}

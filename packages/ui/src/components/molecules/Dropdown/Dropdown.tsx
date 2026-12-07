@@ -164,6 +164,7 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(
             ref={ref}
             id={id}
             data-testid={idProp}
+            data-track={idProp}
             type="button"
             role="combobox"
             aria-haspopup="listbox"
@@ -204,6 +205,7 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(
                   key={option.value}
                   id={`${id}-option-${index}`}
                   data-testid={idProp && `${idProp}-option-${index}`}
+                  data-track={idProp && `${idProp}-option-${index}`}
                   role="option"
                   aria-selected={selected}
                   onPointerDown={(event) => event.preventDefault()}

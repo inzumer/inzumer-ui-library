@@ -24,10 +24,11 @@ import { render, screen } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-/** Every interactive element: the id it is given, and the same value as its data-testid. */
+/** Every interactive element: the id it is given, and the same value as its data-testid and data-track. */
 const expectIds = (element: HTMLElement, id: string) => {
   expect(element).toHaveAttribute('id', id);
   expect(element).toHaveAttribute('data-testid', id);
+  expect(element).toHaveAttribute('data-track', id);
 };
 
 describe('ids and test ids', () => {
@@ -35,7 +36,7 @@ describe('ids and test ids', () => {
     vi.restoreAllMocks();
   });
 
-  it('mirrors the id of the atoms into data-testid', () => {
+  it('mirrors the id of the atoms into data-testid and data-track', () => {
     expect.hasAssertions();
     render(
       <>
@@ -159,5 +160,27 @@ describe('ids and test ids', () => {
 
     expectIds(screen.getByRole('button', { name: /^Tooth 16,/ }), 'dental-tooth-16');
     expectIds(screen.getByRole('button', { name: 'Occlusal, No records' }), 'detail-surface-O');
+  });
+
+  it('keeps an explicit data-track over the id', () => {
+    render(
+      <>
+        <Button id="hero-button-download" data-track="cta-download-hero">
+          Download
+        </Button>
+        <Link id="footer-link-help" data-track="footer-centro-de-ayuda" href="/help">
+          Help
+        </Link>
+      </>,
+    );
+
+    expect(screen.getByRole('button', { name: 'Download' })).toHaveAttribute(
+      'data-track',
+      'cta-download-hero',
+    );
+    expect(screen.getByRole('link', { name: 'Help' })).toHaveAttribute(
+      'data-track',
+      'footer-centro-de-ayuda',
+    );
   });
 });

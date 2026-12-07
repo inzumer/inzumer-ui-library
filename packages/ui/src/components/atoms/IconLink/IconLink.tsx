@@ -22,6 +22,7 @@ export const IconLink = forwardRef<HTMLAnchorElement, IconLinkProps>(
       rel={external ? 'noopener noreferrer' : rel}
       className={cn(iconLinkStyles({ size, variant }), className)}
       data-testid={props.id}
+      data-track={props.id}
       {...props}
     >
       {icon}

@@ -35,6 +35,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
             ref={ref}
             id={id}
             data-testid={idProp}
+            data-track={idProp}
             type="checkbox"
             checked={checked}
             disabled={disabled}

@@ -95,6 +95,17 @@ instead of relying on one generalist pass.
     </tr>
     <tr>
       <td>
+        <code>tracking-agent</code>
+      </td>
+      <td>Analytics Instrumentation Specialist</td>
+      <td>
+        Every interactive element named with one value for <code>id</code>, <code>data-testid</code>{' '}
+        and <code>data-track</code> (see{' '}
+        <a href="/docs/documentation-ids-and-tracking--docs">Ids and Tracking</a>).
+      </td>
+    </tr>
+    <tr>
+      <td>
         <code>repository-governance-agent</code>
       </td>
       <td>Repository Governance Manager</td>
@@ -143,7 +154,7 @@ order — each phase validates the previous one rather than re-doing it:
 2. architect-agent           → architecture/composition/folder-structure approval
 3. a11y-agent                → accessibility requirements
 4. performance-agent         → rendering/bundle recommendations
-5. task-runner-agent         → implementation + tests + stories
+5. task-runner-agent         → implementation + tests + stories (ids and data-track per tracking-agent)
 6. testing-strategy-agent    → testing/coverage approval
 7. documentation-agent       → docs/examples/Storybook clarity approval
 ```

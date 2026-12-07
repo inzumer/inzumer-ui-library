@@ -22,6 +22,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           ref={ref}
           id={id}
           data-testid={idProp}
+          data-track={idProp}
           {...fieldAria(id, { hint, error })}
           className={cn(inputStyles({ state: error ? 'error' : state, inputSize }), className)}
           {...props}

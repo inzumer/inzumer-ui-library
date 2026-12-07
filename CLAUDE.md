@@ -16,9 +16,9 @@ The mobile apps open each project's website in a WebView; there is no native com
 
 Code carries its own meaning through names and types. The only comment allowed is a JSDoc right above a top-level function (components, hooks, utils): never on types, interfaces, props or constants, and never inside a function body. Tool pragmas stay (`eslint-disable…`, `@ts-…`, `@vitest-environment`, `/// <reference>`). `pnpm lint` enforces it with `inzumer/no-comments`.
 
-## Ids and test ids (analytics)
+## Ids and tracking (analytics)
 
-Projects measure with Google Tag Manager from the element ids, without event code. **Every interactive element a component renders must accept an id, and an id always comes with the same `data-testid`** (`idAttributes(id)` from `@utils` for raw elements; atoms mirror `props.id`). Elements a component renders by itself get their own prop (`closeId`, `summaryId`, `buttonIds`) or an id on the item that produces them. Ids follow `<scope>-<kind>-<name>`. See [docs/ids-and-test-ids.mdx](./docs/ids-and-test-ids.mdx).
+Projects measure with Google Tag Manager from `data-track`, without event code. **Every interactive element a component renders must accept an id, and an id always comes with the same `data-testid` and `data-track`** (`idAttributes(id)` from `@utils` for raw elements; atoms mirror `props.id` into both, before `{...props}` so an explicit attribute wins). Elements a component renders by itself get their own prop (`closeId`, `summaryId`, `buttonIds`) or an id on the item that produces them. Names follow `<prefix>-<context>-<name>` (`btn-planes-empezar-gratis`, `nav-planes`, `section-hero`), are fixed strings and never carry personal data. Follow [docs/ids-and-test-ids.mdx](./docs/ids-and-test-ids.mdx) and the `tracking` agent ([.claude/agents/tracking-agent.md](./.claude/agents/tracking-agent.md)).
 
 ## Commit messages & PR titles
 

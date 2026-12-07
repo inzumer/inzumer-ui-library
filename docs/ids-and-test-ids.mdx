@@ -1,47 +1,94 @@
 import { Meta } from '@storybook/blocks';
 
-<Meta title="Documentation/Ids and Test Ids" />
+<Meta title="Documentation/Ids and Tracking" />
 
-# Ids and Test Ids
+# Ids and Tracking
 
-Every project measures with **Google Tag Manager from the element ids**: click and visibility
-triggers read the id, so a new metric needs a trigger, not code. The same value goes in
-`data-testid` for tests. That only works if **every interactive element can get an id**, including
-the ones a component renders inside itself.
+Every project measures with **Google Tag Manager from `data-track`**: click and visibility triggers
+read that attribute, so a new metric needs a trigger, not code. One name per element serves three
+jobs:
+
+| Attribute     | Who reads it                  |
+| ------------- | ----------------------------- |
+| `data-track`  | GTM triggers (clicks, views)  |
+| `data-testid` | Tests (unit and e2e)          |
+| `id`          | Labels, anchors, `aria-*` ids |
+
+That only works if **every interactive element can get a name**, including the ones a component
+renders inside itself.
 
 ## The rule
 
 - Every interactive element (button, link, field, switch, option, summary) accepts an id.
-- An element with an id also gets the **same value as `data-testid`**. An explicit `data-testid`
-  still wins.
-- Ids follow `<scope>-<kind>-<name>`, in kebab case: `cart-button-pay`, `menu-link-about`,
-  `contact-input-email`. Results the project wants to count (a form sent, an error) use the
-  `status` kind: `contact-status-success`.
-- Without an id, nothing is added: no generated `data-testid`.
+- An element with an id also gets the **same value as `data-testid` and `data-track`**.
+- An explicit `data-testid` or `data-track` still wins. Use it when the tracking name must differ
+  from the id, for example the same action rendered twice on one page (ids must stay unique,
+  tracking names may repeat).
+- Without an id, nothing is added: no generated `data-testid` or `data-track`.
+- Sections and other non-interactive blocks the project wants to see in view take `data-track`
+  directly, with the `section` prefix.
+
+## Naming
+
+Names come from the design file (Figma) and never change once measured. Kebab case, in the
+project's main language, with this shape:
+
+```
+<prefix>-<context>-<name>
+```
+
+| Prefix         | What it is                               | Example                          |
+| -------------- | ---------------------------------------- | -------------------------------- |
+| `nav`          | Top navigation and its menu              | `nav-planes`, `nav-descargar`    |
+| `footer`       | Footer links                             | `footer-contacto`                |
+| `btn`          | Buttons                                  | `btn-planes-empezar-gratis`      |
+| `link`         | Loose links in the content               | `link-inicio`                    |
+| `cta-download` | Store buttons, with position and store   | `cta-download-hero-appstore`     |
+| `faq`          | Questions that open                      | `faq-pagos`                      |
+| `cookies`      | Consent banner buttons and switches      | `cookies-aceptar`                |
+| `input`        | Fields, selects, switches and checkboxes | `input-contacto-email`           |
+| `status`       | Results worth counting (sent, error)     | `status-contacto-enviado`        |
+| `section`      | Blocks to measure in view                | `section-hero`, `section-planes` |
+
+Never put personal or health data, ids from the database, or free text in a name: they are fixed
+strings, so GTM only ever receives what the design defined.
 
 ## How each component takes them
 
-| Component                                           | Prop                                                                 |
-| --------------------------------------------------- | -------------------------------------------------------------------- |
-| `Button`, `Chip`, `Link`, `IconLink`                | `id`                                                                 |
-| `Input`, `Textarea`, `Select`, `Switch`, `Dropdown` | `id` (`Dropdown` options get `<id>-option-<n>`)                      |
-| `Accordion`                                         | `summaryId`                                                          |
-| `Breadcrumbs`                                       | `id` on each item                                                    |
-| `Carousel`, `Filter`                                | `buttonIds` (`previous`, `next`; `Carousel` also `indicator(index)`) |
-| `Language`                                          | `id` on each option                                                  |
-| `Navbar`                                            | `id` on each link                                                    |
-| `SocialLinks`                                       | `id` on each link                                                    |
-| `Showcase`                                          | `linkId`                                                             |
-| `Marquee`                                           | `buttonId`                                                           |
-| `Modal`, `BottomSheet`, `Drawer`                    | `closeId` (the built-in close button)                                |
-| `CookieConsent`                                     | `getId(kind, name)` for its buttons and switches                     |
-| `Odontogram`, `ToothSurfaces`                       | `id` (teeth get `<id>-tooth-<fdi>`, surfaces `<id>-surface-<code>`)  |
+| Component                                                       | Prop                                                                 |
+| --------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `Button`, `Chip`, `Link`, `IconLink`                            | `id`                                                                 |
+| `Input`, `Textarea`, `Select`, `Switch`, `Checkbox`, `Dropdown` | `id` (`Dropdown` options get `<id>-option-<n>`)                      |
+| `Accordion`                                                     | `summaryId`                                                          |
+| `Breadcrumbs`                                                   | `id` on each item                                                    |
+| `Carousel`, `Filter`                                            | `buttonIds` (`previous`, `next`; `Carousel` also `indicator(index)`) |
+| `Language`                                                      | `id` on each option                                                  |
+| `Navbar`                                                        | `id` on each link                                                    |
+| `SocialLinks`                                                   | `id` on each link                                                    |
+| `Showcase`                                                      | `linkId`                                                             |
+| `Marquee`                                                       | `buttonId`                                                           |
+| `Modal`, `BottomSheet`, `Drawer`                                | `closeId` (the built-in close button)                                |
+| `CookieConsent`                                                 | `getId(kind, name)` for its buttons and switches                     |
+| `Odontogram`, `ToothSurfaces`                                   | `id` (teeth get `<id>-tooth-<fdi>`, surfaces `<id>-surface-<code>`)  |
+
+## In Google Tag Manager
+
+- **Clicks**: a _Click - All Elements_ trigger whose _Click Element_ matches the CSS selector
+  `[data-track], [data-track] *`, so a click on an icon or text inside a button counts too. The
+  event is `ui_click` with `element_id` set to the `data-track` of the **closest** element that has
+  one: _Click Element_ is the exact node clicked (it can be the icon), so a plain attribute variable
+  is not enough. Custom JavaScript variables need `unsafe-eval`, which the projects' CSP blocks, so
+  this lookup lives in a custom variable template.
+- **Views**: an _Element Visibility_ trigger on `[data-track^="section-"]`, event `section_view`
+  with `section_id`.
+- **Scroll**: the built-in scroll depth trigger (25, 50, 75 and 100).
 
 ## When you build a component
 
-- Raw elements: spread `idAttributes(id)` from `@utils`, which renders `id` and `data-testid`
-  together (and nothing without an id).
-- Atoms: render `data-testid={props.id}` before `{...props}`, so a given id doubles as the test id.
+- Raw elements: spread `idAttributes(id)` from `@utils`, which renders `id`, `data-testid` and
+  `data-track` together (and nothing without an id).
+- Atoms: render `data-testid={props.id}` and `data-track={props.id}` before `{...props}`, so a given
+  id doubles as test id and tracking name, and an explicit attribute still wins.
 - An element the component renders by itself needs its own id prop (`closeId`, `summaryId`) or an
   id on the item that produces it (`items[].id`).
 - Cover it in `components/__tests__/ids-and-test-ids.test.tsx`.
