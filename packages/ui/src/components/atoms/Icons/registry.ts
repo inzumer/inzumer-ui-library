@@ -24,6 +24,7 @@ export const ICONS = {
   mail: material.MailIcon,
   medication: material.MedicationIcon,
   menu: material.MenuIcon,
+  'menu-two-lines': material.MenuTwoLinesIcon,
   pause: material.PauseIcon,
   person: material.PersonIcon,
   'play-arrow': material.PlayArrowIcon,

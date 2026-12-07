@@ -9,6 +9,7 @@ export * from './FavoriteIcon';
 export * from './LanguageIcon';
 export * from './MailIcon';
 export * from './MenuIcon';
+export * from './MenuTwoLinesIcon';
 export * from './PauseIcon';
 export * from './PersonIcon';
 export * from './PlayArrowIcon';

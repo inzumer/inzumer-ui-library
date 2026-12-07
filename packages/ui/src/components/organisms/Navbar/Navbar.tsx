@@ -1,4 +1,4 @@
-import { Drawer, MenuIcon } from '@components';
+import { Drawer, MenuTwoLinesIcon } from '@components';
 import { cn, idAttributes } from '@utils';
 import type { VariantProps } from 'class-variance-authority';
 import { useState, type ReactNode } from 'react';
@@ -84,7 +84,7 @@ export const Navbar = ({
             onClick={() => setOpen(true)}
             className={navbarMenuButtonStyles}
           >
-            <MenuIcon className="size-6" />
+            <MenuTwoLinesIcon className="size-6" />
           </button>
           <Drawer
             open={open}
