@@ -51,6 +51,7 @@ import { Stories } from '@inzumer/ui-library';
 - `startIndex` — first story each time it opens
 - `onIndexChange(index)`, `onComplete` — to measure which story people reach and who sees them all
 - `closeId`, `buttonIds` — ids (and test ids) for `previous`, `next` and `pause`
+- `closeTrack`, `buttonTracks` — their `data-track` names for GTM; each item takes `track` too
 
 ## Notes
 

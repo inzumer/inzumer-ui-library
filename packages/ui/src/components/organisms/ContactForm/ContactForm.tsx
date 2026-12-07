@@ -21,6 +21,7 @@ export interface ContactFormReason {
   value: string;
   label: string;
   email?: string;
+  track?: string;
 }
 
 export interface ContactFormProps {
@@ -29,6 +30,8 @@ export interface ContactFormProps {
   email: string;
   titleAs?: 'h2' | 'h3';
   submitId?: string;
+  submitTrack?: string;
+  fieldTracks?: Partial<Record<'name' | 'email' | 'reason' | 'message', string>>;
   className?: string;
   onSend?: (url: string) => void;
 }
@@ -40,6 +43,8 @@ export const ContactForm = ({
   email,
   titleAs = 'h2',
   submitId,
+  submitTrack,
+  fieldTracks = {},
   className,
   onSend = (url) => window.location.assign(url),
 }: ContactFormProps) => {
@@ -84,6 +89,7 @@ export const ContactForm = ({
       </RichText>
       <Input
         id={`${id}-name`}
+        {...idAttributes(undefined, fieldTracks.name)}
         name="name"
         label={labels.name}
         placeholder={labels.namePlaceholder}
@@ -92,6 +98,7 @@ export const ContactForm = ({
       />
       <Input
         id={`${id}-email`}
+        {...idAttributes(undefined, fieldTracks.email)}
         name="email"
         type="email"
         label={labels.email}
@@ -102,10 +109,15 @@ export const ContactForm = ({
       <Dropdown
         ref={reasonRef}
         id={`${id}-reason`}
+        {...idAttributes(undefined, fieldTracks.reason)}
         name="reason"
         label={labels.reason}
         placeholder={labels.reasonPlaceholder}
-        options={reasons.map(({ value, label }) => ({ value, label }))}
+        options={reasons.map(({ value, label, track }) => ({
+          value,
+          label,
+          ...(track && { track }),
+        }))}
         value={reasonValue}
         onChange={chooseReason}
         {...(reasonMissing ? { error: labels.reasonError } : {})}
@@ -113,6 +125,7 @@ export const ContactForm = ({
       />
       <Textarea
         id={`${id}-message`}
+        {...idAttributes(undefined, fieldTracks.message)}
         name="message"
         label={labels.message}
         placeholder={labels.messagePlaceholder}
@@ -120,7 +133,13 @@ export const ContactForm = ({
         rows={4}
         required
       />
-      <Button {...idAttributes(submitId)} type="submit" size="lg" fullWidth className="mt-2">
+      <Button
+        {...idAttributes(submitId, submitTrack)}
+        type="submit"
+        size="lg"
+        fullWidth
+        className="mt-2"
+      >
         {labels.submit}
       </Button>
     </form>

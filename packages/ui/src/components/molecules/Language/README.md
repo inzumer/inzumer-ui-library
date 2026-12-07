@@ -25,7 +25,8 @@ const [value, setValue] = useState('es');
 - `value` / `onChange` — controlled, same pattern as `Switch`
 - No i18n library wiring included — call your i18n library's language-change function from
   `onChange` yourself
-- `options[].id` — stable id (and `data-testid`) for each option, e.g. analytics click triggers
+- `options[].id` — stable id (and `data-testid`) for each option
+- `options[].track` — its `data-track` name for GTM (`home.nav.language.en`)
 - `options[].href` — renders that option as a link (`<a href hreflang>`) so the switch works on
   static sites without passing a function: clicking or pressing Enter opens the page, Arrow keys only
   move focus, and `onChange` becomes optional

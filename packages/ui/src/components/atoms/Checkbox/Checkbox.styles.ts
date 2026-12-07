@@ -1,5 +1,5 @@
-import { peerFocusRingStyles } from '@styles/focus';
 import { cva } from 'class-variance-authority';
+import { peerFocusRingStyles } from '@styles/focus';
 
 export const checkboxLabelStyles = 'inline-flex items-start gap-3';
 

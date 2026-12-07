@@ -29,7 +29,8 @@ import { Dropdown } from '@inzumer/ui-library';
 - `required` — sets `aria-required`; validate it on submit and pass `error` (a hidden input is not
   checked by the browser)
 - `inputSize` (`sm` | `md` | `lg`), `disabled`
-- `id` — the trigger's id (analytics); the list and options derive theirs from it
+- `id` — the trigger's id (and test id); the list and options derive theirs from it
+- `data-track` — the trigger's name for GTM; `options[].track` names each option
 - `name` — submits the value with a surrounding `<form>` through a hidden input
 
 ## Notes

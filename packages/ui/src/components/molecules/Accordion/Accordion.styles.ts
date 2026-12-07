@@ -1,4 +1,5 @@
 import { focusRingStyles } from '@styles/focus';
+
 export const accordionStyles = 'group';
 
 export const accordionSummaryStyles = [

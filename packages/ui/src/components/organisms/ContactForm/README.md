@@ -27,7 +27,8 @@ import { ContactForm } from '@inzumer/ui-library';
 - `reasons` — `{ value, label, email? }`; a reason without `email` goes to `email`
 - `email` — general address
 - `titleAs` — heading level of the title, `h2` (default) or `h3`, to keep the page outline
-- `submitId` — stable id (and `data-testid`) for the submit button, e.g. analytics click triggers
+- `submitId` — stable id (and `data-testid`) for the submit button
+- `submitTrack`, `fieldTracks` (`name`, `email`, `reason`, `message`) and `reasons[].track` — `data-track` names for GTM
 - `onSend(url)` — receives the `mailto:` link; opens it with `window.location.assign` by default
 
 ## Accessibility

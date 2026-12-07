@@ -19,7 +19,7 @@ import { Breadcrumbs } from '@inzumer/ui-library';
 
 ## Props
 
-- `items` — ordered list of `{ label, href, id? }`, rendered as links, in order
+- `items` — ordered list of `{ label, href, id?, track? }`, rendered as links, in order (`track` is the `data-track` name for GTM)
 - `current` — the current page's label, rendered last as plain text (`aria-current="page"`), not a
   link
 - `separator` — defaults to `/`; pass any `ReactNode` (a string, an icon) to replace it

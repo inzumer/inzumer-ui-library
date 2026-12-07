@@ -77,6 +77,7 @@ Output:
 Responsibilities:
 
 - implement component
+- give every interactive element an id (`data-testid`) and a `data-track` name (`tracking-agent`)
 - create tests
 - create stories
 - validate builds

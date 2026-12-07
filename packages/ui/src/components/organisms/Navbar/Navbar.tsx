@@ -12,6 +12,7 @@ import {
 
 export interface NavbarLink {
   id?: string;
+  track?: string;
   href: string;
   label: string;
   current?: boolean;
@@ -22,6 +23,9 @@ export interface NavbarMenu {
   closeLabel: string;
   title?: string;
   id?: string;
+  track?: string;
+  closeTrack?: string;
+  linkTrack?: (track: string) => string;
   className?: string;
 }
 
@@ -55,10 +59,10 @@ export const Navbar = ({
       {brand && <div className="shrink-0">{brand}</div>}
       <nav aria-label={label} className={cn('min-w-0 flex-1', collapsible && 'max-md:hidden')}>
         <ul className={navbarListStyles({ align })}>
-          {links.map(({ id, href, label: text, current }) => (
+          {links.map(({ id, track, href, label: text, current }) => (
             <li key={href}>
               <a
-                {...idAttributes(id)}
+                {...idAttributes(id, track)}
                 href={href}
                 aria-current={current ? 'page' : undefined}
                 className={navbarLinkStyles}
@@ -77,7 +81,7 @@ export const Navbar = ({
       {menu && (
         <>
           <button
-            {...idAttributes(menu.id)}
+            {...idAttributes(menu.id, menu.track)}
             type="button"
             aria-label={menu.label}
             aria-expanded={open}
@@ -93,14 +97,18 @@ export const Navbar = ({
             title={menu.title ?? label}
             titleClassName="sr-only"
             closeLabel={menu.closeLabel}
+            {...(menu.closeTrack && { closeTrack: menu.closeTrack })}
             className={menu.className}
           >
             <nav aria-label={label} className="flex flex-col items-end gap-6 text-end">
               <ul className="flex flex-col items-end">
-                {links.map(({ id, href, label: text, current }) => (
+                {links.map(({ id, track, href, label: text, current }) => (
                   <li key={href}>
                     <a
-                      {...idAttributes(id && `${id}-menu`)}
+                      {...idAttributes(
+                        id && `${id}-menu`,
+                        track && (menu.linkTrack?.(track) ?? track),
+                      )}
                       href={href}
                       aria-current={current ? 'page' : undefined}
                       onClick={close}

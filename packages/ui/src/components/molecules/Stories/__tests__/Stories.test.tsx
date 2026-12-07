@@ -306,4 +306,34 @@ describe('Stories', () => {
 
     expect(vi.getTimerCount()).toBeLessThanOrEqual(baseline);
   });
+
+  it('tracks the stories and their controls', () => {
+    setup({
+      items: [
+        { src: 'lemon.jpg', alt: 'Lemon loaf', track: 'home.novedades.story.limon' },
+        { src: 'scones.jpg', alt: 'Scones' },
+      ],
+      closeTrack: 'home.novedades.button.cerrar',
+      buttonTracks: {
+        previous: 'home.novedades.button.anterior',
+        next: 'home.novedades.button.siguiente',
+        pause: 'home.novedades.button.pausa',
+      },
+    });
+
+    expect(screen.getByRole('button', { name: 'Close' })).toHaveAttribute(
+      'data-track',
+      'home.novedades.button.cerrar',
+    );
+    expect(screen.getByRole('button', { name: 'Pause' })).toHaveAttribute(
+      'data-track',
+      'home.novedades.button.pausa',
+    );
+    expect(screen.getByRole('button', { name: 'Next' })).toHaveAttribute(
+      'data-track',
+      'home.novedades.button.siguiente',
+    );
+    expect(document.querySelector('[data-track="home.novedades.story.limon"]')).not.toBeNull();
+    expect(document.querySelector('[data-track="home.novedades.button.anterior"]')).not.toBeNull();
+  });
 });

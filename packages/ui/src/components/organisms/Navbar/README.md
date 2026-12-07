@@ -24,13 +24,15 @@ import { Navbar } from '@inzumer/ui-library';
 ## Props
 
 - `brand` — logo or name, on the start side
-- `links` — `href`, `label` and `current`
+- `links` — `href`, `label` and `current`, plus `id` (test id) and `track` (`data-track` for GTM)
 - `align` — `start` (next to the brand), `center` or `end` (default)
 - `actions` — nodes on the end side
 - `label` — name of the navigation ("Main" by default)
-- `links[].id` — stable id (and `data-testid`) for each link, e.g. analytics click triggers; in the
-  menu the same link gets `<id>-menu`
-- `menu` — `{ label, closeLabel, title?, id?, className? }`: on screens below `md` the links and the
+- `links[].id` — stable id (and `data-testid`) for each link, in the menu the same
+  link gets `<id>-menu`
+- `menu` — `{ label, closeLabel, title?, id?, track?, closeTrack?, linkTrack?, className? }`: on screens below `md` the links and the
   actions hide and a hamburger button (named `label`, id `id`) opens them in a full-screen `Drawer`
   (restyle it with `className`). Without `menu`, the links scroll sideways
+- `links[].track`, `menu.track`, `menu.closeTrack` — `data-track` names for GTM; in the menu a link
+  keeps its `track` unless `menu.linkTrack(track)` maps it (`home.nav…` → `home.menu…`)
 - `menuContent` — nodes under the links in the menu, e.g. a `Language` selector

@@ -1,5 +1,5 @@
-import { focusRingStyles } from '@styles/focus';
 import { cva } from 'class-variance-authority';
+import { focusRingStyles } from '@styles/focus';
 
 export const languageStyles =
   'inline-flex items-center gap-1 rounded-md border border-(--border-default) bg-(--surface-secondary) p-1';

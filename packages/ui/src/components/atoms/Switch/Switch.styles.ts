@@ -1,5 +1,5 @@
-import { peerFocusRingStyles } from '@styles/focus';
 import { cva } from 'class-variance-authority';
+import { peerFocusRingStyles } from '@styles/focus';
 
 export const switchLabelStyles = 'inline-flex items-center gap-2';
 

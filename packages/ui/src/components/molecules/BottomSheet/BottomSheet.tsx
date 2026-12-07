@@ -22,6 +22,7 @@ export type BottomSheetProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
   footer?: ReactNode;
   closeLabel?: string;
   closeId?: string;
+  closeTrack?: string;
   closeOnBackdropClick?: boolean;
   maxHeight?: 'default' | 'tall';
 };
@@ -35,6 +36,7 @@ export const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
       footer,
       closeLabel,
       closeId,
+      closeTrack,
       closeOnBackdropClick = true,
       maxHeight = 'default',
       className,
@@ -76,6 +78,7 @@ export const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
               variant="ghost"
               size="icon"
               id={closeId}
+              data-track={closeTrack}
               aria-label={closeLabel}
               onClick={onClose}
               className={dialogCloseStyles}

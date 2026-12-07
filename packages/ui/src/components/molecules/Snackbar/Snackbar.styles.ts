@@ -1,5 +1,5 @@
-import { focusRingStyles } from '@styles/focus';
 import { cva } from 'class-variance-authority';
+import { focusRingStyles } from '@styles/focus';
 
 export const snackbarWrapperStyles =
   'pointer-events-none fixed inset-x-0 bottom-[calc(1rem_+_env(safe-area-inset-bottom))] z-50 flex justify-center px-4';

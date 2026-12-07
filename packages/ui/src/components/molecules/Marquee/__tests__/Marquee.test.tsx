@@ -34,11 +34,17 @@ describe('Marquee', () => {
   });
 
   it('should pause and play from its button', () => {
-    renderMarquee({ buttonId: 'tags-pause', pauseLabel: 'Pausar', playLabel: 'Reanudar' });
+    renderMarquee({
+      buttonId: 'tags-pause',
+      buttonTrack: 'home.tags.button.pausa',
+      pauseLabel: 'Pausar',
+      playLabel: 'Reanudar',
+    });
 
     const button = screen.getByRole('button', { name: 'Pausar' });
 
     expect(button).toHaveAttribute('id', 'tags-pause');
+    expect(button).toHaveAttribute('data-track', 'home.tags.button.pausa');
     fireEvent.click(button);
     expect(animation.pause).toHaveBeenCalled();
     expect(screen.getByRole('button', { name: 'Reanudar' })).toBeInTheDocument();

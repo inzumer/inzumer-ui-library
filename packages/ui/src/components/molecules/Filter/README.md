@@ -34,7 +34,7 @@ import { Filter } from '@inzumer/ui-library';
   project's own icon family, `tone` picks a preset and `colors` takes CSS colors (ideally tokens),
   as in `Chip`
 - `value` / `onChange` — the selected option (controlled)
-- `previousLabel` / `nextLabel` — names of the arrow buttons; `buttonIds` gives them stable ids
+- `previousLabel` / `nextLabel` — names of the arrow buttons; `buttonIds` gives them stable ids and `buttonTracks` their `data-track` names; each option takes `id` and `track` too
 - `radius` — the chips' corner radius (`full` by default)
 
 ## Notes

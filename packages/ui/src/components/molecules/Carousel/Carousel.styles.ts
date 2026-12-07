@@ -1,5 +1,5 @@
-import { focusRingStyles } from '@styles/focus';
 import { cva } from 'class-variance-authority';
+import { focusRingStyles } from '@styles/focus';
 
 export const carouselStyles = 'relative flex flex-col gap-3';
 

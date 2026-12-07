@@ -1,5 +1,5 @@
-import { focusRingStyles } from '@styles/focus';
 import { cva } from 'class-variance-authority';
+import { focusRingStyles } from '@styles/focus';
 
 export const navbarStyles =
   'flex items-center gap-4 border-b border-(--border-default) bg-(--surface-primary) px-4 py-2 pt-[calc(0.5rem_+_env(safe-area-inset-top))]';

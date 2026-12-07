@@ -1,4 +1,5 @@
 import { focusRingStyles } from '@styles/focus';
+
 export const chipStyles = [
   'transition',
   focusRingStyles,

@@ -1,4 +1,5 @@
 import { focusRingStyles } from '@styles/focus';
+
 export const fieldControlBase = [
   'flex w-full rounded-md',
   'text-(--input-text) bg-(--input-bg)',

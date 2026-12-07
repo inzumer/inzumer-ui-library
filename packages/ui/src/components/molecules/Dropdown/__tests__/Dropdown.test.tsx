@@ -156,7 +156,9 @@ describe('Dropdown', () => {
     expect(trigger()).toHaveAttribute('aria-required', 'true');
 
     await user.click(trigger());
-    expect(screen.getAllByRole('option').every((o) => o.getAttribute('aria-selected') === 'false')).toBe(true);
+    expect(
+      screen.getAllByRole('option').every((o) => o.getAttribute('aria-selected') === 'false'),
+    ).toBe(true);
     await user.keyboard('{End}{Enter}');
     expect(onChange).toHaveBeenCalledWith('EUR');
   });
