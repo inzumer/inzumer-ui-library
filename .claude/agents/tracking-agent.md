@@ -39,7 +39,9 @@ is not done until every interactive element it renders can be tested (id) and me
   `component`: what was used (`button`, `link`, `input`, `accordion`, `language`, `modal`,
   `section` for view tracking). `action`: what it does, in the project's language.
 - Projects take the names from their Figma file. `trackName(page, section, component, action)`
-  builds one.
+  builds and validates one. For parts shared by every page (menu, footer, cookies), projects use
+  `trackerFor(path, { routes, locales })`, which reads the page from their route map, never from
+  the raw path.
 - Names are fixed strings. Never build them from user data, database ids, free text or anything
   personal or clinical. The lib never generates a tracking name.
 
@@ -47,6 +49,7 @@ is not done until every interactive element it renders can be tested (id) and me
 
 - Ids: `components/__tests__/ids-and-test-ids.test.tsx`.
 - Tracking names: `components/__tests__/tracking.test.tsx`, present when given and absent when not.
+- Helpers: `utils/track/__tests__/track.test.ts` (validation, locale, query, dynamic segments).
 
 ---
 

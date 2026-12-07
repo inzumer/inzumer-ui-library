@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { idAttributes, trackName } from '../ids';
+import { idAttributes } from '../ids';
 
 describe('idAttributes', () => {
   it('returns the id twice: as id and as data-testid', () => {
@@ -23,13 +23,5 @@ describe('idAttributes', () => {
   it('returns nothing without an id or a tracking name', () => {
     expect(idAttributes()).toStrictEqual({});
     expect(idAttributes('', '')).toStrictEqual({});
-  });
-});
-
-describe('trackName', () => {
-  it('joins page, section, component and action with dots', () => {
-    expect(trackName('home', 'hero', 'button', 'descarga-android')).toBe(
-      'home.hero.button.descarga-android',
-    );
   });
 });

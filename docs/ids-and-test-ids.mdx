@@ -42,7 +42,35 @@ Example: `home.hero.button.descarga-android`.
 - Never put personal or health data, database ids or free text in a name: they are fixed strings,
   so GTM only ever receives what the design defined.
 - Without a tracking name, nothing is added: the lib never generates one.
-- `trackName(page, section, component, action)` from the lib builds one.
+- `trackName(page, section, component, action)` from the lib builds one and throws if a part is
+  not lowercase kebab case, so a wrong name fails in tests before it reaches GTM.
+
+## The page part from the path
+
+The menu, the footer and the cookie banner appear on every page, so their page part depends on
+where they render. `trackerFor(path, options)` reads it from the current path with the project's
+route map and returns a builder for the other three parts:
+
+```ts
+import { trackerFor } from '@inzumer/ui-library';
+
+const ROUTES = { '/': 'home', '/plans': 'planes', '/history/:id': 'historial-detalle' };
+
+const track = trackerFor(Astro.url.pathname, { routes: ROUTES, locales: ['es', 'en', 'it'] });
+
+track('nav', 'link', 'planes'); // on /en/plans → 'planes.nav.link.planes'
+```
+
+- The route map is the only source of page names: the lib never turns a path into a name, so ids,
+  slugs and query strings never reach GTM.
+- It drops the locale prefix (`locales`), query, hash, trailing slash and `.html`, and is not case
+  sensitive.
+- `:param` segments match any value (`/history/:id`) without exposing it.
+- An unknown path gives `fallback` (`unknown` by default).
+- Page names and parts are validated like `trackName`.
+- `pageFromPath(path, options)` returns only the page; `isTrackPart(value)` checks one part.
+- It works at build time in static sites (`Astro.url.pathname`) and in the browser
+  (`window.location.pathname`).
 - Sections the project wants to see in view take `data-track` on their wrapper, with `section` as
   the component: `home.planes.section.view`.
 
