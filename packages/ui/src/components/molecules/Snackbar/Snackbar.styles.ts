@@ -1,3 +1,4 @@
+import { focusRingStyles } from '@styles/focus';
 import { cva } from 'class-variance-authority';
 
 export const snackbarWrapperStyles =
@@ -25,5 +26,5 @@ export const snackbarStyles = cva(
 export const snackbarActionStyles = [
   '-my-2 -mr-2 inline-flex min-h-11 shrink-0 items-center rounded-sm px-2',
   'font-semibold text-(--snackbar-text) underline underline-offset-2',
-  'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-(--border-focus)',
+  focusRingStyles,
 ].join(' ');

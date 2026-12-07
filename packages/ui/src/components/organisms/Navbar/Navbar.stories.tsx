@@ -36,3 +36,11 @@ export const Centered: Story = { args: { align: 'center' } };
 export const WithActions: Story = {
   args: { actions: <button type="button">ES</button> },
 };
+
+export const WithMenu: Story = {
+  args: {
+    menu: { label: 'Abrir menú', closeLabel: 'Cerrar menú', id: 'nav-menu' },
+    menuContent: <span>ES · EN</span>,
+  },
+  parameters: { viewport: { defaultViewport: 'mobile1' } },
+};

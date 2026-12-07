@@ -1,3 +1,4 @@
+import { focusRingStyles } from '@styles/focus';
 import { cva } from 'class-variance-authority';
 
 export const navbarStyles =
@@ -20,6 +21,18 @@ export const navbarLinkStyles = [
   'inline-flex min-h-11 items-center rounded-md px-3 text-(--text-secondary)',
   'transition-colors motion-reduce:transition-none',
   'hover:bg-(--surface-secondary) hover:text-(--text-primary)',
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-focus)',
+  focusRingStyles,
   'aria-[current=page]:font-semibold aria-[current=page]:text-(--text-primary)',
+].join(' ');
+
+export const navbarMenuButtonStyles = [
+  'ms-auto inline-flex size-11 shrink-0 items-center justify-center rounded-md text-(--text-primary) md:hidden',
+  'hover:bg-(--surface-secondary)',
+  focusRingStyles,
+].join(' ');
+
+export const navbarMenuLinkStyles = [
+  'flex min-h-14 items-center justify-end rounded-md text-xl font-semibold text-inherit',
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
+  'aria-[current=page]:underline aria-[current=page]:underline-offset-8',
 ].join(' ');

@@ -7,10 +7,14 @@ and are hidden from assistive tech: name the control that holds them.
 
 Cite them by their **kebab-case id** with `Icon`, or import the component:
 
-| Group     | Ids                                                                                                                                                                                       |
-| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Interface | `arrow-forward`, `bookmark`, `check`, `chevron-left`, `chevron-right`, `close`, `expand-more`, `favorite`, `language`, `mail`, `menu`, `pause`, `person`, `play-arrow`, `search`, `share` |
-| Networks  | `facebook`, `github`, `instagram`, `linkedin`, `pinterest`, `tiktok`, `whatsapp`, `x`, `youtube`                                                                                          |
+| Group       | Ids                                                                                                                                                                                                                                        |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Interface   | `add`, `arrow-forward`, `bookmark`, `check`, `chevron-left`, `chevron-right`, `close`, `document`, `download`, `expand-more`, `favorite`, `language`, `mail`, `menu`, `menu-two-lines`, `pause`, `person`, `play-arrow`, `search`, `share` |
+| Health      | `dentistry`, `family`, `medication`, `prescription`, `study`                                                                                                                                                                               |
+| Security    | `fingerprint`, `lock`, `scan-qr`, `shield`                                                                                                                                                                                                 |
+| Status      | `check-circle`, `info`, `warning`                                                                                                                                                                                                          |
+| Specialties | `general-practice`, `cardiology`, `pediatrics`, `gynecology`, `urology`, `vaccines`, `allergies` (Notedoc line icons, 20×20)                                                                                                               |
+| Networks    | `facebook`, `github`, `instagram`, `linkedin`, `pinterest`, `tiktok`, `whatsapp`, `x`, `youtube`                                                                                                                                           |
 
 ## Usage
 

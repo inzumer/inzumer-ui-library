@@ -1,6 +1,13 @@
 import { Button, Modal, RichText, Switch } from '@components';
 import { cn } from '@utils';
-import { useId, useState, type ReactNode } from 'react';
+import { useEffect, useId, useState, type ReactNode } from 'react';
+import {
+  COOKIE_CONSENT_CHANGE_EVENT,
+  COOKIE_CONSENT_OPEN_EVENT,
+  readConsentCookie,
+  serializeConsentCookie,
+  type CookieConsentStorage,
+} from './consentStorage';
 import {
   cookieBannerActionsStyles,
   cookieBannerButtonStyles,
@@ -43,8 +50,9 @@ export interface CookieConsentLabels {
 export interface CookieConsentProps {
   mode: CookieConsentMode;
   categories: CookieCategory[];
-  value: CookieChoices | null;
-  onChange: (value: CookieChoices) => void;
+  value?: CookieChoices | null;
+  onChange?: (value: CookieChoices) => void;
+  storage?: CookieConsentStorage;
   labels: CookieConsentLabels;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -107,12 +115,13 @@ const CategoryList = ({
   </ul>
 );
 
-/** Controlled cookie consent in three modes; accepting and rejecting weigh the same (GDPR). */
+/** Cookie consent in three modes, controlled or kept in a cookie with `storage`; rejecting and accepting weigh the same (GDPR). */
 export const CookieConsent = ({
   mode,
   categories,
-  value,
-  onChange,
+  value: controlledValue,
+  onChange: onControlledChange,
+  storage,
   labels,
   open,
   onOpenChange,
@@ -124,6 +133,37 @@ export const CookieConsent = ({
     getId ? getId(kind, name) : `${baseId}-${kind}-${name}`;
   const titleId = useId();
   const [innerOpen, setInnerOpen] = useState(false);
+  const [stored, setStored] = useState<CookieChoices | null | undefined>(undefined);
+  const value = storage ? (stored ?? null) : (controlledValue ?? null);
+  const storageKey = storage && `${storage.name}:${storage.version}`;
+
+  useEffect(() => {
+    if (!storage) {
+      return undefined;
+    }
+
+    setStored(readConsentCookie(document.cookie, storage));
+
+    const openPreferences = () => {
+      setInnerOpen(true);
+      onOpenChange?.(true);
+    };
+
+    window.addEventListener(COOKIE_CONSENT_OPEN_EVENT, openPreferences);
+
+    return () => window.removeEventListener(COOKIE_CONSENT_OPEN_EVENT, openPreferences);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [storageKey]);
+
+  const onChange = (next: CookieChoices) => {
+    if (storage) {
+      document.cookie = serializeConsentCookie(storage, next);
+      setStored(next);
+      window.dispatchEvent(new CustomEvent(COOKIE_CONSENT_CHANGE_EVENT, { detail: next }));
+    }
+
+    onControlledChange?.(next);
+  };
   const [draft, setDraft] = useState<CookieChoices>({});
   const preferencesOpen = open ?? innerOpen;
   const [wasOpen, setWasOpen] = useState(preferencesOpen);
@@ -144,6 +184,10 @@ export const CookieConsent = ({
     mode === 'inline'
       ? onChange({ ...choicesFor(categories, false), ...value, [categoryId]: enabled })
       : setDraft((current) => ({ ...current, [categoryId]: enabled }));
+
+  if (storage && stored === undefined) {
+    return null;
+  }
 
   if (mode === 'inline') {
     return (
@@ -172,14 +216,6 @@ export const CookieConsent = ({
             </RichText>
             <div className={cookieBannerActionsStyles}>
               <Button
-                id={id('button', 'accept')}
-                type="button"
-                className={cookieBannerButtonStyles}
-                onClick={() => onChange(choicesFor(categories, true))}
-              >
-                {labels.accept}
-              </Button>
-              <Button
                 id={id('button', 'reject')}
                 type="button"
                 variant="secondary"
@@ -187,6 +223,15 @@ export const CookieConsent = ({
                 onClick={() => onChange(choicesFor(categories, false))}
               >
                 {labels.reject}
+              </Button>
+              <Button
+                id={id('button', 'accept')}
+                type="button"
+                variant="secondary"
+                className={cookieBannerButtonStyles}
+                onClick={() => onChange(choicesFor(categories, true))}
+              >
+                {labels.accept}
               </Button>
               <Button
                 id={id('button', 'customize')}

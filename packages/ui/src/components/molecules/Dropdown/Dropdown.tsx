@@ -17,6 +17,7 @@ import {
   dropdownChevronStyles,
   dropdownListStyles,
   dropdownOptionStyles,
+  dropdownPlaceholderStyles,
   dropdownTriggerStyles,
   dropdownValueStyles,
 } from './Dropdown.styles';
@@ -31,9 +32,11 @@ export type DropdownProps = VariantProps<typeof selectStyles> & {
   options: DropdownOption[];
   value: string;
   onChange: (value: string) => void;
+  placeholder?: string;
   hint?: string;
   error?: string;
   disabled?: boolean;
+  required?: boolean;
   id?: string;
   name?: string;
   className?: string;
@@ -47,9 +50,11 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(
       options,
       value,
       onChange,
+      placeholder,
       hint,
       error,
       disabled,
+      required,
       id: idProp,
       name,
       inputSize,
@@ -65,11 +70,11 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(
     const containerRef = useRef<HTMLDivElement>(null);
     const listRef = useRef<HTMLUListElement>(null);
     const [open, setOpen] = useState(false);
-    const selectedIndex = Math.max(
-      0,
-      options.findIndex((option) => option.value === value),
-    );
-    const [activeIndex, setActiveIndex] = useState(selectedIndex);
+    const matchIndex = options.findIndex((option) => option.value === value);
+    const selectedIndex = matchIndex < 0 && !placeholder ? 0 : matchIndex;
+    const startIndex = Math.max(0, selectedIndex);
+    const showsPlaceholder = selectedIndex < 0;
+    const [activeIndex, setActiveIndex] = useState(startIndex);
     const last = options.length - 1;
     const resolvedState = error ? 'error' : state;
 
@@ -117,12 +122,12 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(
     };
 
     const closedKeys: Record<string, () => void> = {
-      ArrowDown: () => openAt(selectedIndex),
-      ArrowUp: () => openAt(selectedIndex),
+      ArrowDown: () => openAt(startIndex),
+      ArrowUp: () => openAt(startIndex),
       Home: () => openAt(0),
       End: () => openAt(last),
-      Enter: () => openAt(selectedIndex),
-      ' ': () => openAt(selectedIndex),
+      Enter: () => openAt(startIndex),
+      ' ': () => openAt(startIndex),
     };
 
     const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
@@ -172,13 +177,21 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(
             aria-labelledby={`${labelId} ${id}`}
             aria-activedescendant={open ? `${id}-option-${activeIndex}` : undefined}
             {...fieldAria(id, { hint, error })}
+            aria-required={required || undefined}
             disabled={disabled}
-            onClick={() => (open ? close() : openAt(selectedIndex))}
+            onClick={() => (open ? close() : openAt(startIndex))}
             onKeyDown={handleKeyDown}
             className={cn(selectStyles({ state: resolvedState, inputSize }), dropdownTriggerStyles)}
           >
-            <RichText as="span" variant="s3" className={cn(dropdownValueStyles, 'text-inherit')}>
-              {options[selectedIndex]?.label}
+            <RichText
+              as="span"
+              variant="s3"
+              className={cn(
+                dropdownValueStyles,
+                showsPlaceholder ? dropdownPlaceholderStyles : 'text-inherit',
+              )}
+            >
+              {showsPlaceholder ? placeholder : options[selectedIndex]?.label}
             </RichText>
           </button>
           <Icon

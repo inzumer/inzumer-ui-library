@@ -1,8 +1,9 @@
 # CookieConsent
 
 Cookie consent in one component, with three modes: the **banner** at the bottom of the page, the
-**preferences dialog** and the **inline** settings for a privacy or settings page. Controlled: you
-store the answer and load non-essential scripts only after the person allows them.
+**preferences dialog** and the **inline** settings for a privacy or settings page. Controlled (you
+store the answer) or, with `storage`, kept in a first-party cookie by the component itself. Either
+way, load non-essential scripts only after the person allows them.
 
 ## Usage
 
@@ -44,6 +45,19 @@ const categories = [
 | `modal`  | Only the dialog, controlled with `open` / `onOpenChange`                      | The saved preferences                      |
 | `inline` | The category list with switches (no buttons, no heading: the page gives them) | The answer after each switch               |
 
+On a static site (Astro) no function has to cross into the island: pass `storage`, listen for the
+change event and reopen the preferences with the open event.
+
+```astro
+<CookieConsent client:idle mode="banner" categories={categories} labels={labels}
+  storage={{ name: 'site_consent', version: 1 }} />
+<script>
+  import { COOKIE_CONSENT_CHANGE_EVENT, COOKIE_CONSENT_OPEN_EVENT } from '@inzumer/ui-library';
+  window.addEventListener(COOKIE_CONSENT_CHANGE_EVENT, (event) => applyConsent(event.detail));
+  settingsLink.addEventListener('click', () => window.dispatchEvent(new Event(COOKIE_CONSENT_OPEN_EVENT)));
+</script>
+```
+
 ## Props
 
 - `categories` — `{ id, title, description, required? }`; required ones show `labels.required`
@@ -51,13 +65,18 @@ const categories = [
 - `value` — `Record<string, boolean>` of the optional categories, or `null` while unanswered
 - `labels` — `title`, `description` (banner), `accept`, `reject`, `customize`,
   `preferencesTitle`, `preferencesDescription?`, `save`, `cancel`, `required`
+- `storage` — `{ name, version, days? }`: reads and writes the answer in that cookie
+  (`{ version, choices, savedAt }`, `Secure`, `SameSite=Lax`, 365 days by default), renders nothing
+  until it has read it, dispatches `COOKIE_CONSENT_CHANGE_EVENT` on `window` with the choices as
+  `detail` and opens the preferences on `COOKIE_CONSENT_OPEN_EVENT`. `value` and `onChange` become
+  optional (`onChange` still runs). `readConsentCookie` reads the same cookie elsewhere
 - `getId(kind, name)` — stable ids for buttons (`accept`, `reject`, `customize`, `save`,
   `cancel`) and switches (category id), e.g. analytics click triggers
 
 ## Notes
 
-- Rejecting is as easy as accepting (GDPR / ePrivacy): same size and prominence, nothing
-  pre-selected; customizing starts with every optional category off.
+- Rejecting is as easy as accepting (GDPR / ePrivacy): Reject comes first and both share the same
+  variant, size and prominence, nothing pre-selected; customizing starts with every optional category off.
 - The banner is a labelled `region`, not a modal: the page stays usable while it's shown.
 - The dialog is the library `Modal` (focus trapped, Escape closes). It starts from the saved
   answer every time it opens; cancelling discards the changes.

@@ -1,3 +1,4 @@
+import { focusRingStyles } from '@styles/focus';
 import { cva } from 'class-variance-authority';
 
 export const carouselStyles = 'relative flex flex-col gap-3';
@@ -27,7 +28,7 @@ export const carouselIndicatorsStyles = 'flex flex-wrap items-center justify-cen
 
 export const carouselIndicatorStyles = [
   'flex h-6 min-w-6 items-center justify-center rounded-full',
-  'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-(--border-focus)',
+  focusRingStyles,
 ].join(' ');
 
 export const carouselDotStyles = cva(

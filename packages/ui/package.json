@@ -117,6 +117,10 @@
       "types": "./dist/components/organisms/CookieConsent/index.d.ts",
       "import": "./dist/components/organisms/CookieConsent/index.js"
     },
+    "./contact-form": {
+      "types": "./dist/components/organisms/ContactForm/index.d.ts",
+      "import": "./dist/components/organisms/ContactForm/index.js"
+    },
     "./drawer": {
       "types": "./dist/components/molecules/Drawer/index.d.ts",
       "import": "./dist/components/molecules/Drawer/index.js"

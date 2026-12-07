@@ -1,3 +1,4 @@
+import { peerFocusRingStyles } from '@styles/focus';
 import { cva } from 'class-variance-authority';
 
 export const switchLabelStyles = 'inline-flex items-center gap-2';
@@ -13,7 +14,7 @@ export const switchLabelTextStyles = 'text-sm text-(--text-primary)';
 export const switchTrackStyles = cva(
   [
     'absolute inset-0 rounded-full transition-colors duration-150 ease-in-out',
-    'peer-focus-visible:ring-2 peer-focus-visible:ring-(--border-focus) peer-focus-visible:ring-offset-2',
+    peerFocusRingStyles,
     'peer-disabled:cursor-not-allowed peer-disabled:opacity-50',
   ],
   {
