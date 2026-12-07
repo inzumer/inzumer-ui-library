@@ -104,3 +104,13 @@ export const WithMedia: Story = {
     media: <Image src={photos.scones.src} alt={photos.scones.alt} rounded="md" />,
   },
 };
+
+export const WithDecoration: Story = {
+  args: {
+    appearance: 'gradient',
+    align: 'center',
+    decoration: (
+      <span className="absolute top-1/2 left-1/2 size-[480px] -translate-1/2 rounded-full border border-white/20" />
+    ),
+  },
+};

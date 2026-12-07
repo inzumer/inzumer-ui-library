@@ -8,6 +8,7 @@ import {
   BANNER_IMAGE_PLACEMENT,
   bannerActionsStyles,
   bannerContentStyles,
+  bannerDecorationStyles,
   bannerDescriptionStyles,
   bannerImageBackground,
   bannerImageContentStyles,
@@ -30,6 +31,7 @@ export type BannerProps = Omit<HTMLAttributes<HTMLElement>, 'title'> &
     description?: ReactNode;
     actions?: ReactNode;
     media?: ReactNode;
+    decoration?: ReactNode;
     image?: string;
     overlayColor?: BannerOverlayColor;
     overlayPosition?: BannerOverlayPosition;
@@ -58,6 +60,7 @@ export const Banner = forwardRef<HTMLElement, BannerProps>(
       description,
       actions,
       media,
+      decoration,
       image,
       overlayColor = 'black',
       overlayPosition = 'left',
@@ -82,6 +85,7 @@ export const Banner = forwardRef<HTMLElement, BannerProps>(
         aria-labelledby={titleId}
         className={cn(
           bannerStyles({ appearance, align: resolvedAlign }),
+          decoration && 'isolate',
           isImage && [
             bannerImageStyles,
             BANNER_IMAGE_PLACEMENT[overlayPosition],
@@ -92,6 +96,11 @@ export const Banner = forwardRef<HTMLElement, BannerProps>(
         style={{ ...(background && { backgroundImage: background }), ...style } as CSSProperties}
         {...props}
       >
+        {decoration && (
+          <div aria-hidden="true" className={bannerDecorationStyles}>
+            {decoration}
+          </div>
+        )}
         <div
           className={cn(
             bannerContentStyles({ align: resolvedAlign }),
