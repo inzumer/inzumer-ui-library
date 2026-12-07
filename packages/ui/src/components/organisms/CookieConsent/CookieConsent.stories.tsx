@@ -62,7 +62,7 @@ const args: CookieConsentProps = {
 
 /** A stateful host, as an app would use it: the answer lives outside the component. */
 const Host = (props: CookieConsentProps) => {
-  const [value, setValue] = useState<CookieChoices | null>(props.value);
+  const [value, setValue] = useState<CookieChoices | null>(props.value ?? null);
   const [open, setOpen] = useState(false);
 
   return (
