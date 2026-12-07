@@ -86,12 +86,11 @@ per-component prop tables.
 Scaffolded (`organisms/index.ts`, `templates/index.ts`) but currently empty — reserved for more
 composite, page-section-level components as they're needed.
 
-## Special
+## Domain components
 
-`special/` holds domain components that are not general purpose but are shared by more than one
-project, like `Odontogram` and `ToothSurfaces`. They follow every convention above, stay generic
-(they get their data already computed and their copy through `labels`) and have their own subpath,
-so a project that does not use them never loads them. Their stories live under `Special/`.
+There is no `special/` tier anymore. A domain component used by a single app (like the Notedoc
+odontogram) lives in that app's repository. Domain icons, like the medical specialties, are regular
+icons in the `Icon` registry.
 
 ## Adding a new component
 
