@@ -1,5 +1,19 @@
 # @inzumer/ui-library
 
+## 4.0.0
+
+### Major Changes
+
+- e805302: Removed `Odontogram` and `ToothSurfaces` (with the `./odontogram` and `./tooth-surfaces` subpaths, the FDI helpers and `ODONTOGRAM_LABELS`). They are used by a single app, so they now live in that app's repository.
+
+### Minor Changes
+
+- bfc61b7: Tracking names for Google Tag Manager, separate from ids: every element a component renders by itself takes a `data-track` name next to its id (`closeTrack`, `summaryTrack`, `linkTrack`, `buttonTrack`, `buttonTracks`, `getTrack`, and `track` on `items`, `links`, `options` and `action`). `Dropdown` takes `data-track`. `idAttributes(id, track)` renders it `trackName(page, section, component, action)` builds and validates names like `home.hero.button.descarga-android`, and `trackerFor(path, { routes, locales })` / `pageFromPath` take the page part from the current path with the project's route map (locale prefix, query and dynamic segments never leak). Docs, CLAUDE.md and the new `tracking` agent describe the convention.
+
+### Patch Changes
+
+- c42708e: `Dropdown` drops `aria-haspopup="listbox"`, which a combobox already implies: with it, axe asks to review `aria-controls` on every collapsed dropdown.
+
 ## 3.9.0
 
 ### Minor Changes
