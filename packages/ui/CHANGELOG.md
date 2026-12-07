@@ -1,5 +1,16 @@
 # @inzumer/ui-library
 
+## 3.9.0
+
+### Minor Changes
+
+- 38e5ad8: New `ContactForm` organism: library fields that open the visitor's mail app addressed to the team of the chosen reason, with no backend.
+- f1eba6f: `CookieConsent`: optional `storage` keeps the answer in a first-party cookie, announces changes with `COOKIE_CONSENT_CHANGE_EVENT` and reopens on `COOKIE_CONSENT_OPEN_EVENT`, so static sites need no wrapper. The banner now shows Reject before Accept with the same variant.
+- eafb962: `Dropdown`: `placeholder` while no option is chosen and `required` (`aria-required`). `ContactForm` picks the reason with `Dropdown`, so the list keeps the theme on every device.
+- eafb962: Shared focus ring: `focusRingStyles` and `peerFocusRingStyles` (exported) are the one keyboard focus style of `Button`, fields (`Input`, `Select`, `Textarea`, `Dropdown`), `Chip`, `IconLink`, `Language`, `Navbar`, `Carousel`, `Accordion`, `Snackbar`, `Switch` and `Checkbox`. Fields move from an inset ring to the outer ring of buttons. `Textarea` grows up to `max-h-80` and then scrolls.
+- a5ca229: `Navbar` accepts `menu` and `menuContent`: below `md` the links and actions collapse into a hamburger button that opens them in a full-screen `Drawer`. The menu button uses the new two-line `menu-two-lines` icon (same height as `menu`).
+- 2f6de4c: Icons: new Material ids `add`, `check-circle`, `dentistry`, `document`, `download`, `family`, `fingerprint`, `info`, `lock`, `medication`, `prescription`, `scan-qr`, `shield`, `study` and `warning`. Specialty line icons from Notedoc: `general-practice`, `cardiology`, `pediatrics`, `gynecology`, `urology`, `vaccines` and `allergies`.
+
 ## 3.8.0
 
 ### Minor Changes

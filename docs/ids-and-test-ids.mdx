@@ -80,22 +80,23 @@ Atoms (`Button`, `Chip`, `Link`, `IconLink`, `Input`, `Textarea`, `Select`, `Swi
 and `Dropdown` take `id` and `data-track` like any HTML attribute. Elements a component renders by
 itself have their own props:
 
-| Component                        | Id prop                                              | Tracking prop                                 |
-| -------------------------------- | ---------------------------------------------------- | --------------------------------------------- |
-| `Accordion`                      | `summaryId`                                          | `summaryTrack`                                |
-| `Breadcrumbs`                    | `items[].id`                                         | `items[].track`                               |
-| `Carousel`                       | `buttonIds` (`previous`, `next`, `indicator(index)`) | `buttonTracks` (same keys)                    |
-| `Filter`                         | `buttonIds` (`previous`, `next`), `options[].id`     | `buttonTracks`, `options[].track`             |
-| `Language`                       | `options[].id`                                       | `options[].track`                             |
-| `Navbar`                         | `links[].id`                                         | `links[].track`                               |
-| `SocialLinks`                    | `links[].id`                                         | `links[].track`                               |
-| `Showcase`                       | `linkId`                                             | `linkTrack`                                   |
-| `Marquee`                        | `buttonId`                                           | `buttonTrack`                                 |
-| `Modal`, `BottomSheet`, `Drawer` | `closeId`                                            | `closeTrack`                                  |
-| `Snackbar`                       | `action.id`                                          | `action.track`                                |
-| `Stories`                        | `closeId`, `buttonIds`, `items[].id`                 | `closeTrack`, `buttonTracks`, `items[].track` |
-| `CookieConsent`                  | `getId(kind, name)`                                  | `getTrack(kind, name)`                        |
-| `Dropdown` options               | `<id>-option-<n>`                                    | `options[].track`                             |
+| Component                        | Id prop                                              | Tracking prop                                                             |
+| -------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------- |
+| `Accordion`                      | `summaryId`                                          | `summaryTrack`                                                            |
+| `Breadcrumbs`                    | `items[].id`                                         | `items[].track`                                                           |
+| `Carousel`                       | `buttonIds` (`previous`, `next`, `indicator(index)`) | `buttonTracks` (same keys)                                                |
+| `Filter`                         | `buttonIds` (`previous`, `next`), `options[].id`     | `buttonTracks`, `options[].track`                                         |
+| `Language`                       | `options[].id`                                       | `options[].track`                                                         |
+| `Navbar`                         | `links[].id` (`<id>-menu` in the menu), `menu.id`    | `links[].track`, `menu.track`, `menu.closeTrack`, `menu.linkTrack(track)` |
+| `ContactForm`                    | `submitId`                                           | `submitTrack`, `fieldTracks`, `reasons[].track`                           |
+| `SocialLinks`                    | `links[].id`                                         | `links[].track`                                                           |
+| `Showcase`                       | `linkId`                                             | `linkTrack`                                                               |
+| `Marquee`                        | `buttonId`                                           | `buttonTrack`                                                             |
+| `Modal`, `BottomSheet`, `Drawer` | `closeId`                                            | `closeTrack`                                                              |
+| `Snackbar`                       | `action.id`                                          | `action.track`                                                            |
+| `Stories`                        | `closeId`, `buttonIds`, `items[].id`                 | `closeTrack`, `buttonTracks`, `items[].track`                             |
+| `CookieConsent`                  | `getId(kind, name)`                                  | `getTrack(kind, name)`                                                    |
+| `Dropdown` options               | `<id>-option-<n>`                                    | `options[].track`                                                         |
 
 ## In Google Tag Manager
 

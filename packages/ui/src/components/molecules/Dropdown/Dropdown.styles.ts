@@ -4,6 +4,8 @@ export const dropdownTriggerStyles = 'items-center text-left';
 
 export const dropdownValueStyles = 'truncate';
 
+export const dropdownPlaceholderStyles = 'text-(--input-placeholder)';
+
 export const dropdownChevronStyles = 'transition-transform duration-150 ease-out';
 
 export const dropdownListStyles = [

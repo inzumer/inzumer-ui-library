@@ -1,6 +1,6 @@
 {
   "name": "@inzumer/ui-library",
-  "version": "3.8.0",
+  "version": "3.9.0",
   "private": false,
   "description": "React UI component library for the Inzumer design system",
   "license": "MIT",
@@ -116,6 +116,10 @@
     "./cookie-consent": {
       "types": "./dist/components/organisms/CookieConsent/index.d.ts",
       "import": "./dist/components/organisms/CookieConsent/index.js"
+    },
+    "./contact-form": {
+      "types": "./dist/components/organisms/ContactForm/index.d.ts",
+      "import": "./dist/components/organisms/ContactForm/index.js"
     },
     "./drawer": {
       "types": "./dist/components/molecules/Drawer/index.d.ts",

@@ -137,4 +137,29 @@ describe('Dropdown', () => {
     expect(trigger()).toHaveTextContent('ARS — Argentine peso');
     expect(trigger()).toBeDisabled();
   });
+
+  it('shows the placeholder until an option is picked, and marks it required', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(
+      <Dropdown
+        label="Currency"
+        options={options}
+        value=""
+        placeholder="Pick a currency"
+        onChange={onChange}
+        required
+      />,
+    );
+
+    expect(trigger()).toHaveTextContent('Pick a currency');
+    expect(trigger()).toHaveAttribute('aria-required', 'true');
+
+    await user.click(trigger());
+    expect(
+      screen.getAllByRole('option').every((o) => o.getAttribute('aria-selected') === 'false'),
+    ).toBe(true);
+    await user.keyboard('{End}{Enter}');
+    expect(onChange).toHaveBeenCalledWith('EUR');
+  });
 });

@@ -1,4 +1,5 @@
 import { cva } from 'class-variance-authority';
+import { peerFocusRingStyles } from '@styles/focus';
 
 export const checkboxLabelStyles = 'inline-flex items-start gap-3';
 
@@ -14,7 +15,7 @@ export const checkboxLabelTextStyles = 'pt-0.5 text-sm text-(--text-primary)';
 export const checkboxBoxStyles = cva(
   [
     'inline-flex h-5 w-5 items-center justify-center rounded-sm border-2 transition-colors duration-150 ease-in-out',
-    'peer-focus-visible:ring-2 peer-focus-visible:ring-(--border-focus) peer-focus-visible:ring-offset-2',
+    peerFocusRingStyles,
     'peer-disabled:cursor-not-allowed peer-disabled:opacity-50',
   ],
   {

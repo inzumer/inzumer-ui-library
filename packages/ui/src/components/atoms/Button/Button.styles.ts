@@ -1,4 +1,5 @@
 import { cva } from 'class-variance-authority';
+import { focusRingStyles } from '@styles/focus';
 
 export const buttonStyles = cva(
   [
@@ -6,7 +7,7 @@ export const buttonStyles = cva(
     'font-medium text-sm leading-none',
     'rounded-md',
     'transition-colors duration-150 ease-in-out',
-    'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-(--border-focus) focus-visible:ring-offset-2',
+    focusRingStyles,
     'disabled:pointer-events-none disabled:opacity-50',
     'aria-busy:cursor-wait aria-busy:animate-pulse aria-busy:opacity-80 motion-reduce:aria-busy:animate-[pulse_2.4s_ease-in-out_infinite]',
     'select-none',

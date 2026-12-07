@@ -1,6 +1,8 @@
+import { focusRingStyles } from '@styles/focus';
+
 export const chipStyles = [
   'transition',
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-focus)',
+  focusRingStyles,
   'disabled:cursor-not-allowed disabled:opacity-50',
 ].join(' ');
 

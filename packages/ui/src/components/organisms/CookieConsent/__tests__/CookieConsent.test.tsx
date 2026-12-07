@@ -1,8 +1,16 @@
-import { CookieConsent, type CookieChoices, type CookieConsentProps } from '@components';
-import { render, screen, waitFor } from '@testing-library/react';
+import {
+  COOKIE_CONSENT_CHANGE_EVENT,
+  COOKIE_CONSENT_OPEN_EVENT,
+  CookieConsent,
+  readConsentCookie,
+  serializeConsentCookie,
+  type CookieChoices,
+  type CookieConsentProps,
+} from '@components';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { useState } from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const categories = [
   { id: 'necessary', title: 'Necessary', description: 'Settings on this device.', required: true },
@@ -162,5 +170,86 @@ describe('CookieConsent', () => {
       'consent-button-accept',
     );
     expect(screen.getByRole('region')).toHaveClass('custom-class', 'fixed');
+  });
+
+  describe('with storage', () => {
+    const storage = { name: 'site_consent', version: 2 };
+
+    afterEach(() => vi.restoreAllMocks());
+
+    it('should offer rejecting before accepting with the same weight', () => {
+      render(<Controlled />);
+
+      const [reject, accept] = screen.getAllByRole('button');
+
+      expect(reject).toHaveTextContent('Reject');
+      expect(accept).toHaveTextContent('Accept');
+      expect(accept?.className).toBe(reject?.className);
+    });
+
+    it('should save the answer in its cookie and announce it', async () => {
+      const user = userEvent.setup();
+      const setCookie = vi.spyOn(document, 'cookie', 'set');
+      const announced = vi.fn();
+      window.addEventListener(COOKIE_CONSENT_CHANGE_EVENT, announced);
+
+      render(
+        <CookieConsent mode="banner" categories={categories} labels={labels} storage={storage} />,
+      );
+      await user.click(await screen.findByRole('button', { name: 'Reject' }));
+
+      expect(setCookie).toHaveBeenCalledWith(expect.stringContaining('site_consent='));
+      expect((announced.mock.calls[0]?.[0] as CustomEvent).detail).toEqual({
+        analytics: false,
+        ads: false,
+      });
+      expect(screen.queryByRole('region')).not.toBeInTheDocument();
+      window.removeEventListener(COOKIE_CONSENT_CHANGE_EVENT, announced);
+    });
+
+    it('should hide the banner when the cookie already has an answer and reopen on request', async () => {
+      vi.spyOn(document, 'cookie', 'get').mockReturnValue(
+        serializeConsentCookie(storage, { analytics: true, ads: false }).split(';')[0] as string,
+      );
+      const onOpenChange = vi.fn();
+
+      render(
+        <CookieConsent
+          mode="banner"
+          categories={categories}
+          labels={labels}
+          storage={storage}
+          onOpenChange={onOpenChange}
+        />,
+      );
+
+      await waitFor(() => expect(screen.queryByRole('region')).not.toBeInTheDocument());
+      act(() => {
+        window.dispatchEvent(new Event(COOKIE_CONSENT_OPEN_EVENT));
+      });
+
+      expect(await screen.findByRole('dialog', { name: 'Cookie preferences' })).toBeInTheDocument();
+      expect(screen.getByRole('switch', { name: 'Analytics' })).toBeChecked();
+      expect(onOpenChange).toHaveBeenCalledWith(true);
+    });
+
+    it('should ignore stale, foreign or broken cookies', () => {
+      const current = serializeConsentCookie(storage, { analytics: true }, new Date(0));
+
+      expect(readConsentCookie(current.split(';')[0] as string, storage)).toEqual({
+        analytics: true,
+      });
+      expect(readConsentCookie(current, { ...storage, version: 3 })).toBeNull();
+      expect(readConsentCookie('other=1', storage)).toBeNull();
+      expect(readConsentCookie('site_consent=%7Bbroken', storage)).toBeNull();
+      expect(
+        readConsentCookie('site_consent=%7B%22version%22%3A2%2C%22choices%22%3A1%7D', storage),
+      ).toBeNull();
+    });
+
+    it('should default to a year', () => {
+      expect(serializeConsentCookie(storage, {})).toContain(`Max-Age=${365 * 86_400}`);
+      expect(serializeConsentCookie({ ...storage, days: 1 }, {})).toContain('Max-Age=86400');
+    });
   });
 });
