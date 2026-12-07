@@ -7,10 +7,10 @@ and are hidden from assistive tech: name the control that holds them.
 
 Cite them by their **kebab-case id** with `Icon`, or import the component:
 
-| Group     | Ids                                                                                                                                                                                       |
-| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Interface | `arrow-forward`, `bookmark`, `check`, `chevron-left`, `chevron-right`, `close`, `expand-more`, `favorite`, `language`, `mail`, `menu`, `pause`, `person`, `play-arrow`, `search`, `share` |
-| Networks  | `facebook`, `github`, `instagram`, `linkedin`, `pinterest`, `tiktok`, `whatsapp`, `x`, `youtube`                                                                                          |
+| Group     | Ids                                                                                                                                                                                                                                                                                                                                                                   |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Interface | `add`, `arrow-forward`, `bookmark`, `check`, `check-circle`, `chevron-left`, `chevron-right`, `close`, `dentistry`, `document`, `download`, `expand-more`, `family`, `favorite`, `fingerprint`, `info`, `language`, `lock`, `mail`, `medication`, `menu`, `pause`, `person`, `play-arrow`, `prescription`, `scan-qr`, `search`, `share`, `shield`, `study`, `warning` |
+| Networks  | `facebook`, `github`, `instagram`, `linkedin`, `pinterest`, `tiktok`, `whatsapp`, `x`, `youtube`                                                                                                                                                                                                                                                                      |
 
 ## Usage
 
