@@ -13,8 +13,20 @@ interface IconStoryArgs {
 
 const SOCIAL = new Set<unknown>(Object.values(social));
 
+const THEMED_GROUPS: { title: string; names: IconName[] }[] = [
+  { title: 'Health', names: ['dentistry', 'family', 'medication', 'prescription', 'study'] },
+  { title: 'Security', names: ['fingerprint', 'lock', 'scan-qr', 'shield'] },
+  { title: 'Status', names: ['check-circle', 'info', 'warning'] },
+];
+
+const THEMED = new Set<IconName>(THEMED_GROUPS.flatMap(({ names }) => names));
+
 const GROUPS = [
-  { title: 'Interface', names: ICON_NAMES.filter((name) => !SOCIAL.has(ICONS[name])) },
+  {
+    title: 'Interface',
+    names: ICON_NAMES.filter((name) => !SOCIAL.has(ICONS[name]) && !THEMED.has(name)),
+  },
+  ...THEMED_GROUPS,
   { title: 'Networks', names: ICON_NAMES.filter((name) => SOCIAL.has(ICONS[name])) },
 ];
 

@@ -5,7 +5,7 @@ import { SPECIALTIES } from './specialties';
 import { SpecialtyIcon } from './SpecialtyIcon';
 
 const meta = {
-  title: 'Special/SpecialtyIcon',
+  title: 'Icons/Specialties',
   component: SpecialtyIcon,
   tags: ['autodocs'],
   args: { specialty: 'cardiology', className: 'size-10 text-(--text-link)' },

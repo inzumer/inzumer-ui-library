@@ -7,10 +7,14 @@ and are hidden from assistive tech: name the control that holds them.
 
 Cite them by their **kebab-case id** with `Icon`, or import the component:
 
-| Group     | Ids                                                                                                                                                                                                                                                                                                                                                                   |
-| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Interface | `add`, `arrow-forward`, `bookmark`, `check`, `check-circle`, `chevron-left`, `chevron-right`, `close`, `dentistry`, `document`, `download`, `expand-more`, `family`, `favorite`, `fingerprint`, `info`, `language`, `lock`, `mail`, `medication`, `menu`, `menu-two-lines`, `pause`, `person`, `play-arrow`, `prescription`, `scan-qr`, `search`, `share`, `shield`, `study`, `warning` |
-| Networks  | `facebook`, `github`, `instagram`, `linkedin`, `pinterest`, `tiktok`, `whatsapp`, `x`, `youtube`                                                                                                                                                                                                                                                                      |
+| Group       | Ids                                                                                                                                                                                                                                        |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Interface   | `add`, `arrow-forward`, `bookmark`, `check`, `chevron-left`, `chevron-right`, `close`, `document`, `download`, `expand-more`, `favorite`, `language`, `mail`, `menu`, `menu-two-lines`, `pause`, `person`, `play-arrow`, `search`, `share` |
+| Health      | `dentistry`, `family`, `medication`, `prescription`, `study`                                                                                                                                                                               |
+| Security    | `fingerprint`, `lock`, `scan-qr`, `shield`                                                                                                                                                                                                 |
+| Status      | `check-circle`, `info`, `warning`                                                                                                                                                                                                          |
+| Specialties | `SpecialtyIcon`: `general-practice`, `cardiology`, `pediatrics`, `gynecology`, `urology`, `dentistry`, `vaccines`, `allergies` (stories in Icons/Specialties)                                                                              |
+| Networks    | `facebook`, `github`, `instagram`, `linkedin`, `pinterest`, `tiktok`, `whatsapp`, `x`, `youtube`                                                                                                                                           |
 
 ## Usage
 
