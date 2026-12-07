@@ -45,8 +45,9 @@ import { Carousel, Showcase } from '@inzumer/ui-library';
 
 - The buttons are round, in the primary color, with the components' shadow; the dots use the primary color too (the current one full, the rest faded).
 
-- Follows the WAI-ARIA carousel pattern: `aria-roledescription="carousel"` on the region and
-  `"slide"` on each item; the current indicator has `aria-current`.
+- Follows the WAI-ARIA carousel pattern with native roles: a labelled region, a labelled group per
+  slide ("2 / 5") and `aria-current` on the current indicator. It skips `aria-roledescription`,
+  which axe 4.2 (pa11y) marks as needing review on regions and groups.
 - Colors come from the theme tokens: the current indicator uses `--btn-primary-bg`, the rest
   `--border-strong`; focus rings use `--border-focus`.
 - The buttons scroll one page (90% of the visible width) and are disabled at the edges; each

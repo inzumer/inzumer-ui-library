@@ -154,13 +154,7 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(
       );
 
     return (
-      <section
-        ref={ref}
-        aria-roledescription="carousel"
-        aria-label={label}
-        className={cn(carouselStyles, className)}
-        {...props}
-      >
+      <section ref={ref} aria-label={label} className={cn(carouselStyles, className)} {...props}>
         {header}
         <div
           ref={trackRef}
@@ -175,7 +169,6 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(
                 slideRefs.current[index] = node;
               }}
               role="group"
-              aria-roledescription="slide"
               aria-label={slideLabel(index, slides.length)}
               className={cn(carouselSlideStyles, carouselSlideWidthStyles, slideClassName)}
             >

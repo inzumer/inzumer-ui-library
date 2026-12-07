@@ -58,10 +58,9 @@ describe('Carousel', () => {
   it('renders a labelled carousel with one named slide per child', () => {
     setup();
     const carousel = screen.getByRole('region', { name: 'Featured recipes' });
-    expect(carousel).toHaveAttribute('aria-roledescription', 'carousel');
+    expect(carousel).not.toHaveAttribute('aria-roledescription');
     const slides = screen.getAllByRole('group', { name: /\/ 3$/ });
     expect(slides).toHaveLength(3);
-    expect(slides[0]).toHaveAttribute('aria-roledescription', 'slide');
     expect(slides[0]).toHaveAccessibleName('1 / 3');
   });
 
