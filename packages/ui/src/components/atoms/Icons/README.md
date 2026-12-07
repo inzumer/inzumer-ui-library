@@ -13,7 +13,7 @@ Cite them by their **kebab-case id** with `Icon`, or import the component:
 | Health      | `dentistry`, `family`, `medication`, `prescription`, `study`                                                                                                                                                                               |
 | Security    | `fingerprint`, `lock`, `scan-qr`, `shield`                                                                                                                                                                                                 |
 | Status      | `check-circle`, `info`, `warning`                                                                                                                                                                                                          |
-| Specialties | `SpecialtyIcon`: `general-practice`, `cardiology`, `pediatrics`, `gynecology`, `urology`, `dentistry`, `vaccines`, `allergies` (stories in Icons/Specialties)                                                                              |
+| Specialties | `general-practice`, `cardiology`, `pediatrics`, `gynecology`, `urology`, `vaccines`, `allergies` (Notedoc line icons, 20×20)                                                                                                               |
 | Networks    | `facebook`, `github`, `instagram`, `linkedin`, `pinterest`, `tiktok`, `whatsapp`, `x`, `youtube`                                                                                                                                           |
 
 ## Usage
