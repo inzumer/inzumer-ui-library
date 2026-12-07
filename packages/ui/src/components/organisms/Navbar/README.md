@@ -24,7 +24,10 @@ import { Navbar } from '@inzumer/ui-library';
 ## Props
 
 - `brand` — logo or name, on the start side
-- `links` — `href`, `label` and `current`, plus `id` (test id) and `track` (`data-track` for GTM)
+- `links` — `href`, `label` and `current`, plus `id` (test id) and `track` (`data-track` for GTM).
+  An entry with `items` instead of `href` is a group: on wide screens a button (with its own `id`
+  and `track`) opens a panel with those links below it, closed by Escape, a click outside or a
+  chosen link; in the small-screen menu the group label heads its links
 - `align` — `start` (next to the brand), `center` or `end` (default)
 - `actions` — nodes on the end side
 - `label` — name of the navigation ("Main" by default)

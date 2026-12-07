@@ -36,3 +36,17 @@ export const navbarMenuLinkStyles = [
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
   'aria-[current=page]:underline aria-[current=page]:underline-offset-8',
 ].join(' ');
+
+export const navbarPanelStyles = [
+  'fixed z-50 flex min-w-56 flex-col gap-1 rounded-xl border border-(--border-default) bg-(--surface-primary) p-2 shadow-lg',
+].join(' ');
+
+export const navbarPanelLinkStyles = [
+  'flex min-h-11 items-center rounded-md px-3 text-(--text-primary)',
+  'hover:bg-(--surface-secondary)',
+  focusRingStyles,
+  'aria-[current=page]:font-semibold',
+].join(' ');
+
+export const navbarGroupLabelStyles =
+  'mt-4 block text-xs font-semibold tracking-wider uppercase opacity-80';
