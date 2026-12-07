@@ -169,14 +169,6 @@
       "types": "./dist/components/molecules/Timeline/index.d.ts",
       "import": "./dist/components/molecules/Timeline/index.js"
     },
-    "./odontogram": {
-      "types": "./dist/components/special/Odontogram/index.d.ts",
-      "import": "./dist/components/special/Odontogram/index.js"
-    },
-    "./tooth-surfaces": {
-      "types": "./dist/components/special/ToothSurfaces/index.d.ts",
-      "import": "./dist/components/special/ToothSurfaces/index.js"
-    },
     "./specialty-icon": {
       "types": "./dist/components/special/SpecialtyIcon/index.d.ts",
       "import": "./dist/components/special/SpecialtyIcon/index.js"
@@ -223,8 +215,7 @@
     }
   },
   "files": [
-    "dist",
-    "THIRD-PARTY-NOTICES.md"
+    "dist"
   ],
   "scripts": {
     "build": "tsup",

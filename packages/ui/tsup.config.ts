@@ -36,8 +36,6 @@ export default defineConfig({
     'components/molecules/Timeline/index': 'src/components/molecules/Timeline/index.ts',
     'components/organisms/CookieConsent/index': 'src/components/organisms/CookieConsent/index.ts',
     'components/organisms/ContactForm/index': 'src/components/organisms/ContactForm/index.ts',
-    'components/special/Odontogram/index': 'src/components/special/Odontogram/index.ts',
-    'components/special/ToothSurfaces/index': 'src/components/special/ToothSurfaces/index.ts',
     'components/special/SpecialtyIcon/index': 'src/components/special/SpecialtyIcon/index.ts',
     'hooks/useDelayedUnmount/index': 'src/hooks/useDelayedUnmount/index.ts',
     'hooks/useDialogLayer/index': 'src/hooks/useDialogLayer/index.ts',
