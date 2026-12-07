@@ -1,6 +1,6 @@
-import { Button, Input, RichText, Select, Textarea } from '@components';
+import { Button, Dropdown, Input, RichText, Textarea } from '@components';
 import { cn, idAttributes } from '@utils';
-import { useId, type FormEvent } from 'react';
+import { useId, useRef, useState, type FormEvent } from 'react';
 
 export interface ContactFormLabels {
   title: string;
@@ -10,6 +10,7 @@ export interface ContactFormLabels {
   emailPlaceholder?: string;
   reason: string;
   reasonPlaceholder: string;
+  reasonError: string;
   message: string;
   messagePlaceholder?: string;
   hint?: string;
@@ -43,9 +44,24 @@ export const ContactForm = ({
   onSend = (url) => window.location.assign(url),
 }: ContactFormProps) => {
   const id = useId();
+  const reasonRef = useRef<HTMLButtonElement>(null);
+  const [reasonValue, setReasonValue] = useState('');
+  const [reasonMissing, setReasonMissing] = useState(false);
+
+  const chooseReason = (value: string) => {
+    setReasonValue(value);
+    setReasonMissing(false);
+  };
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!reasonValue) {
+      setReasonMissing(true);
+      reasonRef.current?.focus();
+
+      return;
+    }
+
     const data = new FormData(event.currentTarget);
     const field = (name: string) => String(data.get(name)).trim();
     const reason = reasons.find(({ value }) => value === field('reason'));
@@ -83,16 +99,18 @@ export const ContactForm = ({
         autoComplete="email"
         required
       />
-      <Select id={`${id}-reason`} name="reason" label={labels.reason} defaultValue="" required>
-        <option value="" disabled>
-          {labels.reasonPlaceholder}
-        </option>
-        {reasons.map(({ value, label }) => (
-          <option key={value} value={value}>
-            {label}
-          </option>
-        ))}
-      </Select>
+      <Dropdown
+        ref={reasonRef}
+        id={`${id}-reason`}
+        name="reason"
+        label={labels.reason}
+        placeholder={labels.reasonPlaceholder}
+        options={reasons.map(({ value, label }) => ({ value, label }))}
+        value={reasonValue}
+        onChange={chooseReason}
+        {...(reasonMissing ? { error: labels.reasonError } : {})}
+        required
+      />
       <Textarea
         id={`${id}-message`}
         name="message"

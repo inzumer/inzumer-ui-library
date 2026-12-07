@@ -24,6 +24,10 @@ import { Dropdown } from '@inzumer/ui-library';
 
 - `label`, `options` (`{ value, label }[]`), `value` and `onChange(value)` — controlled
 - `hint` / `error` — same contract as `Input` and `Select`; `error` wins
+- `placeholder` — shown (in the placeholder color) while `value` matches no option; without it an
+  unknown value shows the first option
+- `required` — sets `aria-required`; validate it on submit and pass `error` (a hidden input is not
+  checked by the browser)
 - `inputSize` (`sm` | `md` | `lg`), `disabled`
 - `id` — the trigger's id (analytics); the list and options derive theirs from it
 - `name` — submits the value with a surrounding `<form>` through a hidden input

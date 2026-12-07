@@ -9,6 +9,7 @@ const labels = {
   email: 'Email',
   reason: 'Reason',
   reasonPlaceholder: 'Choose a reason',
+  reasonError: 'Choose why you write',
   message: 'Message',
   hint: 'We answer in two days.',
   submit: 'Send message',
@@ -19,12 +20,16 @@ const reasons = [
   { value: 'press', label: 'Press' },
 ];
 
-const fill = async (reason: string) => {
+const fill = async (reason?: string) => {
   const user = userEvent.setup();
 
   await user.type(screen.getByLabelText('Name'), 'Ana');
   await user.type(screen.getByLabelText('Email'), 'ana@example.com');
-  await user.selectOptions(screen.getByLabelText('Reason'), reason);
+  if (reason) {
+    await user.click(screen.getByRole('combobox', { name: /Reason/ }));
+    await user.click(screen.getByRole('option', { name: reason }));
+  }
+
   await user.type(screen.getByLabelText('Message'), 'Hola equipo');
   await user.click(screen.getByRole('button', { name: 'Send message' }));
 };
@@ -46,7 +51,7 @@ describe('ContactForm', () => {
       <ContactForm labels={labels} reasons={reasons} email="hi@example.com" onSend={onSend} />,
     );
 
-    await fill('support');
+    await fill('Support');
 
     expect(onSend).toHaveBeenCalledWith(
       'mailto:help@example.com?subject=Support%20%C2%B7%20Ana&body=Hola%20equipo%0A%0AAna%20%C2%B7%20ana%40example.com',
@@ -65,9 +70,32 @@ describe('ContactForm', () => {
       />,
     );
 
-    await fill('press');
+    await fill('Press');
 
     expect(screen.getByRole('heading', { level: 3 })).toBeInTheDocument();
     expect(onSend.mock.calls[0]?.[0]).toMatch(/^mailto:hi@example\.com\?subject=Press/);
+  });
+
+  it('should ask for a reason before opening the mail', async () => {
+    const onSend = vi.fn();
+    render(
+      <ContactForm labels={labels} reasons={reasons} email="hi@example.com" onSend={onSend} />,
+    );
+    const reason = screen.getByRole('combobox', { name: /Reason/ });
+
+    expect(reason).toHaveTextContent('Choose a reason');
+    expect(reason).toHaveAttribute('aria-required', 'true');
+
+    await fill();
+
+    expect(onSend).not.toHaveBeenCalled();
+    expect(reason).toHaveFocus();
+    expect(reason).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByRole('alert')).toHaveTextContent('Choose why you write');
+
+    await userEvent.setup().keyboard('{Enter}{Enter}');
+
+    expect(reason).toHaveTextContent('Support');
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 });

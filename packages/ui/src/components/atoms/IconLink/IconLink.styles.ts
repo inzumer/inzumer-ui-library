@@ -1,9 +1,10 @@
+import { focusRingStyles } from '@styles/focus';
 import { cva } from 'class-variance-authority';
 
 export const iconLinkStyles = cva(
   [
     'inline-flex shrink-0 items-center justify-center rounded-full transition-colors duration-150 motion-reduce:transition-none',
-    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-focus)',
+    focusRingStyles,
     '[&>svg]:h-1/2 [&>svg]:w-1/2',
   ],
   {

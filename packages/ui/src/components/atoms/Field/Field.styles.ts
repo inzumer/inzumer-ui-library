@@ -1,9 +1,10 @@
+import { focusRingStyles } from '@styles/focus';
 export const fieldControlBase = [
   'flex w-full rounded-md',
   'text-(--input-text) bg-(--input-bg)',
   'border border-(--input-border)',
   'transition-colors duration-150 ease-in-out',
-  'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--border-focus)',
+  focusRingStyles,
   'focus-visible:border-(--input-border-focus)',
   'disabled:cursor-not-allowed disabled:opacity-50',
 ];

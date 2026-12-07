@@ -21,6 +21,7 @@ const meta = {
       email: 'Email',
       reason: 'Motivo',
       reasonPlaceholder: 'Elegí un motivo',
+      reasonError: 'Elegí por qué nos escribís',
       message: 'Mensaje',
       hint: 'Respondemos en dos días hábiles.',
       submit: 'Enviar mensaje',
@@ -44,7 +45,8 @@ export const Default: Story = {
 
     await userEvent.type(canvas.getByLabelText('Nombre'), 'Ana');
     await userEvent.type(canvas.getByLabelText('Email'), 'ana@example.com');
-    await userEvent.selectOptions(canvas.getByLabelText('Motivo'), 'support');
+    await userEvent.click(canvas.getByRole('combobox', { name: /Motivo/ }));
+    await userEvent.click(canvas.getByRole('option', { name: 'Soporte' }));
     await userEvent.type(canvas.getByLabelText('Mensaje'), 'Hola');
     await expect(canvas.getByRole('form', { name: 'Escribinos' })).toBeValid();
   },

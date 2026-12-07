@@ -1,6 +1,6 @@
 # ContactForm
 
-Contact form built from the library fields (`Input`, `Select`, `Textarea`, `Button`). It sends
+Contact form built from the library fields (`Input`, `Dropdown`, `Textarea`, `Button`). It sends
 nothing to a server: on submit it opens the visitor's mail app with the subject and body filled in,
 addressed to the team of the chosen reason, so a static site needs no backend.
 
@@ -22,7 +22,7 @@ import { ContactForm } from '@inzumer/ui-library';
 
 ## Props
 
-- `labels` — `title`, `name`, `email`, `reason`, `reasonPlaceholder`, `message`, `submit`, and the
+- `labels` — `title`, `name`, `email`, `reason`, `reasonPlaceholder`, `reasonError`, `message`, `submit`, and the
   optional `namePlaceholder`, `emailPlaceholder`, `messagePlaceholder`, `hint`
 - `reasons` — `{ value, label, email? }`; a reason without `email` goes to `email`
 - `email` — general address
@@ -34,3 +34,6 @@ import { ContactForm } from '@inzumer/ui-library';
 
 - The form is named by its title (`aria-labelledby`), every field has a visible label and the
   required ones are marked by the browser.
+- The reason is a `Dropdown`: themed list on every device, arrows, Home/End, Enter/Space, Escape
+  and typeahead, announced as a combobox. Sending without a reason focuses it and shows
+  `reasonError` as its error.
