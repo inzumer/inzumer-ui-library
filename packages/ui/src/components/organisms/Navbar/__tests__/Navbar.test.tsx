@@ -1,5 +1,5 @@
 import { Navbar } from '@components';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 const links = [
@@ -30,5 +30,37 @@ describe('Navbar', () => {
       'justify-start',
     );
     expect(screen.getByRole('button', { name: 'ES' })).toBeInTheDocument();
+  });
+
+  it('should collapse the links into a full-screen menu on small screens', () => {
+    render(
+      <Navbar
+        links={[{ id: 'nav-blog', href: '#blog', label: 'Blog' }, ...links]}
+        actions={<button type="button">Descargar</button>}
+        menu={{ label: 'Abrir menú', closeLabel: 'Cerrar menú', id: 'nav-menu' }}
+        menuContent={<button type="button">ES</button>}
+      />,
+    );
+
+    const trigger = screen.getByRole('button', { name: 'Abrir menú' });
+
+    expect(trigger).toHaveAttribute('id', 'nav-menu');
+    expect(trigger).toHaveClass('md:hidden');
+    expect(screen.getByRole('navigation', { name: 'Main' })).toHaveClass('max-md:hidden');
+    expect(screen.getByRole('button', { name: 'Descargar' }).parentElement).toHaveClass(
+      'max-md:hidden',
+    );
+
+    fireEvent.click(trigger);
+
+    const dialog = screen.getByRole('dialog', { name: 'Main' });
+
+    expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    expect(dialog.querySelector('#nav-blog-menu')).toHaveTextContent('Blog');
+    expect(dialog).toHaveTextContent('ES');
+
+    fireEvent.click(dialog.querySelector('#nav-blog-menu') as HTMLElement);
+
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
   });
 });

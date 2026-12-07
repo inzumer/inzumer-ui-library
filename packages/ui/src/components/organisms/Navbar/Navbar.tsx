@@ -1,7 +1,14 @@
+import { Drawer, MenuIcon } from '@components';
 import { cn, idAttributes } from '@utils';
 import type { VariantProps } from 'class-variance-authority';
-import type { ReactNode } from 'react';
-import { navbarLinkStyles, navbarListStyles, navbarStyles } from './Navbar.styles';
+import { useState, type ReactNode } from 'react';
+import {
+  navbarLinkStyles,
+  navbarListStyles,
+  navbarMenuButtonStyles,
+  navbarMenuLinkStyles,
+  navbarStyles,
+} from './Navbar.styles';
 
 export interface NavbarLink {
   id?: string;
@@ -10,41 +17,105 @@ export interface NavbarLink {
   current?: boolean;
 }
 
+export interface NavbarMenu {
+  label: string;
+  closeLabel: string;
+  title?: string;
+  id?: string;
+  className?: string;
+}
+
 export interface NavbarProps extends VariantProps<typeof navbarListStyles> {
   brand?: ReactNode;
   links: NavbarLink[];
   actions?: ReactNode;
   label?: string;
+  menu?: NavbarMenu;
+  menuContent?: ReactNode;
   className?: string;
 }
 
-/** Top navigation: brand, links aligned to a side or centered, and actions. On narrow screens the links scroll sideways. */
+/** Top navigation: brand, links aligned to a side or centered, and actions. With `menu`, small screens get a hamburger that opens the links in a full-screen `Drawer`; without it the links scroll sideways. */
 export const Navbar = ({
   brand,
   links,
   align,
   actions,
   label = 'Main',
+  menu,
+  menuContent,
   className,
-}: NavbarProps) => (
-  <header className={cn(navbarStyles, className)}>
-    {brand && <div className="shrink-0">{brand}</div>}
-    <nav aria-label={label} className="min-w-0 flex-1">
-      <ul className={navbarListStyles({ align })}>
-        {links.map(({ id, href, label: text, current }) => (
-          <li key={href}>
-            <a
-              {...idAttributes(id)}
-              href={href}
-              aria-current={current ? 'page' : undefined}
-              className={navbarLinkStyles}
-            >
-              {text}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-    {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
-  </header>
-);
+}: NavbarProps) => {
+  const [open, setOpen] = useState(false);
+  const collapsible = menu !== undefined;
+  const close = () => setOpen(false);
+
+  return (
+    <header className={cn(navbarStyles, className)}>
+      {brand && <div className="shrink-0">{brand}</div>}
+      <nav aria-label={label} className={cn('min-w-0 flex-1', collapsible && 'max-md:hidden')}>
+        <ul className={navbarListStyles({ align })}>
+          {links.map(({ id, href, label: text, current }) => (
+            <li key={href}>
+              <a
+                {...idAttributes(id)}
+                href={href}
+                aria-current={current ? 'page' : undefined}
+                className={navbarLinkStyles}
+              >
+                {text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      {actions && (
+        <div className={cn('flex shrink-0 items-center gap-2', collapsible && 'max-md:hidden')}>
+          {actions}
+        </div>
+      )}
+      {menu && (
+        <>
+          <button
+            {...idAttributes(menu.id)}
+            type="button"
+            aria-label={menu.label}
+            aria-expanded={open}
+            onClick={() => setOpen(true)}
+            className={navbarMenuButtonStyles}
+          >
+            <MenuIcon className="size-6" />
+          </button>
+          <Drawer
+            open={open}
+            onClose={close}
+            size="full"
+            title={menu.title ?? label}
+            titleClassName="sr-only"
+            closeLabel={menu.closeLabel}
+            className={menu.className}
+          >
+            <nav aria-label={label} className="flex flex-col items-end gap-6 text-end">
+              <ul className="flex flex-col items-end">
+                {links.map(({ id, href, label: text, current }) => (
+                  <li key={href}>
+                    <a
+                      {...idAttributes(id && `${id}-menu`)}
+                      href={href}
+                      aria-current={current ? 'page' : undefined}
+                      onClick={close}
+                      className={navbarMenuLinkStyles}
+                    >
+                      {text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              {menuContent}
+            </nav>
+          </Drawer>
+        </>
+      )}
+    </header>
+  );
+};
