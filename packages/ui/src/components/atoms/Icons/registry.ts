@@ -1,6 +1,7 @@
 import type { ComponentType, SVGProps } from 'react';
 import * as material from './material';
 import * as social from './social';
+import * as specialty from './specialty';
 
 export const ICONS = {
   add: material.AddIcon,
@@ -35,6 +36,13 @@ export const ICONS = {
   shield: material.ShieldIcon,
   study: material.StudyIcon,
   warning: material.WarningIcon,
+  'general-practice': specialty.GeneralPracticeIcon,
+  cardiology: specialty.CardiologyIcon,
+  pediatrics: specialty.PediatricsIcon,
+  gynecology: specialty.GynecologyIcon,
+  urology: specialty.UrologyIcon,
+  vaccines: specialty.VaccinesIcon,
+  allergies: specialty.AllergiesIcon,
   facebook: social.FacebookIcon,
   github: social.GitHubIcon,
   instagram: social.InstagramIcon,

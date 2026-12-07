@@ -177,10 +177,6 @@
       "types": "./dist/components/special/ToothSurfaces/index.d.ts",
       "import": "./dist/components/special/ToothSurfaces/index.js"
     },
-    "./specialty-icon": {
-      "types": "./dist/components/special/SpecialtyIcon/index.d.ts",
-      "import": "./dist/components/special/SpecialtyIcon/index.js"
-    },
     "./use-delayed-unmount": {
       "types": "./dist/hooks/useDelayedUnmount/index.d.ts",
       "import": "./dist/hooks/useDelayedUnmount/index.js"

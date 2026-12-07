@@ -4,6 +4,7 @@ import { expect, within } from '@storybook/test';
 import readme from './README.md?raw';
 import { ICON_NAMES, ICONS, type IconName } from './registry';
 import * as social from './social';
+import * as specialty from './specialty';
 
 interface IconStoryArgs {
   name: IconName;
@@ -12,6 +13,7 @@ interface IconStoryArgs {
 }
 
 const SOCIAL = new Set<unknown>(Object.values(social));
+const SPECIALTY = new Set<unknown>(Object.values(specialty));
 
 const THEMED_GROUPS: { title: string; names: IconName[] }[] = [
   { title: 'Health', names: ['dentistry', 'family', 'medication', 'prescription', 'study'] },
@@ -24,9 +26,12 @@ const THEMED = new Set<IconName>(THEMED_GROUPS.flatMap(({ names }) => names));
 const GROUPS = [
   {
     title: 'Interface',
-    names: ICON_NAMES.filter((name) => !SOCIAL.has(ICONS[name]) && !THEMED.has(name)),
+    names: ICON_NAMES.filter(
+      (name) => !SOCIAL.has(ICONS[name]) && !SPECIALTY.has(ICONS[name]) && !THEMED.has(name),
+    ),
   },
   ...THEMED_GROUPS,
+  { title: 'Specialties', names: ICON_NAMES.filter((name) => SPECIALTY.has(ICONS[name])) },
   { title: 'Networks', names: ICON_NAMES.filter((name) => SOCIAL.has(ICONS[name])) },
 ];
 
