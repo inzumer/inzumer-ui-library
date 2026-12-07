@@ -94,8 +94,10 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(
 
     const goTo = (index: number) => scrollToOffset(offsetOf(index));
 
-    const showIndicators = indicators && slides.length > 1;
-    const together = buttons && showIndicators && buttonsPosition === indicatorsPosition;
+    const scrollable = !(edges.start && edges.end);
+    const showButtons = buttons && scrollable;
+    const showIndicators = indicators && slides.length > 1 && scrollable;
+    const together = showButtons && showIndicators && buttonsPosition === indicatorsPosition;
 
     const button = (direction: 1 | -1) => (
       <Button
@@ -152,13 +154,7 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(
       );
 
     return (
-      <section
-        ref={ref}
-        aria-roledescription="carousel"
-        aria-label={label}
-        className={cn(carouselStyles, className)}
-        {...props}
-      >
+      <section ref={ref} aria-label={label} className={cn(carouselStyles, className)} {...props}>
         {header}
         <div
           ref={trackRef}
@@ -173,7 +169,6 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(
                 slideRefs.current[index] = node;
               }}
               role="group"
-              aria-roledescription="slide"
               aria-label={slideLabel(index, slides.length)}
               className={cn(carouselSlideStyles, carouselSlideWidthStyles, slideClassName)}
             >
@@ -181,7 +176,7 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(
             </div>
           ))}
         </div>
-        {(buttons || showIndicators) && (
+        {(showButtons || showIndicators) && (
           <div className={carouselControlsStyles}>
             {together ? (
               <div className={carouselSlotStyles({ position: buttonsPosition })}>
@@ -191,7 +186,7 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(
               </div>
             ) : (
               <>
-                {buttons && (
+                {showButtons && (
                   <div className={carouselSlotStyles({ position: buttonsPosition })}>
                     {button(-1)}
                     {button(1)}

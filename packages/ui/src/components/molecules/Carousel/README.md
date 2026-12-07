@@ -33,6 +33,7 @@ import { Carousel, Showcase } from '@inzumer/ui-library';
   a gallery; screen readers hear `slideLabel` for the current slide
 - `indicatorsPosition`, `buttonsPosition` — `start`, `center` (default) or `end`; when both share a side they go together (previous · indicators · next), otherwise each sits on its side of the same row
 - `buttons` — show the previous/next buttons (default `true`); without them people scroll or use the indicators
+- Buttons and indicators only appear while the cards overflow the track: when every card fits (for example in a wide grid layout) the carousel shows just the cards
 - `indicatorsLabel`, `goToLabel(index, total)` — names of the indicators group and of each
   indicator (`"Go to slide 3"` by default: translate it)
 - `slideLabel(index, total)` — name of each slide, `"1 / 5"` by default
@@ -44,8 +45,9 @@ import { Carousel, Showcase } from '@inzumer/ui-library';
 
 - The buttons are round, in the primary color, with the components' shadow; the dots use the primary color too (the current one full, the rest faded).
 
-- Follows the WAI-ARIA carousel pattern: `aria-roledescription="carousel"` on the region and
-  `"slide"` on each item; the current indicator has `aria-current`.
+- Follows the WAI-ARIA carousel pattern with native roles: a labelled region, a labelled group per
+  slide ("2 / 5") and `aria-current` on the current indicator. It skips `aria-roledescription`,
+  which axe 4.2 (pa11y) marks as needing review on regions and groups.
 - Colors come from the theme tokens: the current indicator uses `--btn-primary-bg`, the rest
   `--border-strong`; focus rings use `--border-focus`.
 - The buttons scroll one page (90% of the visible width) and are disabled at the edges; each

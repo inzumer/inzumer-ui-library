@@ -58,10 +58,9 @@ describe('Carousel', () => {
   it('renders a labelled carousel with one named slide per child', () => {
     setup();
     const carousel = screen.getByRole('region', { name: 'Featured recipes' });
-    expect(carousel).toHaveAttribute('aria-roledescription', 'carousel');
+    expect(carousel).not.toHaveAttribute('aria-roledescription');
     const slides = screen.getAllByRole('group', { name: /\/ 3$/ });
     expect(slides).toHaveLength(3);
-    expect(slides[0]).toHaveAttribute('aria-roledescription', 'slide');
     expect(slides[0]).toHaveAccessibleName('1 / 3');
   });
 
@@ -117,6 +116,7 @@ describe('Carousel', () => {
 
   it('counts the slides instead of dots and follows the scroll', () => {
     setup({ indicatorStyle: 'counter' });
+    layout(0);
 
     expect(screen.queryByRole('button', { name: 'Go to slide 1' })).not.toBeInTheDocument();
     expect(screen.getByText('01')).toBeInTheDocument();
@@ -159,12 +159,14 @@ describe('Carousel', () => {
 
   it('can hide the buttons and keep only the indicators', () => {
     setup({ buttons: false });
+    layout(0);
     expect(screen.queryByRole('button', { name: 'Next' })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Go to slide 1' })).toBeInTheDocument();
   });
 
   it('groups buttons and indicators when they share a side', () => {
     setup({ buttonsPosition: 'end', indicatorsPosition: 'end' });
+    layout(0);
     const slot = screen.getByRole('button', { name: 'Next' }).parentElement;
     expect(slot).toHaveClass('col-start-3', 'justify-end');
     expect(slot).toContainElement(screen.getByRole('button', { name: 'Go to slide 2' }));
@@ -172,6 +174,7 @@ describe('Carousel', () => {
 
   it('places buttons and indicators on different sides of the same row', () => {
     setup({ buttonsPosition: 'end', indicatorsPosition: 'start' });
+    layout(0);
     expect(screen.getByRole('button', { name: 'Previous' }).parentElement).toHaveClass(
       'col-start-3',
       'row-start-1',
@@ -179,6 +182,16 @@ describe('Carousel', () => {
     expect(
       screen.getByRole('button', { name: 'Go to slide 1' }).closest('[class*="col-start"]'),
     ).toHaveClass('col-start-1', 'row-start-1');
+  });
+
+  it('hides the controls while every card fits', () => {
+    setup();
+    expect(screen.queryAllByRole('button')).toHaveLength(0);
+    const track = layout(0);
+    expect(screen.getByRole('button', { name: 'Next' })).toBeInTheDocument();
+    Object.defineProperty(track, 'scrollWidth', { configurable: true, value: 300 });
+    fireEvent.scroll(track);
+    expect(screen.queryAllByRole('button')).toHaveLength(0);
   });
 
   it('renders no controls when both are off', () => {
