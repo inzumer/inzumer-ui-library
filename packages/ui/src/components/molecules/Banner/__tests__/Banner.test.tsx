@@ -99,4 +99,15 @@ describe('Banner', () => {
 
     expect(screen.getByRole('heading', { level: 1, name: 'Big' })).toBeInTheDocument();
   });
+
+  it('should render the decoration as a hidden layer behind the content', () => {
+    render(
+      <Banner title="Closing" appearance="gradient" decoration={<span data-testid="pulse" />} />,
+    );
+    const layer = screen.getByTestId('pulse').parentElement;
+
+    expect(layer).toHaveAttribute('aria-hidden', 'true');
+    expect(layer).toHaveClass('pointer-events-none', '-z-10');
+    expect(screen.getByRole('region', { name: 'Closing' })).toHaveClass('isolate');
+  });
 });

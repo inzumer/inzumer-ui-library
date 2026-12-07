@@ -26,6 +26,9 @@ import { Banner, Button } from '@inzumer/ui-library';
 - `title`, `description`, `actions`, `media` — `actions` takes your own buttons or links, each with
   its tracking `id`
 - `titleVariant` — the `RichText` variant of the title; `h2` by default
+- `decoration` — a decorative layer behind the content (shapes, an animated background). It is
+  hidden from assistive technology and ignores the pointer; keep the text contrast against the
+  banner's own background color
 
 ## Image veils
 

@@ -112,6 +112,8 @@ export const bannerContentStyles = cva('flex flex-1 flex-col gap-3', {
 
 export const bannerImageContentStyles = 'flex-none';
 
+export const bannerDecorationStyles = 'pointer-events-none absolute inset-0 -z-10';
+
 export const bannerTextStyles = 'max-w-2xl text-inherit';
 
 export const bannerDescriptionStyles = 'max-w-2xl text-inherit opacity-90';
