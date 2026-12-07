@@ -117,16 +117,15 @@ describe('Language', () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 
-  it('should render a decorative sliding indicator behind the selected option', () => {
-    const { container } = render(<Language options={options} value="es" onChange={vi.fn()} />);
-    const indicator = container.querySelector('[aria-hidden="true"]');
-    expect(indicator).toBeInTheDocument();
-    expect(indicator).toHaveClass('transition-[transform,width,height]');
+  it('should paint the selected option itself so it reads before hydration', () => {
+    render(<Language options={options} value="en" onChange={vi.fn()} />);
+    expect(screen.getByRole('radio', { name: 'EN' })).toHaveClass('bg-(--btn-primary-bg)');
+    expect(screen.getByRole('radio', { name: 'ES' })).not.toHaveClass('bg-(--btn-primary-bg)');
   });
 
   it('should apply a custom className alongside its own classes', () => {
     render(<Language options={options} value="es" onChange={vi.fn()} className="custom-class" />);
-    expect(screen.getByRole('radiogroup')).toHaveClass('custom-class', 'relative');
+    expect(screen.getByRole('radiogroup')).toHaveClass('custom-class', 'inline-flex');
   });
 
   describe('with links', () => {

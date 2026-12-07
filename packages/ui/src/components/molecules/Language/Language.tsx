@@ -1,13 +1,6 @@
 import { cn, idAttributes } from '@utils';
-import {
-  forwardRef,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type HTMLAttributes,
-  type KeyboardEvent,
-} from 'react';
-import { languageIndicatorStyles, languageOptionStyles, languageStyles } from './Language.styles';
+import { forwardRef, useRef, type HTMLAttributes, type KeyboardEvent } from 'react';
+import { languageOptionStyles, languageStyles } from './Language.styles';
 
 export interface LanguageOption {
   id?: string;
@@ -22,8 +15,6 @@ export type LanguageProps = Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> & {
   onChange?: (value: string) => void;
 };
 
-type IndicatorRect = { left: number; top: number; width: number; height: number };
-
 const NEXT_KEYS = new Set(['ArrowRight', 'ArrowDown']);
 const PREVIOUS_KEYS = new Set(['ArrowLeft', 'ArrowUp']);
 
@@ -31,23 +22,8 @@ const PREVIOUS_KEYS = new Set(['ArrowLeft', 'ArrowUp']);
 export const Language = forwardRef<HTMLDivElement, LanguageProps>(
   ({ options, value, onChange, className, ...props }, ref) => {
     const buttonRefs = useRef(new Map<string, HTMLElement>());
-    const [indicator, setIndicator] = useState<IndicatorRect | null>(null);
     const selectedIndex = options.findIndex((option) => option.value === value);
     const focusableIndex = selectedIndex === -1 ? 0 : selectedIndex;
-
-    useLayoutEffect(() => {
-      const activeButton = buttonRefs.current.get(value);
-      if (!activeButton) {
-        return;
-      }
-
-      setIndicator({
-        left: activeButton.offsetLeft,
-        top: activeButton.offsetTop,
-        width: activeButton.offsetWidth,
-        height: activeButton.offsetHeight,
-      });
-    }, [value, options]);
 
     const select = (index: number) => {
       const option = options[index];
@@ -88,17 +64,6 @@ export const Language = forwardRef<HTMLDivElement, LanguageProps>(
         className={cn(languageStyles, className)}
         {...props}
       >
-        {indicator && (
-          <span
-            aria-hidden
-            className={languageIndicatorStyles}
-            style={{
-              width: indicator.width,
-              height: indicator.height,
-              transform: `translate(${indicator.left}px, ${indicator.top}px)`,
-            }}
-          />
-        )}
         {options.map((option, index) => {
           const selected = option.value === value;
 
