@@ -1,5 +1,15 @@
 # @inzumer/ui-library
 
+## 3.7.0
+
+### Minor Changes
+
+- a4d10bc: Carousel: hide the buttons and indicators while every card fits in the track, so the same carousel can become a grid on wide screens without stray controls.
+
+### Patch Changes
+
+- a4d10bc: Carousel: drop `aria-roledescription` and keep the labelled region and slide groups, so pa11y (axe 4.2) no longer reports it.
+
 ## 3.6.0
 
 ### Minor Changes
