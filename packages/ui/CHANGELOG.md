@@ -1,5 +1,14 @@
 # @inzumer/ui-library
 
+## 4.1.0
+
+### Minor Changes
+
+- 8d1c6f4: Banner: `decoration` prop for a decorative layer behind the content, hidden from assistive technology.
+- f894222: ContactForm: optional `category` selector (for example, who signs up), required when present and added to the mail subject.
+- 58d2f85: Navbar: link groups (`items`) that open a panel of links on wide screens and list under their label in the small-screen menu.
+- 6ef03de: StoreButtons: official App Store and Google Play badges (es/en) as links, or disabled buttons until the app is published.
+
 ## 4.0.0
 
 ### Major Changes
