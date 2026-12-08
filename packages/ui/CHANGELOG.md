@@ -1,5 +1,11 @@
 # @inzumer/ui-library
 
+## 4.1.1
+
+### Patch Changes
+
+- 37d1fa5: Carousel: the track takes keyboard focus while it scrolls, so cards without links or buttons can still be scrolled with the arrow keys.
+
 ## 4.1.0
 
 ### Minor Changes
