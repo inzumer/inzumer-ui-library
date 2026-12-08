@@ -97,6 +97,7 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(
     const goTo = (index: number) => scrollToOffset(offsetOf(index));
 
     const scrollable = !(edges.start && edges.end);
+    const trackTabIndex = scrollable ? 0 : undefined;
     const showButtons = buttons && scrollable;
     const showIndicators = indicators && slides.length > 1 && scrollable;
     const together = showButtons && showIndicators && buttonsPosition === indicatorsPosition;
@@ -163,6 +164,7 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(
           ref={trackRef}
           className={carouselTrackStyles}
           data-carousel-track=""
+          tabIndex={trackTabIndex}
           onScroll={update}
         >
           {slides.map((slide, index) => (

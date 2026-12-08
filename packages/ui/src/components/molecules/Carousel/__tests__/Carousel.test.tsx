@@ -194,6 +194,15 @@ describe('Carousel', () => {
     expect(screen.queryAllByRole('button')).toHaveLength(0);
   });
 
+  it('lets the keyboard reach the track only while it scrolls', () => {
+    setup({ buttons: false, indicators: false });
+    const track = layout(0);
+    expect(track).toHaveAttribute('tabindex', '0');
+    Object.defineProperty(track, 'scrollWidth', { configurable: true, value: 300 });
+    fireEvent.scroll(track);
+    expect(track).not.toHaveAttribute('tabindex');
+  });
+
   it('renders no controls when both are off', () => {
     setup({ buttons: false, indicators: false });
     expect(screen.queryAllByRole('button')).toHaveLength(0);

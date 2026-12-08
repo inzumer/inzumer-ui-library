@@ -6,6 +6,7 @@ export const carouselStyles = 'relative flex flex-col gap-3';
 export const carouselTrackStyles = [
   'flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-1 px-1 pb-2',
   'scrollbar-none [&::-webkit-scrollbar]:hidden',
+  focusRingStyles,
 ].join(' ');
 
 export const carouselSlideStyles = 'shrink-0 snap-start';
