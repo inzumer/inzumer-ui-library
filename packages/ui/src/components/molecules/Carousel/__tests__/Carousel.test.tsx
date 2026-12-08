@@ -1,6 +1,7 @@
 import { Carousel } from '@components';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
+import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const setup = (props: Partial<Parameters<typeof Carousel>[0]> = {}) =>
@@ -201,6 +202,22 @@ describe('Carousel', () => {
     Object.defineProperty(track, 'scrollWidth', { configurable: true, value: 300 });
     fireEvent.scroll(track);
     expect(track).not.toHaveAttribute('tabindex');
+  });
+
+  it('keeps the track focusable in the server render, before it can measure', () => {
+    const html = renderToString(
+      <Carousel
+        label="Featured recipes"
+        previousLabel="Previous"
+        nextLabel="Next"
+        buttons={false}
+        indicators={false}
+      >
+        <p>One</p>
+        <p>Two</p>
+      </Carousel>,
+    );
+    expect(html).toContain('tabindex="0"');
   });
 
   it('renders no controls when both are off', () => {

@@ -51,7 +51,8 @@ import { Carousel, Showcase } from '@inzumer/ui-library';
   which axe 4.2 (pa11y) marks as needing review on regions and groups.
 - While the cards overflow, the track takes keyboard focus (`tabindex="0"`, with the focus ring) so
   people can scroll it with the arrow keys even when the cards have nothing focusable
-  (axe `scrollable-region-focusable`).
+  (axe `scrollable-region-focusable`). The server render keeps it focusable until the carousel can
+  measure, so static HTML and islands that hydrate late pass too.
 - Colors come from the theme tokens: the current indicator uses `--btn-primary-bg`, the rest
   `--border-strong`; focus rings use `--border-focus`.
 - The buttons scroll one page (90% of the visible width) and are disabled at the edges; each
