@@ -68,6 +68,7 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(
   ) => {
     const slideRefs = useRef<Array<HTMLDivElement | null>>([]);
     const [active, setActive] = useState(0);
+    const [measured, setMeasured] = useState(false);
     const slides = Children.toArray(children);
 
     const offsetOf = (index: number) =>
@@ -92,12 +93,13 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(
         0,
       );
       setActive(atEnd && max > 0 ? offsets.length - 1 : nearest);
+      setMeasured(true);
     });
 
     const goTo = (index: number) => scrollToOffset(offsetOf(index));
 
     const scrollable = !(edges.start && edges.end);
-    const trackTabIndex = scrollable ? 0 : undefined;
+    const trackTabIndex = scrollable || !measured ? 0 : undefined;
     const showButtons = buttons && scrollable;
     const showIndicators = indicators && slides.length > 1 && scrollable;
     const together = showButtons && showIndicators && buttonsPosition === indicatorsPosition;
