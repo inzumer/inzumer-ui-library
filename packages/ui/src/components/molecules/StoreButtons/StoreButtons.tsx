@@ -1,11 +1,12 @@
 import { cn, idAttributes } from '@utils';
 import { useId } from 'react';
 import { focusRingStyles } from '@styles/focus';
-import { STORE_BADGES } from './StoreButtons.badges';
 
 export type Store = 'appStore' | 'googlePlay';
 
-export type StoreLocale = keyof (typeof STORE_BADGES)['appStore'];
+export type StoreLocale = 'es' | 'en';
+
+export type StoreBadgeSource = string | { src: string };
 
 export interface StoreButton {
   store: Store;
@@ -16,6 +17,7 @@ export interface StoreButton {
 
 export interface StoreButtonsProps {
   label: string;
+  badges: Partial<Record<Store, StoreBadgeSource>>;
   stores?: StoreButton[];
   locale?: StoreLocale;
   soon?: string;
@@ -28,6 +30,13 @@ export const STORE_NAMES: Record<StoreLocale, Record<Store, string>> = {
   en: { appStore: 'Download on the App Store', googlePlay: 'Get it on Google Play' },
 };
 
+export const STORE_BADGE_HEIGHT = 48;
+
+export const STORE_BADGE_WIDTHS: Record<Store, Record<StoreLocale, number>> = {
+  appStore: { es: 144, en: 144 },
+  googlePlay: { es: 162, en: 161 },
+};
+
 const DEFAULT_STORES: StoreButton[] = [{ store: 'appStore' }, { store: 'googlePlay' }];
 
 const LAYOUTS = {
@@ -35,9 +44,10 @@ const LAYOUTS = {
   stack: 'flex-col',
 } as const;
 
-/** Official App Store and Google Play badges, App Store first; a store without `href` renders as a disabled button that announces `soon`. */
+/** Official App Store and Google Play badges, App Store first, from the files in `@inzumer/ui-library/badges`; a store without `href` renders as a disabled button that announces `soon`. */
 export const StoreButtons = ({
   label,
+  badges,
   stores = DEFAULT_STORES,
   locale = 'en',
   soon,
@@ -45,9 +55,13 @@ export const StoreButtons = ({
   className,
 }: StoreButtonsProps) => {
   const soonId = useId();
-  const ordered = [...stores].sort(
-    (a, b) => Number(a.store !== 'appStore') - Number(b.store !== 'appStore'),
-  );
+  const ordered = stores
+    .flatMap((button) => {
+      const source = badges[button.store];
+
+      return source ? [{ ...button, src: typeof source === 'string' ? source : source.src }] : [];
+    })
+    .sort((a, b) => Number(a.store !== 'appStore') - Number(b.store !== 'appStore'));
   const describedBy = soon ? soonId : undefined;
 
   return (
@@ -56,11 +70,14 @@ export const StoreButtons = ({
       aria-label={label}
       className={cn('flex items-center justify-center gap-3', LAYOUTS[layout], className)}
     >
-      {ordered.map(({ store, href, id, track }) => {
+      {ordered.map(({ store, src, href, id, track }) => {
         const badge = (
           <img
-            src={STORE_BADGES[store][locale]}
+            src={src}
             alt={STORE_NAMES[locale][store]}
+            width={STORE_BADGE_WIDTHS[store][locale]}
+            height={STORE_BADGE_HEIGHT}
+            decoding="async"
             className="block h-full w-auto"
             draggable={false}
           />

@@ -1,7 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, within } from '@storybook/test';
+import appStoreEn from '../../../assets/badges/app-store-en.svg';
+import appStoreEs from '../../../assets/badges/app-store-es.svg';
+import googlePlayEn from '../../../assets/badges/google-play-en.webp';
+import googlePlayEs from '../../../assets/badges/google-play-es.webp';
 import readme from './README.md?raw';
 import { StoreButtons } from './StoreButtons';
+
+const BADGES = {
+  es: { appStore: appStoreEs, googlePlay: googlePlayEs },
+  en: { appStore: appStoreEn, googlePlay: googlePlayEn },
+};
 
 const meta = {
   title: 'Molecules/StoreButtons',
@@ -16,6 +25,7 @@ const meta = {
   },
   args: {
     label: 'Descargar la app',
+    badges: BADGES.es,
     locale: 'es',
     soon: 'Muy pronto en las tiendas',
     layout: 'row',
@@ -40,6 +50,7 @@ export const ComingSoon: Story = {
 export const Published: Story = {
   args: {
     locale: 'en',
+    badges: BADGES.en,
     label: 'Download the app',
     stores: [
       { store: 'appStore', href: 'https://apps.apple.com/' },

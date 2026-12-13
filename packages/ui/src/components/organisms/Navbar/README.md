@@ -39,3 +39,9 @@ import { Navbar } from '@inzumer/ui-library';
 - `links[].track`, `menu.track`, `menu.closeTrack` — `data-track` names for GTM; in the menu a link
   keeps its `track` unless `menu.linkTrack(track)` maps it (`home.nav…` → `home.menu…`)
 - `menuContent` — nodes under the links in the menu, e.g. a `Language` selector
+
+## Styles
+
+- Links, the "more" button, its panel and the menu button share one hover: the lightest primary
+  (`primary-50`) behind `primary-800` text (`primary-950` and `primary-100` in dark), so the hover
+  stands out from the page surface and keeps AA contrast.
