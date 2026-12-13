@@ -55,6 +55,7 @@ export default defineConfig({
   treeshake: true,
   splitting: true,
   outDir: 'dist',
+  publicDir: 'src/assets',
   external: [
     'react',
     'react-dom',

@@ -2,11 +2,17 @@ import { StoreButtons } from '@components';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
+const BADGES = {
+  appStore: '/badges/app-store.svg',
+  googlePlay: { src: '/badges/google-play.webp' },
+};
+
 describe('StoreButtons', () => {
   it('should render disabled badges, App Store first, that announce they are coming soon', () => {
     render(
       <StoreButtons
         label="Descargar Notedoc"
+        badges={BADGES}
         locale="es"
         soon="Muy pronto en las tiendas"
         stores={[
@@ -25,12 +31,34 @@ describe('StoreButtons', () => {
     expect(buttons[0]).toHaveAttribute('data-testid', 'cta-app-store');
     expect(buttons[0]).toHaveAttribute('data-track', 'cta-download-app-store');
     expect(buttons[0]).toHaveAccessibleDescription('Muy pronto en las tiendas');
+    expect(screen.getByAltText('Disponible en Google Play')).toHaveAttribute(
+      'src',
+      '/badges/google-play.webp',
+    );
+  });
+
+  it('should size each badge 48 px tall with its natural width', () => {
+    render(<StoreButtons label="Download" badges={BADGES} />);
+
+    expect(screen.getByAltText('Download on the App Store')).toMatchObject({
+      width: 144,
+      height: 48,
+    });
+    expect(screen.getByAltText('Get it on Google Play')).toMatchObject({ width: 161, height: 48 });
+  });
+
+  it('should skip a store without a badge', () => {
+    render(<StoreButtons label="Download" badges={{ appStore: BADGES.appStore }} />);
+
+    expect(screen.getAllByRole('button')).toHaveLength(1);
+    expect(screen.queryByAltText('Get it on Google Play')).not.toBeInTheDocument();
   });
 
   it('should link to the published stores in a new tab', () => {
     render(
       <StoreButtons
         label="Download"
+        badges={BADGES}
         layout="stack"
         stores={[
           { store: 'appStore', href: 'https://apps.apple.com/app/id1' },
@@ -51,7 +79,7 @@ describe('StoreButtons', () => {
   });
 
   it('should leave the disabled buttons without a description when there is no soon text', () => {
-    render(<StoreButtons label="Download" />);
+    render(<StoreButtons label="Download" badges={BADGES} />);
 
     expect(screen.getAllByRole('button')[0]).not.toHaveAttribute('aria-describedby');
   });

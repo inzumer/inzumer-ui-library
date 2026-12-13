@@ -208,7 +208,8 @@
     "./cn": {
       "types": "./dist/utils/cn/index.d.ts",
       "import": "./dist/utils/cn/index.js"
-    }
+    },
+    "./badges/*": "./dist/badges/*"
   },
   "files": [
     "dist"
