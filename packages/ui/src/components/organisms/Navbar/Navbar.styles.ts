@@ -1,6 +1,11 @@
 import { cva } from 'class-variance-authority';
 import { focusRingStyles } from '@styles/focus';
 
+const navbarHoverStyles = [
+  'hover:bg-[rgb(var(--color-primary-50))] hover:text-[rgb(var(--color-primary-800))]',
+  'dark:hover:bg-[rgb(var(--color-primary-950))] dark:hover:text-[rgb(var(--color-primary-100))]',
+].join(' ');
+
 export const navbarStyles =
   'flex items-center gap-4 border-b border-(--border-default) bg-(--surface-primary) px-4 py-2 pt-[calc(0.5rem_+_env(safe-area-inset-top))]';
 
@@ -20,14 +25,14 @@ export const navbarListStyles = cva('flex gap-1 overflow-x-auto whitespace-nowra
 export const navbarLinkStyles = [
   'inline-flex min-h-11 items-center rounded-md px-3 text-(--text-secondary)',
   'transition-colors motion-reduce:transition-none',
-  'hover:bg-(--surface-secondary) hover:text-(--text-primary)',
+  navbarHoverStyles,
   focusRingStyles,
   'aria-[current=page]:font-semibold aria-[current=page]:text-(--text-primary)',
 ].join(' ');
 
 export const navbarMenuButtonStyles = [
   'ms-auto inline-flex size-11 shrink-0 items-center justify-center rounded-md text-(--text-primary) md:hidden',
-  'hover:bg-(--surface-secondary)',
+  navbarHoverStyles,
   focusRingStyles,
 ].join(' ');
 
@@ -43,7 +48,7 @@ export const navbarPanelStyles = [
 
 export const navbarPanelLinkStyles = [
   'flex min-h-11 items-center rounded-md px-3 text-(--text-primary)',
-  'hover:bg-(--surface-secondary)',
+  navbarHoverStyles,
   focusRingStyles,
   'aria-[current=page]:font-semibold',
 ].join(' ');
