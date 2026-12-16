@@ -1,5 +1,11 @@
 # @inzumer/ui-library
 
+## 5.2.0
+
+### Minor Changes
+
+- ba86e4e: Add `TopBar` and `ListItem` for app screens, and the icons `arrow-back`, `attachment`, `calendar`, `camera`, `consultation`, `event-done`, `id-card`, `radiology`, `schedule`, `visibility` and `visibility-off`.
+
 ## 5.1.1
 
 ### Patch Changes
