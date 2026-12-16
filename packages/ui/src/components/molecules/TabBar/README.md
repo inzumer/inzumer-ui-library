@@ -38,6 +38,7 @@ import { TabBar } from '@inzumer/ui-library';
 ## Notes
 
 - Every tab and the action are 48px circles, above the 44px touch target of the apps.
+- The pill takes 90% of the screen width (up to 768px) with the tabs spread across it.
 - The bar is `fixed` at the bottom and adds `env(safe-area-inset-bottom)`. Leave room under the page
   content (about `6rem` plus the safe area) so the last element is not covered.
 - Each `id` also goes to `data-testid`, and each `track` to `data-track` for GTM.
