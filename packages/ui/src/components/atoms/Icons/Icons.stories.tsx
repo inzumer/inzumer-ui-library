@@ -16,10 +16,22 @@ const SOCIAL = new Set<unknown>(Object.values(social));
 const SPECIALTY = new Set<unknown>(Object.values(specialty));
 
 const THEMED_GROUPS: { title: string; names: IconName[] }[] = [
-  { title: 'Health', names: ['dentistry', 'family', 'medication', 'prescription', 'study'] },
+  {
+    title: 'Health',
+    names: [
+      'consultation',
+      'dentistry',
+      'family',
+      'medication',
+      'prescription',
+      'radiology',
+      'study',
+    ],
+  },
   {
     title: 'Navigation',
     names: [
+      'arrow-back',
       'home',
       'home-filled',
       'history',
@@ -28,7 +40,10 @@ const THEMED_GROUPS: { title: string; names: IconName[] }[] = [
       'person-filled',
     ],
   },
-  { title: 'Security', names: ['fingerprint', 'lock', 'scan-qr', 'shield'] },
+  {
+    title: 'Security',
+    names: ['fingerprint', 'id-card', 'lock', 'scan-qr', 'shield', 'visibility', 'visibility-off'],
+  },
   { title: 'Status', names: ['check-circle', 'info', 'warning'] },
 ];
 
