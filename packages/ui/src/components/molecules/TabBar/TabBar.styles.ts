@@ -1,12 +1,12 @@
 import { focusRingStyles } from '@styles/focus';
 
 export const tabBarStyles = [
-  'pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-4',
+  'pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center',
   'pb-[calc(0.75rem_+_env(safe-area-inset-bottom))]',
 ].join(' ');
 
 export const tabBarListStyles = [
-  'pointer-events-auto flex w-full max-w-md items-center justify-around gap-1 rounded-full px-2 py-1.5',
+  'pointer-events-auto flex w-[90%] max-w-[768px] items-center justify-between gap-1 rounded-full px-3 py-1.5',
   'border border-(--border-default) bg-(--surface-secondary) shadow-lg',
 ].join(' ');
 
