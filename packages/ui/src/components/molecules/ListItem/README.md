@@ -1,0 +1,28 @@
+# ListItem
+
+A row of a list or a menu: an optional icon in a tinted circle, a title, an optional subtitle and a
+chevron when the row opens something. Use it for settings menus, records and pickers.
+
+## Usage
+
+```tsx
+import { ListItem } from '@inzumer/ui-library';
+
+<ul className="flex flex-col gap-2">
+  <li>
+    <ListItem title="Security" subtitle="Password and passkeys" icon="lock" href="/user/security" />
+  </li>
+</ul>;
+```
+
+## Props
+
+- `title`, `subtitle?`
+- `icon?` — an `IconName` drawn in a tinted circle; `leading?` replaces it with any node (an avatar)
+- `href?` renders a link, `onClick?` a button, neither a static row
+- `trailing?` — replaces the chevron (a badge, a switch, a value)
+- `id?` and `track?` — `id` + `data-testid`, and `data-track` for GTM
+
+## Notes
+
+- Rows are at least 64px tall, above the 44px touch target.
