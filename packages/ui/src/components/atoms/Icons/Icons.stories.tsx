@@ -17,6 +17,17 @@ const SPECIALTY = new Set<unknown>(Object.values(specialty));
 
 const THEMED_GROUPS: { title: string; names: IconName[] }[] = [
   { title: 'Health', names: ['dentistry', 'family', 'medication', 'prescription', 'study'] },
+  {
+    title: 'Navigation',
+    names: [
+      'home',
+      'home-filled',
+      'history',
+      'notifications',
+      'notifications-filled',
+      'person-filled',
+    ],
+  },
   { title: 'Security', names: ['fingerprint', 'lock', 'scan-qr', 'shield'] },
   { title: 'Status', names: ['check-circle', 'info', 'warning'] },
 ];
