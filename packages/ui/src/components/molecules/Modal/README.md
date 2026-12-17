@@ -41,6 +41,9 @@ const [open, setOpen] = useState(false);
 - `closeOnBackdropClick` — defaults to `true`; set `false` for a dialog the user must dismiss
   explicitly (via a button, not by clicking outside)
 - Always closes on `Escape`, regardless of `closeOnBackdropClick`
+- `mobileVariant` — `'modal'` (default) keeps it centered everywhere; `'sheet'` opens it as a
+  `BottomSheet` (same props, handle and swipe down to close) on screens narrower than 768px, for apps
+  where every dialog on a phone is a bottom sheet. Wider screens keep the centered modal
 - `maxHeight` — `'default'` (80% of the viewport height) or `'tall'` (90%), for long content
 - Size: every dialog takes **90% of the viewport width, up to 768px**, and is **as tall as its
   content** up to the `maxHeight` limit, so all dialogs look alike. Title and footer stay in place

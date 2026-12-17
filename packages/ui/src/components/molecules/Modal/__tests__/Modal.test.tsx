@@ -1,7 +1,22 @@
 import { Modal } from '@components';
 import { render, screen } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
+const stubViewport = (mobile: boolean) => {
+  vi.stubGlobal(
+    'matchMedia',
+    vi.fn().mockReturnValue({
+      matches: mobile,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }),
+  );
+};
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
 describe('Modal', () => {
   it('renders nothing when closed', () => {
@@ -141,5 +156,36 @@ describe('Modal', () => {
       'id',
       'dialog-button-close',
     );
+  });
+
+  it('stays centered on a phone by default', () => {
+    stubViewport(true);
+    render(
+      <Modal open onClose={vi.fn()} title="Details">
+        Content
+      </Modal>,
+    );
+    expect(screen.getByRole('dialog').parentElement).toHaveClass('items-center');
+  });
+
+  it('opens as a bottom sheet on a phone with mobileVariant sheet', () => {
+    stubViewport(true);
+    render(
+      <Modal open onClose={vi.fn()} title="Details" mobileVariant="sheet">
+        Content
+      </Modal>,
+    );
+    expect(screen.getByRole('dialog').parentElement).toHaveClass('items-end');
+    expect(screen.getByText('Details')).toBeInTheDocument();
+  });
+
+  it('stays centered on a wide screen with mobileVariant sheet', () => {
+    stubViewport(false);
+    render(
+      <Modal open onClose={vi.fn()} title="Details" mobileVariant="sheet">
+        Content
+      </Modal>,
+    );
+    expect(screen.getByRole('dialog').parentElement).toHaveClass('items-center');
   });
 });
