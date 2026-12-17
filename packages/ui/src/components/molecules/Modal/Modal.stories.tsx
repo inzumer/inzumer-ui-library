@@ -19,11 +19,41 @@ const meta = {
   argTypes: {
     title: { control: 'text' },
     maxHeight: { control: 'inline-radio', options: ['default', 'tall'] },
+    mobileVariant: { control: 'inline-radio', options: ['modal', 'sheet'] },
   },
 } satisfies Meta<typeof Modal>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+const renderWithFooter: Story['render'] = function Render(args) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Open modal</Button>
+      <Modal
+        {...args}
+        open={open}
+        onClose={() => setOpen(false)}
+        footer={
+          <>
+            <Button variant="ghost" size="sm" onClick={() => setOpen(false)}>
+              Cancel
+            </Button>
+            <Button size="sm" onClick={() => setOpen(false)}>
+              Confirm
+            </Button>
+          </>
+        }
+      >
+        <p className="text-sm text-(--text-secondary)">
+          Are you sure you want to continue? This action cannot be undone.
+        </p>
+      </Modal>
+    </>
+  );
+};
 
 export const Default: Story = {
   args: {
@@ -32,34 +62,7 @@ export const Default: Story = {
     title: 'Confirm action',
     closeOnBackdropClick: true,
   },
-  render: function Render(args) {
-    const [open, setOpen] = useState(false);
-
-    return (
-      <>
-        <Button onClick={() => setOpen(true)}>Open modal</Button>
-        <Modal
-          {...args}
-          open={open}
-          onClose={() => setOpen(false)}
-          footer={
-            <>
-              <Button variant="ghost" size="sm" onClick={() => setOpen(false)}>
-                Cancel
-              </Button>
-              <Button size="sm" onClick={() => setOpen(false)}>
-                Confirm
-              </Button>
-            </>
-          }
-        >
-          <p className="text-sm text-(--text-secondary)">
-            Are you sure you want to continue? This action cannot be undone.
-          </p>
-        </Modal>
-      </>
-    );
-  },
+  render: renderWithFooter,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
 
@@ -101,4 +104,10 @@ export const LongWithClose: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Close' }));
     await waitForElementToBeRemoved(() => canvas.queryByRole('dialog'));
   },
+};
+
+export const SheetOnMobile: Story = {
+  args: { ...Default.args, title: 'Delete this record?', mobileVariant: 'sheet' },
+  parameters: { viewport: { defaultViewport: 'mobile1' } },
+  render: renderWithFooter,
 };
