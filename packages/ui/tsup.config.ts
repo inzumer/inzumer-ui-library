@@ -25,6 +25,7 @@ export default defineConfig({
     'components/molecules/Carousel/index': 'src/components/molecules/Carousel/index.ts',
     'components/molecules/Drawer/index': 'src/components/molecules/Drawer/index.ts',
     'components/molecules/Dropdown/index': 'src/components/molecules/Dropdown/index.ts',
+    'components/molecules/EmailInput/index': 'src/components/molecules/EmailInput/index.ts',
     'components/molecules/Filter/index': 'src/components/molecules/Filter/index.ts',
     'components/molecules/Language/index': 'src/components/molecules/Language/index.ts',
     'components/molecules/Modal/index': 'src/components/molecules/Modal/index.ts',

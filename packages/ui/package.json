@@ -129,6 +129,10 @@
       "types": "./dist/components/molecules/Dropdown/index.d.ts",
       "import": "./dist/components/molecules/Dropdown/index.js"
     },
+    "./email-input": {
+      "types": "./dist/components/molecules/EmailInput/index.d.ts",
+      "import": "./dist/components/molecules/EmailInput/index.js"
+    },
     "./filter": {
       "types": "./dist/components/molecules/Filter/index.d.ts",
       "import": "./dist/components/molecules/Filter/index.js"
