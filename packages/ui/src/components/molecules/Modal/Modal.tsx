@@ -1,5 +1,5 @@
-import { Button, Icon, RichText } from '@components';
-import { useDialogLayer } from '@hooks';
+import { BottomSheet, Button, Icon, RichText } from '@components';
+import { useDialogLayer, useMediaQuery } from '@hooks';
 import { cn } from '@utils';
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { dialogCloseStyles, dialogTitleWithCloseStyles } from '@styles/overlay';
@@ -13,6 +13,8 @@ import {
 
 const EXIT_DURATION_MS = 200;
 
+const MOBILE_QUERY = '(max-width: 47.99rem)';
+
 export type ModalProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
   open: boolean;
   onClose: () => void;
@@ -23,9 +25,10 @@ export type ModalProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
   closeTrack?: string;
   closeOnBackdropClick?: boolean;
   maxHeight?: 'default' | 'tall';
+  mobileVariant?: 'modal' | 'sheet';
 };
 
-export const Modal = forwardRef<HTMLDivElement, ModalProps>(
+const CenteredModal = forwardRef<HTMLDivElement, Omit<ModalProps, 'mobileVariant'>>(
   (
     {
       open,
@@ -89,6 +92,20 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(
           {footer && <div className={modalFooterStyles}>{footer}</div>}
         </div>
       </div>
+    );
+  },
+);
+
+CenteredModal.displayName = 'CenteredModal';
+
+export const Modal = forwardRef<HTMLDivElement, ModalProps>(
+  ({ mobileVariant = 'modal', ...props }, ref) => {
+    const isMobile = useMediaQuery(MOBILE_QUERY);
+
+    return mobileVariant === 'sheet' && isMobile ? (
+      <BottomSheet ref={ref} {...props} />
+    ) : (
+      <CenteredModal ref={ref} {...props} />
     );
   },
 );
