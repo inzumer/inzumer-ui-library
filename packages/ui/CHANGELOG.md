@@ -1,5 +1,18 @@
 # @inzumer/ui-library
 
+## 6.0.0
+
+### Major Changes
+
+- 3022a9e: Remove the Button `asChild` prop so Button always renders a native button element.
+
+### Minor Changes
+
+- 8019c78: Add a full border radius option to Button and simplify its `asChild` implementation.
+- 646c33a: Add a themed EmailInput component with an accessible email domain suggestion list.
+- 0b59986: Add a configurable hook for suggesting common email domains.
+- f771af7: Add a full border radius option to Input, Textarea, and Select.
+
 ## 5.3.0
 
 ### Minor Changes
