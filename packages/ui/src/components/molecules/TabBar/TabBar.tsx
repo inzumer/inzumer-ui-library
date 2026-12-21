@@ -4,6 +4,7 @@ import { forwardRef, type HTMLAttributes } from 'react';
 import {
   tabBarActionStyles,
   tabBarItemStyles,
+  tabBarLabelStyles,
   tabBarListStyles,
   tabBarStyles,
 } from './TabBar.styles';
@@ -38,11 +39,11 @@ const TabBarLink = ({ id, track, href, label, icon, currentIcon, current }: TabB
     <a
       {...idAttributes(id, track)}
       href={href}
-      aria-label={label}
       aria-current={current ? 'page' : undefined}
       className={tabBarItemStyles}
     >
       <Icon name={current && currentIcon ? currentIcon : icon} size="lg" />
+      <span className={tabBarLabelStyles}>{label}</span>
     </a>
   </li>
 );
@@ -50,49 +51,40 @@ const TabBarLink = ({ id, track, href, label, icon, currentIcon, current }: TabB
 const TabBarActionButton = ({ id, track, label, icon, href, onClick }: TabBarAction) => {
   const content = <Icon name={icon} size="lg" />;
 
-  return (
-    <li>
-      {href ? (
-        <a
-          {...idAttributes(id, track)}
-          href={href}
-          aria-label={label}
-          onClick={onClick}
-          className={tabBarActionStyles}
-        >
-          {content}
-        </a>
-      ) : (
-        <button
-          type="button"
-          {...idAttributes(id, track)}
-          aria-label={label}
-          onClick={onClick}
-          className={tabBarActionStyles}
-        >
-          {content}
-        </button>
-      )}
-    </li>
+  return href ? (
+    <a
+      {...idAttributes(id, track)}
+      href={href}
+      aria-label={label}
+      onClick={onClick}
+      className={tabBarActionStyles}
+    >
+      {content}
+    </a>
+  ) : (
+    <button
+      type="button"
+      {...idAttributes(id, track)}
+      aria-label={label}
+      onClick={onClick}
+      className={tabBarActionStyles}
+    >
+      {content}
+    </button>
   );
 };
 
-/** Bottom navigation for the apps: icon tabs in a floating pill, with an optional main action in the middle. */
+/** Bottom navigation for the apps: labelled tabs in a floating pill, with an optional main action beside it. */
 export const TabBar = forwardRef<HTMLElement, TabBarProps>(
   ({ label, items, action, className, ...props }, ref) => {
-    const middle = Math.ceil(items.length / 2);
-
     return (
       <nav ref={ref} aria-label={label} className={cn(tabBarStyles, className)} {...props}>
         <ul className={tabBarListStyles}>
-          {items.slice(0, middle).map((item) => (
-            <TabBarLink key={item.href} {...item} />
-          ))}
-          {action && <TabBarActionButton {...action} />}
-          {items.slice(middle).map((item) => (
+          {items.map((item) => (
             <TabBarLink key={item.href} {...item} />
           ))}
         </ul>
+        {action && <TabBarActionButton {...action} />}
       </nav>
     );
   },

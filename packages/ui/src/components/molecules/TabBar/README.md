@@ -1,7 +1,8 @@
 # TabBar
 
-Bottom navigation for the apps (and the web they open in a WebView): icon tabs in a floating pill
-pinned to the bottom edge, with an optional main action in the middle, like "Add". Use it for the
+Bottom navigation for the apps (and the web they open in a WebView): tabs with icon and name in a
+floating pill pinned to the bottom edge, with an optional main action in its own circle beside it,
+like "Add". Use it for the
 three to five top-level sections of an app; for a site header use `Navbar`.
 
 ## Usage
@@ -29,16 +30,20 @@ import { TabBar } from '@inzumer/ui-library';
 ## Props
 
 - `label` — accessible name of the `<nav>`
-- `items` — `{ href, label, icon, currentIcon?, current?, id?, track? }[]`. Tabs show only the icon;
-  `label` is their accessible name. `current` sets `aria-current="page"`, the tinted circle and
-  `currentIcon` (usually the filled variant) when given
-- `action` — optional `{ label, icon, onClick?, href?, id?, track? }`, a primary circle placed in the
-  middle of the items. With `href` it is a link, otherwise a button
+- `items` — `{ href, label, icon, currentIcon?, current?, id?, track? }[]`. Each tab shows its icon
+  with `label` under it (truncated when it does not fit). `current` sets `aria-current="page"`, the
+  link color on icon and label, and `currentIcon` (usually the filled variant) when given. There is no
+  hover state: the apps are touch first
+- `action` — optional `{ label, icon, onClick?, href?, id?, track? }`, a primary circle on the right
+  of the pill. With `href` it is a link, otherwise a button; `label` is its accessible name
 
 ## Notes
 
-- Every tab and the action are 48px circles, above the 44px touch target of the apps.
-- The pill takes 90% of the screen width (up to 768px) with the tabs spread across it.
+- Tabs are 56px high and at least 56px wide, and the action is a 56px circle, above the 44px touch
+  target of the apps.
+- The pill and the action float with a lavender-tinted shadow (built from `--color-primary-*`) so
+  they read above the page.
+- The pill fills the width between 5% side margins (up to 768px) with the tabs spread across it.
 - The bar is `fixed` at the bottom and adds `env(safe-area-inset-bottom)`. Leave room under the page
   content (about `6rem` plus the safe area) so the last element is not covered.
 - Each `id` also goes to `data-testid`, and each `track` to `data-track` for GTM.
