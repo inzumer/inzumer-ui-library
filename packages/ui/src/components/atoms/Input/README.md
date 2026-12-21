@@ -11,6 +11,9 @@ import { Input } from '@inzumer/ui-library';
 <Input label="Email" type="email" placeholder="you@example.com" hint="We'll never share this." />;
 ```
 
+`Input` forwards native input types such as `date`, `email`, `number`, `password`, `search`, `tel`,
+`time`, and `url`. Try the corresponding stories in Storybook to interact with each browser control.
+
 ## Variants
 
 - `state`: `default` | `error` — set automatically to `'error'` whenever the `error` prop is passed

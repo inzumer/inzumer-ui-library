@@ -13,6 +13,11 @@ describe('Input', () => {
     expect(screen.getByLabelText('Email')).toBeInTheDocument();
   });
 
+  it('forwards the native date input type', () => {
+    render(<Input label="Date" type="date" />);
+    expect(screen.getByLabelText('Date')).toHaveAttribute('type', 'date');
+  });
+
   it('shows error message and sets aria-invalid', () => {
     render(<Input label="Email" error="Invalid email" />);
     const input = screen.getByLabelText('Email');
