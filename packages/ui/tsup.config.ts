@@ -39,6 +39,7 @@ export default defineConfig({
     'hooks/useDelayedUnmount/index': 'src/hooks/useDelayedUnmount/index.ts',
     'hooks/useDialogLayer/index': 'src/hooks/useDialogLayer/index.ts',
     'hooks/useDismissableLayer/index': 'src/hooks/useDismissableLayer/index.ts',
+    'hooks/useEmailSuggestions/index': 'src/hooks/useEmailSuggestions/index.ts',
     'hooks/useFocusTrap/index': 'src/hooks/useFocusTrap/index.ts',
     'hooks/useMarquee/index': 'src/hooks/useMarquee/index.ts',
     'hooks/useMediaQuery/index': 'src/hooks/useMediaQuery/index.ts',

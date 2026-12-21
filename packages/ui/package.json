@@ -173,6 +173,10 @@
       "types": "./dist/hooks/useDelayedUnmount/index.d.ts",
       "import": "./dist/hooks/useDelayedUnmount/index.js"
     },
+    "./use-email-suggestions": {
+      "types": "./dist/hooks/useEmailSuggestions/index.d.ts",
+      "import": "./dist/hooks/useEmailSuggestions/index.js"
+    },
     "./use-dialog-layer": {
       "types": "./dist/hooks/useDialogLayer/index.d.ts",
       "import": "./dist/hooks/useDialogLayer/index.js"

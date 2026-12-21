@@ -1,5 +1,7 @@
+import { useEmailSuggestions } from '@hooks';
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, within } from '@storybook/test';
+import { useId, useState } from 'react';
 import { Input } from './Input';
 import readme from './README.md?raw';
 
@@ -112,6 +114,44 @@ export const Date: Story = {
 
 export const Email: Story = {
   args: { label: 'Email', type: 'email', placeholder: 'you@example.com' },
+};
+
+const EmailSuggestionsDemo = () => {
+  const [email, setEmail] = useState('');
+  const listId = useId();
+  const suggestions = useEmailSuggestions(email);
+
+  return (
+    <div className="max-w-sm">
+      <Input
+        label="Email"
+        type="email"
+        placeholder="you@example.com"
+        value={email}
+        list={listId}
+        onChange={(event) => setEmail(event.currentTarget.value)}
+      />
+      <datalist id={listId}>
+        {suggestions.map((suggestion) => (
+          <option key={suggestion} value={suggestion} />
+        ))}
+      </datalist>
+    </div>
+  );
+};
+
+export const EmailSuggestions: Story = {
+  render: () => <EmailSuggestionsDemo />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const input = canvas.getByLabelText('Email');
+
+    await userEvent.type(input, 'ana@gm');
+    await expect(canvasElement.querySelector('datalist option')).toHaveAttribute(
+      'value',
+      'ana@gmail.com',
+    );
+  },
 };
 
 export const Number: Story = {

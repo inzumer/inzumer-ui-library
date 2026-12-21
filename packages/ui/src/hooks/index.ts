@@ -1,6 +1,7 @@
 export * from './useDelayedUnmount';
 export * from './useDialogLayer';
 export * from './useDismissableLayer';
+export * from './useEmailSuggestions';
 export * from './useFocusTrap';
 export * from './useHorizontalScroll';
 export * from './useMarquee';
