@@ -75,4 +75,22 @@ describe('EmailInput', () => {
 
     expect(input).toHaveAttribute('aria-expanded', 'false');
   });
+
+  it('clears the active descendant if the controlled value narrows suggestions', async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<EmailInput label="Email" value="ana@" onChange={() => {}} />);
+    const input = screen.getByRole('combobox', { name: 'Email' });
+
+    await user.click(input);
+    await user.keyboard('{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}');
+    expect(input.getAttribute('aria-activedescendant')).toMatch(/-option-3$/);
+
+    rerender(<EmailInput label="Email" value="ana@gm" onChange={() => {}} />);
+
+    expect(input).not.toHaveAttribute('aria-activedescendant');
+    expect(screen.getByRole('option', { name: 'ana@gmail.com' })).toHaveAttribute(
+      'aria-selected',
+      'false',
+    );
+  });
 });

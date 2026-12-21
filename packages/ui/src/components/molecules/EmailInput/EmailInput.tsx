@@ -61,6 +61,7 @@ export const EmailInput = forwardRef<HTMLInputElement, EmailInputProps>(
     });
     const [open, setOpen] = useState(false);
     const [activeIndex, setActiveIndex] = useState(-1);
+    const activeOptionIndex = activeIndex < suggestions.length ? activeIndex : -1;
     const isOpen = open && suggestions.length > 0 && !disabled;
 
     const chooseSuggestion = (index: number) => {
@@ -82,14 +83,14 @@ export const EmailInput = forwardRef<HTMLInputElement, EmailInputProps>(
       if (event.key === 'ArrowDown') {
         event.preventDefault();
         setOpen(true);
-        setActiveIndex((index) => Math.min(suggestions.length - 1, index + 1));
+        setActiveIndex(Math.min(suggestions.length - 1, activeOptionIndex + 1));
       } else if (event.key === 'ArrowUp') {
         event.preventDefault();
         setOpen(true);
-        setActiveIndex((index) => Math.max(0, index - 1));
-      } else if (event.key === 'Enter' && isOpen && activeIndex >= 0) {
+        setActiveIndex(Math.max(0, activeOptionIndex - 1));
+      } else if (event.key === 'Enter' && isOpen && activeOptionIndex >= 0) {
         event.preventDefault();
-        chooseSuggestion(activeIndex);
+        chooseSuggestion(activeOptionIndex);
       } else if (event.key === 'Escape' && isOpen) {
         event.preventDefault();
         setOpen(false);
@@ -130,7 +131,7 @@ export const EmailInput = forwardRef<HTMLInputElement, EmailInputProps>(
             aria-expanded={isOpen}
             aria-controls={listId}
             aria-activedescendant={
-              isOpen && activeIndex >= 0 ? `${id}-option-${activeIndex}` : undefined
+              isOpen && activeOptionIndex >= 0 ? `${id}-option-${activeOptionIndex}` : undefined
             }
             {...fieldAria(id, { hint, error })}
             className={cn(
@@ -159,11 +160,11 @@ export const EmailInput = forwardRef<HTMLInputElement, EmailInputProps>(
                 key={suggestion}
                 id={`${id}-option-${index}`}
                 role="option"
-                aria-selected={index === activeIndex}
+                aria-selected={index === activeOptionIndex}
                 onPointerDown={(event) => event.preventDefault()}
                 onPointerEnter={() => setActiveIndex(index)}
                 onClick={() => chooseSuggestion(index)}
-                className={dropdownOptionStyles({ active: index === activeIndex })}
+                className={dropdownOptionStyles({ active: index === activeOptionIndex })}
               >
                 <RichText as="span" variant="s3" className="text-inherit">
                   {suggestion}
