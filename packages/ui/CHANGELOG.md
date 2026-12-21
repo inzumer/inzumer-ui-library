@@ -1,5 +1,11 @@
 # @inzumer/ui-library
 
+## 5.3.0
+
+### Minor Changes
+
+- 8f0df7b: feat(modal): `mobileVariant="sheet"` opens the `Modal` as a `BottomSheet` on screens narrower than 768px and keeps it centered on wider ones.
+
 ## 5.2.0
 
 ### Minor Changes
