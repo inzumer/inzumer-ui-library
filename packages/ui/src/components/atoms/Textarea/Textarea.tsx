@@ -13,7 +13,10 @@ export type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> &
 
 /** Multi-line text entry with the same label / hint / error contract and look as `Input`. */
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
-  ({ className, state, inputSize, resize, label, hint, error, id: idProp, ...props }, ref) => {
+  (
+    { className, state, inputSize, rounded, resize, label, hint, error, id: idProp, ...props },
+    ref,
+  ) => {
     const generatedId = useId();
     const id = idProp ?? generatedId;
 
@@ -25,7 +28,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           data-testid={idProp}
           {...fieldAria(id, { hint, error })}
           className={cn(
-            textareaStyles({ state: error ? 'error' : state, inputSize, resize }),
+            textareaStyles({ state: error ? 'error' : state, inputSize, rounded, resize }),
             className,
           )}
           {...props}

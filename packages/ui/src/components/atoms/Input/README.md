@@ -15,6 +15,7 @@ import { Input } from '@inzumer/ui-library';
 
 - `state`: `default` | `error` — set automatically to `'error'` whenever the `error` prop is passed
 - `inputSize`: `sm` | `md` | `lg`
+- `rounded`: set to `true` for a full pill radius
 - `label`, `hint`, `error` are all optional. Passing `error` sets `aria-invalid` and hides `hint` —
   only one helper message shows at a time.
 - Accepts every native `<input>` attribute and forwards its ref to the underlying

@@ -21,10 +21,14 @@ export const fieldControlVariants = {
       md: 'h-10 px-3 text-sm',
       lg: 'h-12 px-4 text-base',
     },
+    rounded: {
+      true: 'rounded-full',
+    },
   },
   defaultVariants: {
     state: 'default',
     inputSize: 'md',
+    rounded: false,
   },
 } as const;
 

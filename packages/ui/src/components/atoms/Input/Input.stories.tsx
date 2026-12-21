@@ -15,6 +15,7 @@ const meta = {
     },
   },
   argTypes: {
+    rounded: { control: 'boolean' },
     inputSize: {
       control: 'select',
       options: ['sm', 'md', 'lg'],
@@ -84,4 +85,8 @@ export const Sizes: Story = {
       <Input inputSize="lg" placeholder="Large" />
     </div>
   ),
+};
+
+export const Rounded: Story = {
+  args: { label: 'Email', placeholder: 'you@example.com', rounded: true },
 };

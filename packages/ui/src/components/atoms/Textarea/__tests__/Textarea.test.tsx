@@ -29,4 +29,9 @@ describe('Textarea', () => {
     render(<Textarea resize="none" className="custom-class" />);
     expect(screen.getByRole('textbox')).toHaveClass('resize-none', 'custom-class');
   });
+
+  it('applies a full border radius when rounded is true', () => {
+    render(<Textarea rounded />);
+    expect(screen.getByRole('textbox')).toHaveClass('rounded-full');
+  });
 });

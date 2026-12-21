@@ -40,4 +40,9 @@ describe('Input', () => {
     render(<Input className="custom-class" placeholder="Enter text" />);
     expect(screen.getByPlaceholderText('Enter text')).toHaveClass('custom-class', 'rounded-md');
   });
+
+  it('applies a full border radius when rounded is true', () => {
+    render(<Input rounded placeholder="Enter text" />);
+    expect(screen.getByPlaceholderText('Enter text')).toHaveClass('rounded-full');
+  });
 });

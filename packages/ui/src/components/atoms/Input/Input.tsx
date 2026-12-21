@@ -12,7 +12,7 @@ export type InputProps = InputHTMLAttributes<HTMLInputElement> &
   };
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ className, state, inputSize, label, hint, error, id: idProp, ...props }, ref) => {
+  ({ className, state, inputSize, rounded, label, hint, error, id: idProp, ...props }, ref) => {
     const generatedId = useId();
     const id = idProp ?? generatedId;
 
@@ -23,7 +23,10 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           id={id}
           data-testid={idProp}
           {...fieldAria(id, { hint, error })}
-          className={cn(inputStyles({ state: error ? 'error' : state, inputSize }), className)}
+          className={cn(
+            inputStyles({ state: error ? 'error' : state, inputSize, rounded }),
+            className,
+          )}
           {...props}
         />
       </Field>

@@ -55,4 +55,9 @@ describe('Select', () => {
     expect(select).toHaveAttribute('id', 'currency');
     expect(select).toHaveClass('custom-class', 'rounded-md');
   });
+
+  it('applies a full border radius when rounded is true', () => {
+    render(<Select rounded>{options}</Select>);
+    expect(screen.getByRole('combobox')).toHaveClass('rounded-full');
+  });
 });

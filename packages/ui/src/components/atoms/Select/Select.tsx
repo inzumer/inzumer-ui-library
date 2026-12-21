@@ -14,7 +14,10 @@ export type SelectProps = SelectHTMLAttributes<HTMLSelectElement> &
 
 /** Native `<select>` with the `Field` contract: platform picker, typeahead and screen readers. */
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(
-  ({ className, state, inputSize, label, hint, error, id: idProp, children, ...props }, ref) => {
+  (
+    { className, state, inputSize, rounded, label, hint, error, id: idProp, children, ...props },
+    ref,
+  ) => {
     const generatedId = useId();
     const id = idProp ?? generatedId;
 
@@ -26,7 +29,10 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
             id={id}
             data-testid={idProp}
             {...fieldAria(id, { hint, error })}
-            className={cn(selectStyles({ state: error ? 'error' : state, inputSize }), className)}
+            className={cn(
+              selectStyles({ state: error ? 'error' : state, inputSize, rounded }),
+              className,
+            )}
             {...props}
           >
             {children}

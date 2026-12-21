@@ -6,6 +6,7 @@ export const textareaStyles = cva(
   {
     variants: {
       state: fieldControlVariants.variants.state,
+      rounded: fieldControlVariants.variants.rounded,
       inputSize: {
         sm: 'text-xs',
         md: 'text-sm',
@@ -19,6 +20,7 @@ export const textareaStyles = cva(
     defaultVariants: {
       state: 'default',
       inputSize: 'md',
+      rounded: false,
       resize: 'vertical',
     },
   },
