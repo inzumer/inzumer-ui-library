@@ -21,14 +21,23 @@ export const fieldControlVariants = {
       md: 'h-10 px-3 text-sm',
       lg: 'h-12 px-4 text-base',
     },
+    rounded: {
+      true: 'rounded-full',
+    },
   },
   defaultVariants: {
     state: 'default',
     inputSize: 'md',
+    rounded: false,
   },
 } as const;
 
 export const fieldStyles = 'flex flex-col gap-1.5';
 export const fieldLabelStyles = 'text-sm font-medium text-(--text-primary)';
+export const fieldLabelInsets = {
+  sm: 'px-2',
+  md: 'px-3',
+  lg: 'px-4',
+} as const;
 export const fieldErrorStyles = 'text-xs text-(--border-error)';
 export const fieldHintStyles = 'text-xs text-(--text-secondary)';

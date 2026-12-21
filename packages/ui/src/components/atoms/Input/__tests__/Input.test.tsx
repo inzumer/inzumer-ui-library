@@ -13,6 +13,11 @@ describe('Input', () => {
     expect(screen.getByLabelText('Email')).toBeInTheDocument();
   });
 
+  it('forwards the native date input type', () => {
+    render(<Input label="Date" type="date" />);
+    expect(screen.getByLabelText('Date')).toHaveAttribute('type', 'date');
+  });
+
   it('shows error message and sets aria-invalid', () => {
     render(<Input label="Email" error="Invalid email" />);
     const input = screen.getByLabelText('Email');
@@ -39,5 +44,16 @@ describe('Input', () => {
   it('applies a custom className alongside its own classes', () => {
     render(<Input className="custom-class" placeholder="Enter text" />);
     expect(screen.getByPlaceholderText('Enter text')).toHaveClass('custom-class', 'rounded-md');
+  });
+
+  it('applies a full border radius when rounded is true', () => {
+    render(<Input rounded label="Email" placeholder="Enter text" />);
+    expect(screen.getByPlaceholderText('Enter text')).toHaveClass('rounded-full');
+    expect(screen.getByText('Email')).toHaveClass('px-3');
+  });
+
+  it('aligns the error message with the rounded control', () => {
+    render(<Input rounded label="Email" error="Invalid email" />);
+    expect(screen.getByRole('alert')).toHaveClass('px-3');
   });
 });

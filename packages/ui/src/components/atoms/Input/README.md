@@ -11,10 +11,14 @@ import { Input } from '@inzumer/ui-library';
 <Input label="Email" type="email" placeholder="you@example.com" hint="We'll never share this." />;
 ```
 
+`Input` forwards native input types such as `date`, `email`, `number`, `password`, `search`, `tel`,
+`time`, and `url`. Try the corresponding stories in Storybook to interact with each browser control.
+
 ## Variants
 
 - `state`: `default` | `error` — set automatically to `'error'` whenever the `error` prop is passed
 - `inputSize`: `sm` | `md` | `lg`
+- `rounded`: set to `true` for a full pill radius; the label is inset to align with the control
 - `label`, `hint`, `error` are all optional. Passing `error` sets `aria-invalid` and hides `hint` —
   only one helper message shows at a time.
 - Accepts every native `<input>` attribute and forwards its ref to the underlying

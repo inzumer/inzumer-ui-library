@@ -14,6 +14,9 @@ const meta = {
       },
     },
   },
+  argTypes: {
+    rounded: { control: 'boolean' },
+  },
 } satisfies Meta<typeof Select>;
 
 export default meta;
@@ -39,4 +42,8 @@ export const Default: Story = {
 
 export const WithError: Story = {
   args: { label: 'Currency', error: 'Pick a currency.', children: options },
+};
+
+export const Rounded: Story = {
+  args: { label: 'Currency', children: options, rounded: true },
 };

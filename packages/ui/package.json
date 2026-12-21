@@ -129,6 +129,10 @@
       "types": "./dist/components/molecules/Dropdown/index.d.ts",
       "import": "./dist/components/molecules/Dropdown/index.js"
     },
+    "./email-input": {
+      "types": "./dist/components/molecules/EmailInput/index.d.ts",
+      "import": "./dist/components/molecules/EmailInput/index.js"
+    },
     "./filter": {
       "types": "./dist/components/molecules/Filter/index.d.ts",
       "import": "./dist/components/molecules/Filter/index.js"
@@ -172,6 +176,10 @@
     "./use-delayed-unmount": {
       "types": "./dist/hooks/useDelayedUnmount/index.d.ts",
       "import": "./dist/hooks/useDelayedUnmount/index.js"
+    },
+    "./use-email-suggestions": {
+      "types": "./dist/hooks/useEmailSuggestions/index.d.ts",
+      "import": "./dist/hooks/useEmailSuggestions/index.js"
     },
     "./use-dialog-layer": {
       "types": "./dist/hooks/useDialogLayer/index.d.ts",
