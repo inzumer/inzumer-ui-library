@@ -21,12 +21,13 @@ const items: TabBarItem[] = [
 ];
 
 describe('TabBar', () => {
-  it('renders a named navigation with one icon link per item', () => {
+  it('renders a named navigation with one labelled link per item', () => {
     render(<TabBar label="Main" items={items} />);
 
     expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'History' })).toHaveAttribute('href', '/history');
     expect(screen.getAllByRole('link')).toHaveLength(4);
+    expect(screen.getByText('Notifications')).toBeVisible();
   });
 
   it('marks the current item and draws its current icon', () => {
@@ -53,7 +54,7 @@ describe('TabBar', () => {
     expect(home).toHaveAttribute('data-track', 'home.tabbar.link.inicio');
   });
 
-  it('places the action button in the middle and runs it', async () => {
+  it('places the action button beside the tabs and runs it', async () => {
     const onClick = vi.fn();
     render(
       <TabBar
@@ -69,9 +70,10 @@ describe('TabBar', () => {
       />,
     );
     const action = screen.getByRole('button', { name: 'Add' });
-    const entries = screen.getAllByRole('listitem');
 
-    expect(entries.indexOf(action.closest('li') as HTMLLIElement)).toBe(2);
+    expect(screen.getAllByRole('listitem')).toHaveLength(4);
+    expect(action.closest('li')).toBeNull();
+    expect(screen.getByRole('list').nextElementSibling).toBe(action);
     expect(action).toHaveAttribute('data-testid', 'tab-add');
     expect(action).toHaveAttribute('data-track', 'home.tabbar.button.agregar');
     await userEvent.click(action);
