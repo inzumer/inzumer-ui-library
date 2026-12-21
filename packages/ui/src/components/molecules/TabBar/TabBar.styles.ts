@@ -4,7 +4,7 @@ const floatingShadow =
   'shadow-[0_12px_32px_-8px_rgb(var(--color-primary-900)/0.28),0_2px_8px_rgb(var(--color-primary-900)/0.10)]';
 
 export const tabBarStyles = [
-  'pointer-events-none fixed inset-x-0 bottom-0 z-40 flex items-center justify-center gap-5 px-[5%]',
+  'pointer-events-none fixed inset-x-0 bottom-0 z-40 flex items-center justify-center gap-4 px-[5%]',
   'pb-[calc(0.75rem_+_env(safe-area-inset-bottom))]',
 ].join(' ');
 
