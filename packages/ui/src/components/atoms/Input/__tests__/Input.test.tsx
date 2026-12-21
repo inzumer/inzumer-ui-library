@@ -51,4 +51,9 @@ describe('Input', () => {
     expect(screen.getByPlaceholderText('Enter text')).toHaveClass('rounded-full');
     expect(screen.getByText('Email')).toHaveClass('px-3');
   });
+
+  it('aligns the error message with the rounded control', () => {
+    render(<Input rounded label="Email" error="Invalid email" />);
+    expect(screen.getByRole('alert')).toHaveClass('px-3');
+  });
 });

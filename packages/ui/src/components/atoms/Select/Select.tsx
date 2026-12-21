@@ -27,6 +27,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
         id={id}
         label={label}
         labelClassName={rounded ? fieldLabelInsets[inputSize ?? 'md'] : undefined}
+        errorClassName={rounded ? fieldLabelInsets[inputSize ?? 'md'] : undefined}
         hint={hint}
         error={error}
       >

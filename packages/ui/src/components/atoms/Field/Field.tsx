@@ -10,6 +10,7 @@ export interface FieldProps {
   hint?: ReactNode | undefined;
   error?: ReactNode | undefined;
   labelClassName?: string | undefined;
+  errorClassName?: string | undefined;
   className?: string | undefined;
   children: ReactNode;
 }
@@ -30,6 +31,7 @@ export const Field = ({
   hint,
   error,
   labelClassName,
+  errorClassName,
   className,
   children,
 }: FieldProps) => (
@@ -53,7 +55,13 @@ export const Field = ({
       ))}
     {children}
     {error ? (
-      <RichText as="p" id={`${id}-error`} role="alert" variant="p4" className={fieldErrorStyles}>
+      <RichText
+        as="p"
+        id={`${id}-error`}
+        role="alert"
+        variant="p4"
+        className={cn(fieldErrorStyles, errorClassName)}
+      >
         {error}
       </RichText>
     ) : (

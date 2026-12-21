@@ -22,6 +22,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         id={id}
         label={label}
         labelClassName={rounded ? fieldLabelInsets[inputSize ?? 'md'] : undefined}
+        errorClassName={rounded ? fieldLabelInsets[inputSize ?? 'md'] : undefined}
         hint={hint}
         error={error}
       >
