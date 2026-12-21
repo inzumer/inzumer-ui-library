@@ -33,9 +33,6 @@ const meta: Meta<typeof Button> = {
     rounded: {
       control: 'boolean',
     },
-    asChild: {
-      control: 'boolean',
-    },
     loading: {
       control: 'boolean',
     },
@@ -127,21 +124,6 @@ export const FullWidth: Story = {
   },
   parameters: {
     layout: 'padded',
-  },
-};
-
-export const AsChildLink: Story = {
-  args: {
-    asChild: true,
-    variant: 'primary',
-    children: <a href="#calculator">Go to the calculator</a>,
-  },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const link = canvas.getByRole('link', { name: 'Go to the calculator' });
-
-    await expect(link).toHaveAttribute('href', '#calculator');
-    await expect(canvas.queryByRole('button')).not.toBeInTheDocument();
   },
 };
 
