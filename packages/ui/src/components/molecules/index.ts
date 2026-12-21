@@ -6,6 +6,7 @@ export * from './Card';
 export * from './Carousel';
 export * from './Drawer';
 export * from './Dropdown';
+export * from './EmailInput';
 export * from './Filter';
 export * from './Language';
 export * from './ListItem';

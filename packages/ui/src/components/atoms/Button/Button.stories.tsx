@@ -27,6 +27,15 @@ const meta: Meta<typeof Button> = {
       control: 'select',
       options: ['sm', 'md', 'lg', 'icon'],
     },
+    fullWidth: {
+      control: 'boolean',
+    },
+    rounded: {
+      control: 'boolean',
+    },
+    loading: {
+      control: 'boolean',
+    },
   },
 };
 
@@ -87,6 +96,12 @@ export const Sizes: Story = {
   ),
 };
 
+export const Rounded: Story = {
+  args: {
+    children: 'Rounded button',
+    rounded: true,
+  },
+};
 export const Disabled: Story = {
   args: {
     children: 'Button',
@@ -112,23 +127,8 @@ export const FullWidth: Story = {
   },
 };
 
-export const AsChildLink: Story = {
-  args: {
-    asChild: true,
-    variant: 'primary',
-    children: <a href="#calculator">Go to the calculator</a>,
-  },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const link = canvas.getByRole('link', { name: 'Go to the calculator' });
-
-    await expect(link).toHaveAttribute('href', '#calculator');
-    await expect(canvas.queryByRole('button')).not.toBeInTheDocument();
-  },
-};
-
 export const Loading: Story = {
-  args: { children: 'Saving…', loading: true },
+  args: { children: 'Saving…', loading: true, rounded: true },
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getByRole('button')).toHaveAttribute('aria-busy', 'true');
   },

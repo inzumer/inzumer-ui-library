@@ -9,6 +9,8 @@ export interface FieldProps {
   labelId?: string | undefined;
   hint?: ReactNode | undefined;
   error?: ReactNode | undefined;
+  labelClassName?: string | undefined;
+  errorClassName?: string | undefined;
   className?: string | undefined;
   children: ReactNode;
 }
@@ -22,24 +24,44 @@ export const fieldAria = (
   'aria-invalid': error ? ('true' as const) : undefined,
 });
 
-/** Label, control, and the error (or hint) under it: the shared layout of the form controls. */
-export const Field = ({ id, label, labelId, hint, error, className, children }: FieldProps) => (
+export const Field = ({
+  id,
+  label,
+  labelId,
+  hint,
+  error,
+  labelClassName,
+  errorClassName,
+  className,
+  children,
+}: FieldProps) => (
   <div className={cn(fieldStyles, className)}>
     {label &&
       (labelId ? (
-        <RichText as="span" id={labelId} variant="p3" className={fieldLabelStyles}>
+        <RichText
+          as="span"
+          id={labelId}
+          variant="p3"
+          className={cn(fieldLabelStyles, labelClassName)}
+        >
           {label}
         </RichText>
       ) : (
         <label htmlFor={id}>
-          <RichText as="span" variant="p3" className={fieldLabelStyles}>
+          <RichText as="span" variant="p3" className={cn(fieldLabelStyles, labelClassName)}>
             {label}
           </RichText>
         </label>
       ))}
     {children}
     {error ? (
-      <RichText as="p" id={`${id}-error`} role="alert" variant="p4" className={fieldErrorStyles}>
+      <RichText
+        as="p"
+        id={`${id}-error`}
+        role="alert"
+        variant="p4"
+        className={cn(fieldErrorStyles, errorClassName)}
+      >
         {error}
       </RichText>
     ) : (

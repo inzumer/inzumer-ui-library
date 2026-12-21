@@ -15,5 +15,6 @@ import { Textarea } from '@inzumer/ui-library';
 
 - `state`: `default` | `error` — set automatically to `'error'` whenever `error` is passed
 - `inputSize`: `sm` | `md` | `lg` (text size)
+- `rounded`: set to `true` for a full pill radius; the label is inset to align with the control
 - `resize`: `vertical` (default) | `none`
 - Accepts every native `<textarea>` attribute and forwards its ref

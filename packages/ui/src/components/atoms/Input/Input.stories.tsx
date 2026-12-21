@@ -15,6 +15,22 @@ const meta = {
     },
   },
   argTypes: {
+    rounded: { control: 'boolean' },
+    type: {
+      control: 'select',
+      options: [
+        'text',
+        'date',
+        'datetime-local',
+        'email',
+        'number',
+        'password',
+        'search',
+        'tel',
+        'time',
+        'url',
+      ],
+    },
     inputSize: {
       control: 'select',
       options: ['sm', 'md', 'lg'],
@@ -84,4 +100,40 @@ export const Sizes: Story = {
       <Input inputSize="lg" placeholder="Large" />
     </div>
   ),
+};
+
+export const Rounded: Story = {
+  args: { label: 'Email', placeholder: 'you@example.com', rounded: true },
+};
+
+export const Date: Story = {
+  args: { label: 'Date', type: 'date' },
+};
+
+export const Email: Story = {
+  args: { label: 'Email', type: 'email', placeholder: 'you@example.com' },
+};
+
+export const Number: Story = {
+  args: { label: 'Quantity', type: 'number', min: 0, step: 1 },
+};
+
+export const Password: Story = {
+  args: { label: 'Password', type: 'password', autoComplete: 'current-password' },
+};
+
+export const Search: Story = {
+  args: { label: 'Search', type: 'search', placeholder: 'Search…' },
+};
+
+export const Telephone: Story = {
+  args: { label: 'Phone', type: 'tel', autoComplete: 'tel', placeholder: '+1 555 0100' },
+};
+
+export const Time: Story = {
+  args: { label: 'Time', type: 'time' },
+};
+
+export const Url: Story = {
+  args: { label: 'Website', type: 'url', placeholder: 'https://example.com' },
 };

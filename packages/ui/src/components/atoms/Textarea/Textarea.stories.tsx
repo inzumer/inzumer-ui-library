@@ -14,6 +14,9 @@ const meta = {
       },
     },
   },
+  argTypes: {
+    rounded: { control: 'boolean' },
+  },
 } satisfies Meta<typeof Textarea>;
 
 export default meta;
@@ -31,4 +34,8 @@ export const Default: Story = {
 
 export const WithError: Story = {
   args: { label: 'Prices', error: 'Add at least two prices.', rows: 5 },
+};
+
+export const Rounded: Story = {
+  args: { label: 'Description', rows: 5, rounded: true },
 };
