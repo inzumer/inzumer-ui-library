@@ -49,10 +49,14 @@ export const buttonStyles = cva(
       fullWidth: {
         true: 'w-full',
       },
+      rounded: {
+        true: 'rounded-full',
+      },
     },
     defaultVariants: {
       variant: 'primary',
       size: 'md',
+      rounded: false,
     },
   },
 );

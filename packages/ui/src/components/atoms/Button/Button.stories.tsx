@@ -27,6 +27,18 @@ const meta: Meta<typeof Button> = {
       control: 'select',
       options: ['sm', 'md', 'lg', 'icon'],
     },
+    fullWidth: {
+      control: 'boolean',
+    },
+    rounded: {
+      control: 'boolean',
+    },
+    asChild: {
+      control: 'boolean',
+    },
+    loading: {
+      control: 'boolean',
+    },
   },
 };
 
@@ -87,6 +99,12 @@ export const Sizes: Story = {
   ),
 };
 
+export const Rounded: Story = {
+  args: {
+    children: 'Rounded button',
+    rounded: true,
+  },
+};
 export const Disabled: Story = {
   args: {
     children: 'Button',
@@ -128,7 +146,7 @@ export const AsChildLink: Story = {
 };
 
 export const Loading: Story = {
-  args: { children: 'Saving…', loading: true },
+  args: { children: 'Saving…', loading: true, rounded: true },
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getByRole('button')).toHaveAttribute('aria-busy', 'true');
   },
