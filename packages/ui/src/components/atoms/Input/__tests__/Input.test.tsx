@@ -47,7 +47,8 @@ describe('Input', () => {
   });
 
   it('applies a full border radius when rounded is true', () => {
-    render(<Input rounded placeholder="Enter text" />);
+    render(<Input rounded label="Email" placeholder="Enter text" />);
     expect(screen.getByPlaceholderText('Enter text')).toHaveClass('rounded-full');
+    expect(screen.getByText('Email')).toHaveClass('px-3');
   });
 });

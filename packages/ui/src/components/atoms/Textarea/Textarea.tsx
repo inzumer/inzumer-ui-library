@@ -2,6 +2,7 @@ import { cn } from '@utils';
 import type { VariantProps } from 'class-variance-authority';
 import { forwardRef, useId, type TextareaHTMLAttributes } from 'react';
 import { Field, fieldAria } from '@components/atoms/Field';
+import { fieldLabelInsets } from '@components/atoms/Field/Field.styles';
 import { textareaStyles } from './Textarea.styles';
 
 export type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> &
@@ -21,7 +22,13 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     const id = idProp ?? generatedId;
 
     return (
-      <Field id={id} label={label} hint={hint} error={error}>
+      <Field
+        id={id}
+        label={label}
+        labelClassName={rounded ? fieldLabelInsets[inputSize ?? 'md'] : undefined}
+        hint={hint}
+        error={error}
+      >
         <textarea
           ref={ref}
           id={id}

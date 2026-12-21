@@ -10,6 +10,7 @@ import {
   type KeyboardEvent,
 } from 'react';
 import { Field, fieldAria } from '@components/atoms/Field';
+import { fieldLabelInsets } from '@components/atoms/Field/Field.styles';
 import { inputStyles } from '@components/atoms/Input/Input.styles';
 import { RichText } from '@components/atoms/RichText';
 import { dropdownListStyles, dropdownOptionStyles } from '../Dropdown/Dropdown.styles';
@@ -108,7 +109,13 @@ export const EmailInput = forwardRef<HTMLInputElement, EmailInputProps>(
     };
 
     return (
-      <Field id={id} label={label} hint={hint} error={error}>
+      <Field
+        id={id}
+        label={label}
+        labelClassName={rounded ? fieldLabelInsets[inputSize ?? 'md'] : undefined}
+        hint={hint}
+        error={error}
+      >
         <div className="relative">
           <input
             {...props}

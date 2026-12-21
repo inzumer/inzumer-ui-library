@@ -31,7 +31,8 @@ describe('Textarea', () => {
   });
 
   it('applies a full border radius when rounded is true', () => {
-    render(<Textarea rounded />);
+    render(<Textarea rounded label="Description" />);
     expect(screen.getByRole('textbox')).toHaveClass('rounded-full');
+    expect(screen.getByText('Description')).toHaveClass('px-3');
   });
 });

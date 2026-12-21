@@ -57,7 +57,12 @@ describe('Select', () => {
   });
 
   it('applies a full border radius when rounded is true', () => {
-    render(<Select rounded>{options}</Select>);
+    render(
+      <Select rounded label="Currency">
+        {options}
+      </Select>,
+    );
     expect(screen.getByRole('combobox')).toHaveClass('rounded-full');
+    expect(screen.getByText('Currency')).toHaveClass('px-3');
   });
 });

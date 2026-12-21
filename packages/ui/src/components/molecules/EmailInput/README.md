@@ -10,5 +10,6 @@ import { EmailInput } from '@inzumer/ui-library';
 ```
 
 `onChange` receives the complete email string. Pass `domains` to replace the common provider list,
-or `suggestionLimit` to limit the number of options. Arrow keys move through suggestions, Enter
-selects the active option, and Escape closes the list.
+or `suggestionLimit` to limit the number of options. The label inset follows the rounded control
+when `rounded` is enabled. Arrow keys move through suggestions, Enter selects the active option, and
+Escape closes the list.

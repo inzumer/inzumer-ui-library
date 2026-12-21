@@ -2,6 +2,7 @@ import { cn } from '@utils';
 import type { VariantProps } from 'class-variance-authority';
 import { forwardRef, useId, type SelectHTMLAttributes } from 'react';
 import { Field, fieldAria } from '@components/atoms/Field';
+import { fieldLabelInsets } from '@components/atoms/Field/Field.styles';
 import { Icon } from '@components/atoms/Icon';
 import { selectChevronStyles, selectStyles } from './Select.styles';
 
@@ -22,7 +23,13 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
     const id = idProp ?? generatedId;
 
     return (
-      <Field id={id} label={label} hint={hint} error={error}>
+      <Field
+        id={id}
+        label={label}
+        labelClassName={rounded ? fieldLabelInsets[inputSize ?? 'md'] : undefined}
+        hint={hint}
+        error={error}
+      >
         <div className="relative">
           <select
             ref={ref}

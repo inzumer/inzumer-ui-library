@@ -61,6 +61,7 @@ describe('EmailInput', () => {
     await user.type(input, 'ana@co');
 
     expect(input).toHaveClass('rounded-full');
+    expect(screen.getByText('Email')).toHaveClass('px-3');
     expect(screen.getByRole('option', { name: 'ana@company.com' })).toBeInTheDocument();
   });
 

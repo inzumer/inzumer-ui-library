@@ -18,7 +18,7 @@ import { Select } from '@inzumer/ui-library';
 
 - `state`: `default` | `error` — set automatically to `'error'` whenever `error` is passed
 - `inputSize`: `sm` | `md` | `lg`
-- `rounded`: set to `true` for a full pill radius
+- `rounded`: set to `true` for a full pill radius; the label is inset to align with the control
 - `label`, `hint`, `error` are optional; `error` sets `aria-invalid` and replaces the hint
 - Accepts every native `<select>` attribute (including `<optgroup>` children) and forwards its ref
 
