@@ -3,6 +3,7 @@ import type { VariantProps } from 'class-variance-authority';
 import { forwardRef, useId, type InputHTMLAttributes } from 'react';
 import { Field, fieldAria } from '@components/atoms/Field';
 import { fieldLabelInsets } from '@components/atoms/Field/Field.styles';
+import { CalendarInput, type CalendarInputProps } from './CalendarInput';
 import { inputStyles } from './Input.styles';
 
 export type InputProps = InputHTMLAttributes<HTMLInputElement> &
@@ -12,7 +13,7 @@ export type InputProps = InputHTMLAttributes<HTMLInputElement> &
     error?: string;
   };
 
-export const Input = forwardRef<HTMLInputElement, InputProps>(
+const TextInput = forwardRef<HTMLInputElement, InputProps>(
   ({ className, state, inputSize, rounded, label, hint, error, id: idProp, ...props }, ref) => {
     const generatedId = useId();
     const id = idProp ?? generatedId;
@@ -40,6 +41,16 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       </Field>
     );
   },
+);
+
+TextInput.displayName = 'TextInput';
+
+const isCalendar = (props: InputProps | CalendarInputProps): props is CalendarInputProps =>
+  props.type === 'calendar';
+
+/** Text field with its label, hint and error; `type="calendar"` picks a date in a themed calendar. */
+export const Input = forwardRef<HTMLInputElement, InputProps | CalendarInputProps>((props, ref) =>
+  isCalendar(props) ? <CalendarInput {...props} ref={ref} /> : <TextInput {...props} ref={ref} />,
 );
 
 Input.displayName = 'Input';

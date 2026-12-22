@@ -1,14 +1,15 @@
-import { BottomSheet, DateInput, type DateInputProps } from '@components';
+import { BottomSheet, DateInput, Input, type CalendarInputProps } from '@components';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { useState } from 'react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const Harness = ({ value: initial = '2026-12-22', ...props }: DateInputProps) => {
+const Harness = ({ value: initial = '2026-12-22', ...props }: Omit<CalendarInputProps, 'type'>) => {
   const [value, setValue] = useState(initial);
 
   return (
-    <DateInput
+    <Input
+      type="calendar"
       id="visit"
       label="Date"
       {...props}
@@ -24,7 +25,13 @@ const calendar = () => screen.queryByRole('dialog', { name: 'Open calendar' });
 const button = (name: string | RegExp) =>
   within(calendar() as HTMLElement).getByRole('button', { name });
 
-describe('DateInput', () => {
+describe('Input type="calendar"', () => {
+  beforeAll(async () => {
+    const { unmount } = render(<Harness />);
+    await vi.dynamicImportSettled();
+    unmount();
+  });
+
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 11, 22, 12) });
   });
@@ -59,7 +66,15 @@ describe('DateInput', () => {
   it('works without a controlled value and gives the ref to the input', async () => {
     const ref = { current: null as HTMLInputElement | null };
     const onChange = vi.fn();
-    render(<DateInput ref={ref} label="Date" defaultValue="2026-12-22" onChange={onChange} />);
+    render(
+      <Input
+        type="calendar"
+        ref={ref}
+        label="Date"
+        defaultValue="2026-12-22"
+        onChange={onChange}
+      />,
+    );
     await userEvent.click(trigger());
     await userEvent.click(button('Wednesday, December 23, 2026'));
     expect(ref.current).toHaveValue('2026-12-23');
@@ -236,5 +251,13 @@ describe('DateInput', () => {
     expect(field()).toHaveAttribute('aria-invalid', 'true');
     fireEvent.keyDown(field(), { key: 'F4' });
     expect(calendar()).not.toBeInTheDocument();
+  });
+
+  it('is the same field as DateInput', async () => {
+    const ref = { current: null as HTMLInputElement | null };
+    render(<DateInput ref={ref} label="Date" />);
+    expect(field()).toBe(ref.current);
+    await userEvent.click(trigger());
+    expect(calendar()).toBeInTheDocument();
   });
 });

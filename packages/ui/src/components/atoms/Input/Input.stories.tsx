@@ -22,6 +22,7 @@ const meta = {
       control: 'select',
       options: [
         'text',
+        'calendar',
         'date',
         'datetime-local',
         'email',
