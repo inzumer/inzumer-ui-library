@@ -10,9 +10,9 @@ import {
   todayIso,
   weeksOfMonth,
   yearsOfRange,
-} from '../DateInput.calendar';
+} from '../Calendar.dates';
 
-describe('DateInput calendar', () => {
+describe('Calendar dates', () => {
   it('tells real dates from impossible ones', () => {
     expect(isIsoDate('2024-02-29')).toBe(true);
     expect(isIsoDate('2026-02-29')).toBe(false);

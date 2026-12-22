@@ -1,7 +1,8 @@
 # DateInput
 
 A date field whose calendar follows the theme. Use it instead of `Input type="date"`, which opens
-the browser's or the phone's own calendar.
+the browser's or the phone's own calendar. The calendar is already inside: it is the same
+`Calendar` component that can be placed directly on a page.
 
 ## Usage
 
@@ -30,6 +31,7 @@ import { DateInput } from '@inzumer/ui-library';
 - `weekStartsOn`: from `0` (Sunday) to `6`; Monday by default
 - `startView`: `years` opens an empty field on the list of years, which suits birth dates
 - `labels`: texts of the calendar buttons, in English by default
+- `periods`: named ranges painted in the calendar, see `Calendar`
 - `required`: also hides the clear button
 - `label`, `hint`, `error`, `inputSize`, `rounded`: same as `Input`; `rounded` also rounds the days
 - `buttonIds` / `buttonTracks`: `open`, `previous`, `next`, `title`, `today` and `clear`. Days have

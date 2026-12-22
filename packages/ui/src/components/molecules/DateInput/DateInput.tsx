@@ -14,42 +14,36 @@ import {
 import { fieldLabelInsets } from '@components/atoms/Field/Field.styles';
 import type { InputProps } from '@components/atoms/Input';
 import { inputStyles } from '@components/atoms/Input/Input.styles';
-import { Calendar, type CalendarButton, type CalendarLabels } from './Calendar';
-import { isIsoDate } from './DateInput.calendar';
+import {
+  Calendar,
+  type CalendarButton,
+  type CalendarLabels,
+  type CalendarProps,
+} from '../Calendar';
+import { CalendarPanel } from './CalendarPanel';
 import {
   dateInputControlStyles,
   dateInputTriggerIconStyles,
   dateInputTriggerStyles,
 } from './DateInput.styles';
 
-export type DateInputLabels = CalendarLabels;
+export type DateInputButton = 'open' | CalendarButton;
+
+export type DateInputLabels = CalendarLabels & { open: string };
 
 export type DateInputProps = Omit<
   InputProps,
   'type' | 'min' | 'max' | 'step' | 'value' | 'defaultValue'
-> & {
-  value?: string;
-  defaultValue?: string;
-  min?: string | undefined;
-  max?: string | undefined;
-  locale?: string;
-  weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6;
-  startView?: 'days' | 'years';
-  labels?: Partial<DateInputLabels>;
-  buttonIds?: Partial<Record<CalendarButton, string>>;
-  buttonTracks?: Partial<Record<CalendarButton, string>>;
-};
+> &
+  Pick<CalendarProps, 'min' | 'max' | 'periods' | 'locale' | 'weekStartsOn' | 'startView'> & {
+    value?: string;
+    defaultValue?: string;
+    labels?: Partial<DateInputLabels>;
+    buttonIds?: Partial<Record<DateInputButton, string>>;
+    buttonTracks?: Partial<Record<DateInputButton, string>>;
+  };
 
-const DEFAULT_LABELS: DateInputLabels = {
-  open: 'Open calendar',
-  previousMonth: 'Previous month',
-  nextMonth: 'Next month',
-  previousYear: 'Previous year',
-  nextYear: 'Next year',
-  chooseYear: 'Choose a year',
-  today: 'Today',
-  clear: 'Clear',
-};
+const DEFAULT_OPEN_LABEL = 'Open calendar';
 
 const PICKER_KEYS = [' ', 'F4'];
 
@@ -76,9 +70,10 @@ export const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
       required,
       disabled,
       readOnly,
-      locale = 'en',
-      weekStartsOn = 1,
-      startView = 'days',
+      periods,
+      locale,
+      weekStartsOn,
+      startView,
       labels,
       buttonIds = {},
       buttonTracks = {},
@@ -98,7 +93,7 @@ export const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
     const setInputRef = useMergedRef(ref, inputRef);
     const [open, setOpen] = useState(false);
     const [selected, setSelected] = useState('');
-    const texts = { ...DEFAULT_LABELS, ...labels };
+    const openLabel = labels?.open ?? DEFAULT_OPEN_LABEL;
     const inset = rounded ? fieldLabelInsets[inputSize ?? 'md'] : undefined;
     const locked = disabled || readOnly;
 
@@ -185,7 +180,7 @@ export const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
             ref={triggerRef}
             {...idAttributes(buttonIds.open, buttonTracks.open)}
             type="button"
-            aria-label={label ? `${texts.open}: ${label}` : texts.open}
+            aria-label={label ? `${openLabel}: ${label}` : openLabel}
             aria-haspopup="dialog"
             aria-expanded={open}
             aria-controls={open ? calendarId : undefined}
@@ -196,21 +191,25 @@ export const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
             <Icon name="calendar" className={dateInputTriggerIconStyles} />
           </button>
           {open && (
-            <Calendar
-              id={calendarId}
-              testId={idProp}
-              value={isIsoDate(selected) ? selected : ''}
-              range={{ min: min || undefined, max: max || undefined }}
-              locale={locale}
-              weekStartsOn={weekStartsOn}
-              startView={startView}
-              labels={texts}
-              buttonIds={buttonIds}
-              buttonTracks={buttonTracks}
-              rounded={Boolean(rounded)}
-              clearable={!required}
-              onSelect={select}
-            />
+            <CalendarPanel id={calendarId} aria-label={openLabel}>
+              <Calendar
+                cellTestId={idProp}
+                value={selected}
+                onSelect={select}
+                min={min}
+                max={max}
+                periods={periods}
+                locale={locale}
+                weekStartsOn={weekStartsOn}
+                startView={startView}
+                labels={labels}
+                buttonIds={buttonIds}
+                buttonTracks={buttonTracks}
+                rounded={Boolean(rounded)}
+                clearable={!required}
+                focusOnMount
+              />
+            </CalendarPanel>
           )}
         </div>
       </Field>

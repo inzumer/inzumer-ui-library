@@ -21,6 +21,7 @@ export default defineConfig({
     'components/molecules/Accordion/index': 'src/components/molecules/Accordion/index.ts',
     'components/molecules/BottomSheet/index': 'src/components/molecules/BottomSheet/index.ts',
     'components/molecules/Breadcrumbs/index': 'src/components/molecules/Breadcrumbs/index.ts',
+    'components/molecules/Calendar/index': 'src/components/molecules/Calendar/index.ts',
     'components/molecules/Card/index': 'src/components/molecules/Card/index.ts',
     'components/molecules/Banner/index': 'src/components/molecules/Banner/index.ts',
     'components/molecules/Carousel/index': 'src/components/molecules/Carousel/index.ts',
