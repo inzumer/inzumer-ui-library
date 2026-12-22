@@ -57,4 +57,10 @@ describe('TopBar', () => {
     expect(header).toHaveClass('custom-class', 'sticky');
     expect(header.className).toContain('safe-area-inset-top');
   });
+
+  it('should blend with the screen without a bottom border', () => {
+    render(<TopBar title="Home" />);
+
+    expect(screen.getByRole('banner').className).not.toMatch(/\bborder/);
+  });
 });
