@@ -293,6 +293,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
             disabled,
           })}
           onClick={onPick}
+          onKeyDown={handleGridKeyDown}
         >
           {text}
         </button>
@@ -420,8 +421,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
         )}
 
         {view === 'months' && (
-          // eslint-disable-next-line jsx-a11y/no-static-element-interactions
-          <div className={calendarMonthsStyles} onKeyDown={handleGridKeyDown}>
+          <div className={calendarMonthsStyles}>
             {monthsOfYear(focused).map((date) =>
               optionCell(date, formats.month(date).replace('.', ''), 7, () => show('days', date)),
             )}
@@ -429,8 +429,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
         )}
 
         {view === 'years' && (
-          // eslint-disable-next-line jsx-a11y/no-static-element-interactions
-          <div ref={yearsRef} className={calendarYearsStyles} onKeyDown={handleGridKeyDown}>
+          <div ref={yearsRef} className={calendarYearsStyles}>
             {yearsOfRange(focused, limits).map((date) =>
               optionCell(date, String(yearOf(date)), 4, () => show('months', date)),
             )}

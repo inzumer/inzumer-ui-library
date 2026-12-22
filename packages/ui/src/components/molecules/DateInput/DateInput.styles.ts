@@ -30,6 +30,8 @@ export const dateInputTriggerIconStyles = 'size-5';
 
 export const calendarPanelStyles = cn(
   dropdownPanelStyles,
-  'left-1/2 w-full max-w-[36rem] min-w-[min(32rem,calc(100vw-3.2rem))] -translate-x-1/2 p-2',
+  'left-1/2 w-full max-w-[36rem] min-w-[min(32rem,calc(100vw-3.2rem))] -translate-x-1/2 p-0',
   'scroll-mb-[calc(9.6rem_+_env(safe-area-inset-bottom))]',
 );
+
+export const dateInputCalendarStyles = 'p-2 focus:outline-hidden';

@@ -157,6 +157,23 @@ describe('DateInput', () => {
     expect(onClose).toHaveBeenCalledOnce();
   });
 
+  it.each([
+    ['the field', () => field()],
+    ['the button', () => trigger()],
+    ['an empty part of the calendar', () => screen.getByRole('group')],
+  ])('closes only the calendar with Escape from %s', async (_, target) => {
+    const onClose = vi.fn();
+    render(
+      <BottomSheet open onClose={onClose} title="New study">
+        <Harness />
+      </BottomSheet>,
+    );
+    await userEvent.click(trigger());
+    fireEvent.keyDown(target(), { key: 'Escape' });
+    expect(calendar()).not.toBeInTheDocument();
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
   it('closes from the button, outside clicks and when the focus leaves', async () => {
     render(
       <>

@@ -22,6 +22,7 @@ import {
 } from '../Calendar';
 import { CalendarPanel } from './CalendarPanel';
 import {
+  dateInputCalendarStyles,
   dateInputControlStyles,
   dateInputTriggerIconStyles,
   dateInputTriggerStyles,
@@ -119,22 +120,23 @@ export const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
       event.preventDefault();
     };
 
+    const handleEscape = (event: KeyboardEvent<HTMLElement>) => {
+      if (open && event.key === 'Escape') {
+        event.stopPropagation();
+        close();
+        triggerRef.current?.focus();
+      }
+    };
+
     const handleInputKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
       onKeyDown?.(event);
+      handleEscape(event);
       const opensPicker =
         PICKER_KEYS.includes(event.key) || (event.altKey && event.key === 'ArrowDown');
 
       if (opensPicker && !locked && !event.defaultPrevented) {
         event.preventDefault();
         openCalendar();
-      }
-    };
-
-    const handleEscape = (event: KeyboardEvent<HTMLDivElement>) => {
-      if (open && event.key === 'Escape') {
-        event.stopPropagation();
-        close();
-        triggerRef.current?.focus();
       }
     };
 
@@ -153,8 +155,7 @@ export const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
         hint={hint}
         error={error}
       >
-        {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions */}
-        <div ref={containerRef} className="relative" onKeyDown={handleEscape} onBlur={handleBlur}>
+        <div ref={containerRef} className="relative" onBlur={handleBlur}>
           <input
             data-testid={idProp}
             {...props}
@@ -187,6 +188,7 @@ export const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
             disabled={locked}
             className={dateInputTriggerStyles({ rounded: Boolean(rounded), disabled: locked })}
             onClick={() => (open ? close() : openCalendar())}
+            onKeyDown={handleEscape}
           >
             <Icon name="calendar" className={dateInputTriggerIconStyles} />
           </button>
@@ -208,6 +210,9 @@ export const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
                 rounded={Boolean(rounded)}
                 clearable={!required}
                 focusOnMount
+                tabIndex={-1}
+                className={dateInputCalendarStyles}
+                onKeyDown={handleEscape}
               />
             </CalendarPanel>
           )}

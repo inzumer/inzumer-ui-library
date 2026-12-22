@@ -41,7 +41,6 @@ export const CalendarPanel = ({
       id={id}
       role="dialog"
       aria-label={label}
-      tabIndex={-1}
       className={calendarPanelStyles}
       style={{ marginLeft: shift }}
     >
