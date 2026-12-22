@@ -1,5 +1,11 @@
 # @inzumer/ui-library
 
+## 6.4.0
+
+### Minor Changes
+
+- 06fb2fe: Add `SearchDropdown`, a dropdown for long lists that filters its options while typing. `Dropdown` now applies `rounded`, keeps the text of the active option readable and shows more options before scrolling.
+
 ## 6.3.1
 
 ### Patch Changes
