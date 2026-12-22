@@ -12,6 +12,7 @@ describe('Button', () => {
   it('should be disabled when the disabled prop is set', () => {
     render(<Button disabled>Disabled</Button>);
     expect(screen.getByRole('button')).toBeDisabled();
+    expect(screen.getByRole('button')).toHaveClass('pointer-events-none', 'opacity-50');
   });
 
   it('should call onClick when clicked', async () => {
@@ -54,7 +55,24 @@ describe('Button', () => {
   });
 
   it('should export buttonStyles for styling other elements', () => {
-    expect(buttonStyles({ variant: 'primary' })).toContain('inline-flex');
+    expect(buttonStyles()).toBe(buttonStyles({ variant: 'primary', size: 'md' }));
+  });
+
+  it('should swap the corners when rounded', () => {
+    const classes = buttonStyles({ rounded: true }).split(' ');
+    expect(classes).toContain('rounded-full');
+    expect(classes).not.toContain('rounded-md');
+  });
+
+  it('should stretch when fullWidth is set', () => {
+    render(<Button fullWidth>Wide</Button>);
+    expect(screen.getByRole('button')).toHaveClass('w-full');
+  });
+
+  it('should let className win over its own classes', () => {
+    render(<Button className="h-20">Tall</Button>);
+    expect(screen.getByRole('button')).toHaveClass('h-20');
+    expect(screen.getByRole('button')).not.toHaveClass('h-10');
   });
 
   it('should be busy, disabled and pulsing while loading', async () => {
@@ -67,7 +85,8 @@ describe('Button', () => {
     const button = screen.getByRole('button', { name: 'Save' });
     expect(button).toBeDisabled();
     expect(button).toHaveAttribute('aria-busy', 'true');
-    expect(button).toHaveClass('aria-busy:animate-pulse');
+    expect(button).not.toHaveClass('opacity-50');
+    expect(button).toHaveClass('animate-pulse', 'opacity-80');
     await userEvent.click(button);
     expect(onClick).not.toHaveBeenCalled();
   });
