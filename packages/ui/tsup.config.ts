@@ -3,6 +3,7 @@ import { defineConfig } from 'tsup';
 export default defineConfig({
   entry: {
     index: 'src/index.ts',
+    'components/atoms/Skeleton/index': 'src/components/atoms/Skeleton/index.ts',
     'components/atoms/Badge/index': 'src/components/atoms/Badge/index.ts',
     'components/atoms/Button/index': 'src/components/atoms/Button/index.ts',
     'components/atoms/Checkbox/index': 'src/components/atoms/Checkbox/index.ts',
