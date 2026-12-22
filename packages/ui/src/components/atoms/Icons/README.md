@@ -2,7 +2,7 @@
 
 One family of SVG icons in the Google **Material Symbols** style (outlined, weight 400): the interface
 ones come from Material Symbols (Apache 2.0) and the networks are drawn in the same style, since
-Material Symbols has no brand logos. They take the current text color, so you color them with CSS,
+Material Symbols has no brand logos. Except `google`, which keeps its four brand colors, they take the current text color, so you color them with CSS,
 and are hidden from assistive tech: name the control that holds them.
 
 Cite them by their **kebab-case id** with `Icon`, or import the component:
@@ -15,7 +15,7 @@ Cite them by their **kebab-case id** with `Icon`, or import the component:
 | Security    | `fingerprint`, `id-card`, `lock`, `scan-qr`, `shield`, `visibility`, `visibility-off`                                                                                                                                                                                                                    |
 | Status      | `check-circle`, `info`, `warning`                                                                                                                                                                                                                                                                        |
 | Specialties | `general-practice`, `cardiology`, `pediatrics`, `gynecology`, `urology`, `vaccines`, `allergies` (Notedoc line icons, 20×20)                                                                                                                                                                             |
-| Networks    | `facebook`, `github`, `instagram`, `linkedin`, `pinterest`, `tiktok`, `whatsapp`, `x`, `youtube`                                                                                                                                                                                                         |
+| Networks    | `facebook`, `github`, `google`, `instagram`, `linkedin`, `pinterest`, `tiktok`, `whatsapp`, `x`, `youtube`                                                                                                                                                                                               |
 
 ## Usage
 

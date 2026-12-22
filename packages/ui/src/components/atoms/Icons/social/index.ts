@@ -1,5 +1,6 @@
 export * from './FacebookIcon';
 export * from './GitHubIcon';
+export * from './GoogleIcon';
 export * from './InstagramIcon';
 export * from './LinkedInIcon';
 export * from './PinterestIcon';
