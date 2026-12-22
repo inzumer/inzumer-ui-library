@@ -105,6 +105,10 @@
       "types": "./dist/components/molecules/Breadcrumbs/index.d.ts",
       "import": "./dist/components/molecules/Breadcrumbs/index.js"
     },
+    "./calendar": {
+      "types": "./dist/components/molecules/Calendar/index.d.ts",
+      "import": "./dist/components/molecules/Calendar/index.js"
+    },
     "./card": {
       "types": "./dist/components/molecules/Card/index.d.ts",
       "import": "./dist/components/molecules/Card/index.js"

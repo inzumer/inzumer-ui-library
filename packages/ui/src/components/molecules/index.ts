@@ -2,6 +2,7 @@ export * from './Accordion';
 export * from './Banner';
 export * from './BottomSheet';
 export * from './Breadcrumbs';
+export * from './Calendar';
 export * from './Card';
 export * from './Carousel';
 export * from './DateInput';

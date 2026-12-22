@@ -88,6 +88,20 @@ export const navigableRange = (today: string, { min, max }: CalendarRange) => ({
   max: max ?? `${pad(yearOf(min && min > today ? min : today) + YEARS_AHEAD, 4)}-12-31`,
 });
 
+/** Whether two dates are in the same month. */
+export const isSameMonth = (first: string, second: string) =>
+  first.slice(0, 7) === second.slice(0, 7);
+
+/** The periods with at least one day in the month of the given date. */
+export const periodsOfMonth = <Period extends { from: string; to: string }>(
+  iso: string,
+  periods: readonly Period[],
+) =>
+  periods.filter(
+    ({ from, to }) =>
+      from <= to && from.slice(0, 7) <= iso.slice(0, 7) && to.slice(0, 7) >= iso.slice(0, 7),
+  );
+
 /** Every year of the range, on the closest day to the given date. */
 export const yearsOfRange = (iso: string, { min, max }: { min: string; max: string }) =>
   Array.from({ length: Math.max(0, yearOf(max) - yearOf(min) + 1) }, (_, index) =>
@@ -141,7 +155,16 @@ export const calendarFormats = (locale: string) => {
     return (iso: string) => format.format(toDate(iso));
   };
 
+  const dates = (from: string, to: string) =>
+    new Intl.DateTimeFormat(locale, {
+      day: 'numeric',
+      month: 'short',
+      timeZone: 'UTC',
+      ...(yearOf(from) !== yearOf(to) && { year: 'numeric' }),
+    }).formatRange(toDate(from), toDate(to));
+
   return {
+    dates,
     day: formatter({ dateStyle: 'full' }),
     title: formatter({ month: 'long', year: 'numeric' }),
     month: formatter({ month: 'short' }),
