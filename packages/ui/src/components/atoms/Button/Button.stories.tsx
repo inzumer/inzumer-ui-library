@@ -33,6 +33,9 @@ const meta: Meta<typeof Button> = {
     rounded: {
       control: 'boolean',
     },
+    disabled: {
+      control: 'boolean',
+    },
     loading: {
       control: 'boolean',
     },
@@ -102,6 +105,7 @@ export const Rounded: Story = {
     rounded: true,
   },
 };
+
 export const Disabled: Story = {
   args: {
     children: 'Button',
