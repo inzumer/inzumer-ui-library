@@ -14,7 +14,7 @@ The mobile apps open each project's website in a WebView; there is no native com
 
 ## No comments
 
-Code carries its own meaning through names and types. The only comment allowed is a JSDoc right above a top-level function (components, hooks, utils): never on types, interfaces, props or constants, and never inside a function body. Tool pragmas stay (`eslint-disable…`, `@ts-…`, `@vitest-environment`, `/// <reference>`). `pnpm lint` enforces it with `inzumer/no-comments`.
+Code carries its own meaning through names and types. The only comment allowed is a JSDoc right above a top-level function (components, hooks, utils): never on types, interfaces, props or constants, and never inside a function body. No `eslint-disable`: fix the code, or adjust the rule once in `@inzumer/eslint`; the lint ignores those comments. Tool pragmas stay (`@ts-…`, `@vitest-environment`, `/// <reference>`). `pnpm lint` enforces it with `inzumer/no-comments`.
 
 ## Component styles
 

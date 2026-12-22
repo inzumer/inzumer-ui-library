@@ -57,6 +57,7 @@ export default [
   ...react,
   ...testing,
   {
+    linterOptions: { noInlineConfig: true },
     plugins: { inzumer: noComments },
     rules: { 'inzumer/no-comments': 'error' },
   },

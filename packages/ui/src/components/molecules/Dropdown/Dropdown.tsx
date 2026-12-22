@@ -223,7 +223,6 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(
               const selected = index === selectedIndex;
 
               return (
-                // eslint-disable-next-line jsx-a11y/click-events-have-key-events
                 <li
                   key={option.value}
                   id={`${id}-option-${index}`}

@@ -206,7 +206,6 @@ export const SearchDropdown = forwardRef<HTMLInputElement, SearchDropdownProps>(
           >
             <ul ref={listRef} id={listId} role="listbox" aria-label={label}>
               {results.map((option, index) => (
-                // eslint-disable-next-line jsx-a11y/click-events-have-key-events
                 <li
                   key={option.value}
                   id={optionId(option)}
