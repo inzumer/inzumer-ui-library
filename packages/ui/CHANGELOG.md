@@ -1,5 +1,11 @@
 # @inzumer/ui-library
 
+## 6.6.0
+
+### Minor Changes
+
+- 16ef2f8: New `Input type="calendar"`: the date field with the themed calendar is now a type of `Input`, and the calendar is only downloaded for it. `DateInput` is deprecated and renders the same field.
+
 ## 6.5.0
 
 ### Minor Changes
