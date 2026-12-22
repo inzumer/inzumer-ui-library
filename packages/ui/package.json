@@ -221,7 +221,11 @@
       "types": "./dist/utils/cn/index.d.ts",
       "import": "./dist/utils/cn/index.js"
     },
-    "./badges/*": "./dist/badges/*"
+    "./badges/*": "./dist/badges/*",
+    "./skeleton": {
+      "types": "./dist/components/atoms/Skeleton/index.d.ts",
+      "import": "./dist/components/atoms/Skeleton/index.js"
+    }
   },
   "files": [
     "dist"

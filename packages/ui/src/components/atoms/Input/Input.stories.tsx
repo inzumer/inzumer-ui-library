@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, within } from '@storybook/test';
+import { useState } from 'react';
+import { EmailInput } from '@components/molecules/EmailInput';
 import { Input } from './Input';
 import readme from './README.md?raw';
 
@@ -110,8 +112,43 @@ export const Date: Story = {
   args: { label: 'Date', type: 'date' },
 };
 
+const EmailInputDemo = ({
+  label,
+  placeholder,
+  rounded,
+}: {
+  label: string;
+  placeholder: string;
+  rounded?: boolean | null | undefined;
+}) => {
+  const [value, setValue] = useState('');
+
+  return (
+    <EmailInput
+      label={label}
+      placeholder={placeholder}
+      value={value}
+      onChange={setValue}
+      rounded={rounded}
+    />
+  );
+};
+
 export const Email: Story = {
   args: { label: 'Email', type: 'email', placeholder: 'you@example.com' },
+  render: ({ label, placeholder, rounded }) => (
+    <div className="max-w-sm">
+      <EmailInputDemo label={label ?? 'Email'} placeholder={placeholder ?? ''} rounded={rounded} />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const input = canvas.getByRole('combobox', { name: 'Email' });
+    await userEvent.type(input, 'ana@gm');
+    await expect(canvas.getByRole('option', { name: 'ana@gmail.com' })).toBeVisible();
+    await userEvent.keyboard('{ArrowDown}{Enter}');
+    await expect(input).toHaveValue('ana@gmail.com');
+  },
 };
 
 export const Number: Story = {

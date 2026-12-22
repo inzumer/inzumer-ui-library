@@ -153,7 +153,7 @@ export const EmailInput = forwardRef<HTMLInputElement, EmailInputProps>(
             role="listbox"
             aria-label={label ? `${label} suggestions` : 'Email suggestions'}
             hidden={!isOpen}
-            className={dropdownListStyles}
+            className={cn(dropdownListStyles, 'mt-2')}
           >
             {suggestions.map((suggestion, index) => (
               // eslint-disable-next-line jsx-a11y/click-events-have-key-events
