@@ -1,5 +1,11 @@
 # @inzumer/ui-library
 
+## 6.1.1
+
+### Patch Changes
+
+- 3412643: TabBar: the pill uses more of the screen width (8 px side gap), the action sits 8 px from it, and each tab takes an equal share of the pill so the items breathe.
+
 ## 6.1.0
 
 ### Minor Changes
