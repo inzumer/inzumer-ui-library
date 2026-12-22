@@ -1,7 +1,8 @@
 # Calendar
 
 A calendar to place directly on a page, with days, months and years. It can paint named periods,
-like the stages of a pregnancy. For a form field use `DateInput`, which already has it inside.
+like the stages of a pregnancy. For a form field use
+`Input type="calendar"`, which already has it inside.
 
 ## Usage
 
@@ -31,7 +32,7 @@ import { Calendar } from '@inzumer/ui-library';
 - `min` / `max`: dates outside them can't be picked
 - `clearable`: shows the clear button when there is a picked day
 - `startView`: `years` starts on the list of years when nothing is picked
-- `locale`, `weekStartsOn`, `labels`, `rounded`: same as `DateInput`
+- `locale`, `weekStartsOn`, `labels`, `rounded`: same as `Input type="calendar"`
 - `focusOnMount`: moves the focus to the current day, for calendars that open in a panel
 - `buttonIds` / `buttonTracks`: `previous`, `next`, `title`, `today` and `clear`. Days have a test
   id (`<id>-day-2026-12-22`) and never a tracking name, because a date can be personal data

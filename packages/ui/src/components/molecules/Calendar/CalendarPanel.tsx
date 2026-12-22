@@ -1,5 +1,6 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { calendarPanelStyles } from './DateInput.styles';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Calendar, type CalendarProps } from './Calendar';
+import { calendarPanelBodyStyles, calendarPanelStyles } from './Calendar.styles';
 
 const PAGE_MARGIN = 16;
 
@@ -7,16 +8,13 @@ const PAGE_MARGIN = 16;
 const shiftIntoView = ({ left, right }: DOMRect, viewport: number) =>
   Math.max(0, PAGE_MARGIN - left) - Math.max(0, right - (viewport - PAGE_MARGIN));
 
-/** Floating panel of `DateInput`, centered on the field and kept inside the screen. */
-export const CalendarPanel = ({
-  id,
-  'aria-label': label,
-  children,
-}: {
-  id: string;
-  'aria-label': string;
-  children: ReactNode;
-}) => {
+export type CalendarPanelProps = CalendarProps & {
+  panelId: string;
+  panelLabel: string;
+};
+
+/** Floating calendar of `Input type="calendar"`, centered on the field and kept inside the screen. */
+export const CalendarPanel = ({ panelId, panelLabel, ...props }: CalendarPanelProps) => {
   const panelRef = useRef<HTMLDivElement>(null);
   const [shift, setShift] = useState(0);
 
@@ -38,13 +36,13 @@ export const CalendarPanel = ({
   return (
     <div
       ref={panelRef}
-      id={id}
+      id={panelId}
       role="dialog"
-      aria-label={label}
+      aria-label={panelLabel}
       className={calendarPanelStyles}
       style={{ marginLeft: shift }}
     >
-      {children}
+      <Calendar {...props} focusOnMount tabIndex={-1} className={calendarPanelBodyStyles} />
     </div>
   );
 };
