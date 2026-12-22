@@ -13,6 +13,7 @@ export * from './Language';
 export * from './ListItem';
 export * from './Marquee';
 export * from './Modal';
+export * from './SearchDropdown';
 export * from './Showcase';
 export * from './Snackbar';
 export * from './SocialLinks';

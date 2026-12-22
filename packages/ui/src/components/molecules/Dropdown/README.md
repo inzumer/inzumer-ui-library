@@ -28,7 +28,7 @@ import { Dropdown } from '@inzumer/ui-library';
   unknown value shows the first option
 - `required` — sets `aria-required`; validate it on submit and pass `error` (a hidden input is not
   checked by the browser)
-- `inputSize` (`sm` | `md` | `lg`), `disabled`
+- `inputSize` (`sm` | `md` | `lg`), `rounded`, `disabled`
 - `id` — the trigger's id (and test id); the list and options derive theirs from it
 - `data-track` — the trigger's name for GTM; `options[].track` names each option
 - `name` — submits the value with a surrounding `<form>` through a hidden input
@@ -39,4 +39,4 @@ import { Dropdown } from '@inzumer/ui-library';
   with `aria-activedescendant`.
 - Keyboard: arrows, Home/End, Enter/Space to open and pick, Escape or Tab to close, and a letter
   jumps to the next option starting with it.
-- Short lists only (no search). For long lists or free text, compose an `Input` with suggestions.
+- Short lists only (no search). With more than five options, use `SearchDropdown`.

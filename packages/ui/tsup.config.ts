@@ -31,6 +31,7 @@ export default defineConfig({
     'components/molecules/Filter/index': 'src/components/molecules/Filter/index.ts',
     'components/molecules/Language/index': 'src/components/molecules/Language/index.ts',
     'components/molecules/Modal/index': 'src/components/molecules/Modal/index.ts',
+    'components/molecules/SearchDropdown/index': 'src/components/molecules/SearchDropdown/index.ts',
     'components/molecules/Showcase/index': 'src/components/molecules/Showcase/index.ts',
     'components/molecules/Marquee/index': 'src/components/molecules/Marquee/index.ts',
     'components/molecules/Snackbar/index': 'src/components/molecules/Snackbar/index.ts',

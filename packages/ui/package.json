@@ -133,6 +133,10 @@
       "types": "./dist/components/molecules/Dropdown/index.d.ts",
       "import": "./dist/components/molecules/Dropdown/index.js"
     },
+    "./search-dropdown": {
+      "types": "./dist/components/molecules/SearchDropdown/index.d.ts",
+      "import": "./dist/components/molecules/SearchDropdown/index.js"
+    },
     "./email-input": {
       "types": "./dist/components/molecules/EmailInput/index.d.ts",
       "import": "./dist/components/molecules/EmailInput/index.js"

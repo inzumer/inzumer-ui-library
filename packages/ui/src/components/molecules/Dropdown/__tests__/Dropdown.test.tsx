@@ -132,6 +132,12 @@ describe('Dropdown', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('Pick one');
   });
 
+  it('takes the rounded shape of the other fields', () => {
+    render(<Harness rounded />);
+    expect(trigger()).toHaveClass('rounded-full');
+    expect(screen.getByText('Currency')).toHaveClass('px-3');
+  });
+
   it('keeps the first option selected when the value is unknown, and can be disabled', () => {
     render(<Dropdown label="Currency" options={options} value="JPY" onChange={vi.fn()} disabled />);
     expect(trigger()).toHaveTextContent('ARS — Argentine peso');
