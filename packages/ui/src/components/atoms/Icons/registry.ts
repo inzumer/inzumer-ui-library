@@ -62,6 +62,7 @@ export const ICONS = {
   allergies: specialty.AllergiesIcon,
   facebook: social.FacebookIcon,
   github: social.GitHubIcon,
+  google: social.GoogleIcon,
   instagram: social.InstagramIcon,
   linkedin: social.LinkedInIcon,
   pinterest: social.PinterestIcon,
