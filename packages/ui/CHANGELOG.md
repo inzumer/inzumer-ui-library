@@ -1,5 +1,11 @@
 # @inzumer/ui-library
 
+## 6.2.0
+
+### Minor Changes
+
+- e631b3d: New `DateInput`: a date field with a themed calendar (days, months and years) that uses the same panel and gap as `Dropdown`. It takes the props of `Input` and keeps its change event, so it replaces `Input type="date"` directly.
+
 ## 6.1.1
 
 ### Patch Changes
