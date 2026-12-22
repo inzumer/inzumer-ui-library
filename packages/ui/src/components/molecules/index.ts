@@ -4,6 +4,7 @@ export * from './BottomSheet';
 export * from './Breadcrumbs';
 export * from './Card';
 export * from './Carousel';
+export * from './DateInput';
 export * from './Drawer';
 export * from './Dropdown';
 export * from './EmailInput';
