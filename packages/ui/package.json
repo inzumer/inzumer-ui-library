@@ -1,6 +1,6 @@
 {
   "name": "@inzumer/ui-library",
-  "version": "6.3.0",
+  "version": "6.3.1",
   "private": false,
   "description": "React UI component library for the Inzumer design system",
   "license": "MIT",
