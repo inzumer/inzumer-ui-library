@@ -8,11 +8,13 @@ export const dropdownPlaceholderStyles = 'text-(--input-placeholder)';
 
 export const dropdownChevronStyles = 'transition-transform duration-150 ease-out';
 
-export const dropdownListStyles = [
-  'absolute left-0 right-0 top-full z-50 mt-1 max-h-60 overflow-y-auto p-1',
+export const dropdownPanelStyles = [
+  'absolute top-full z-50 mt-1 p-1',
   'rounded-md border border-(--input-border) bg-(--input-bg) shadow-lg',
   'focus:outline-hidden',
 ].join(' ');
+
+export const dropdownListStyles = `${dropdownPanelStyles} left-0 right-0 max-h-60 overflow-y-auto`;
 
 export const dropdownOptionStyles = cva(
   'flex min-h-10 cursor-pointer items-center justify-between gap-3 rounded px-3 text-(--input-text)',

@@ -23,6 +23,7 @@ export default defineConfig({
     'components/molecules/Card/index': 'src/components/molecules/Card/index.ts',
     'components/molecules/Banner/index': 'src/components/molecules/Banner/index.ts',
     'components/molecules/Carousel/index': 'src/components/molecules/Carousel/index.ts',
+    'components/molecules/DateInput/index': 'src/components/molecules/DateInput/index.ts',
     'components/molecules/Drawer/index': 'src/components/molecules/Drawer/index.ts',
     'components/molecules/Dropdown/index': 'src/components/molecules/Dropdown/index.ts',
     'components/molecules/EmailInput/index': 'src/components/molecules/EmailInput/index.ts',
