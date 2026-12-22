@@ -5,6 +5,7 @@ import {
   tabBarActionStyles,
   tabBarItemStyles,
   tabBarLabelStyles,
+  tabBarListItemStyles,
   tabBarListStyles,
   tabBarStyles,
 } from './TabBar.styles';
@@ -35,7 +36,7 @@ export type TabBarProps = HTMLAttributes<HTMLElement> & {
 };
 
 const TabBarLink = ({ id, track, href, label, icon, currentIcon, current }: TabBarItem) => (
-  <li>
+  <li className={tabBarListItemStyles}>
     <a
       {...idAttributes(id, track)}
       href={href}
