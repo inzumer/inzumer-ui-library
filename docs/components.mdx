@@ -11,7 +11,7 @@ pieces). Each component follows a consistent file layout:
 
 ```txt
 atoms/Button/
-├── Button.styles.ts      # cva(...)/class-string definitions (buttonStyles) — internal to Button.tsx
+├── Button.styles.ts      # class strings and buttonStyles(), one cn(...) call — used by Button.tsx
 ├── Button.tsx            # the component — imports from Button.styles.ts, exports Button/ButtonProps
 ├── Button.stories.tsx    # Storybook stories: controls + interaction tests, generates the Docs page
 ├── README.md             # what it's for and how to use it — the first thing to read for this component
@@ -38,7 +38,7 @@ per-component prop tables.
 - **`forwardRef` everywhere.** Every component forwards its ref to the underlying DOM node
   (`HTMLButtonElement`, `HTMLInputElement`, `HTMLDivElement`, ...) so consumers can focus/measure/
   integrate with ref-based libraries (form libraries, `IntersectionObserver`, etc.).
-- **Styles live in `ComponentName.styles.ts`, not inline in the component.** Every `cva(...)` call
+- **Styles live in `ComponentName.styles.ts`, not inline in the component.** The styles function
   and any other style-only class-name constant is declared and exported from a sibling
   `ComponentName.styles.ts` file, then imported into `ComponentName.tsx`. This keeps the component
   file focused on structure/behavior and the styles file focused on classes — read either one without
@@ -46,6 +46,25 @@ per-component prop tables.
   `inputStyles`, `modalPanelStyles`, ...) rather than the older `xVariants` naming. These are internal
   implementation details — the component file imports what it needs from its styles file but doesn't
   re-export it, so `buttonStyles` etc. aren't part of the package's public API.
+- **Styles are one flat `cn(...)` call.** Take `Button` as the example: shared classes first, then a
+  lookup by `variant` and `size`, then one line per state, and `className` last so it always wins.
+  States come from props (`disabled`, `loading`, `rounded`), not from stacked `disabled:` or
+  `aria-busy:` classes. No nested ternaries, `compoundVariants` or arrays of classes. New components
+  follow it; the ones still on `cva(...)` move over when they are next edited.
+
+  ```ts
+  cn(
+    'inline-flex items-center justify-center gap-2 border font-medium select-none',
+    VARIANTS[variant],
+    SIZES[size],
+    rounded ? 'rounded-full' : 'rounded-md',
+    fullWidth && 'w-full',
+    disabled && DISABLED,
+    loading && LOADING,
+    className,
+  );
+  ```
+
 - **No blank lines between imports.** All imports in a file (built-ins, third-party, `@inzumer/*`,
   `@components`/`@utils`/etc. aliases, relative) are sorted by
   `@ianvs/prettier-plugin-sort-imports` (see `inzumer-prettier/index.json`'s `importOrder`)
@@ -97,7 +116,7 @@ icons in the `Icon` registry.
 1. Decide the atomic tier (atom: standalone, no sub-parts; molecule: composed of a few atoms;
    organism: a self-contained page section; template: a page-level layout skeleton with no real
    content) and create `packages/ui/src/components/<tier>/<Name>/` following the layout above —
-   `ComponentName.styles.ts` for the `cva(...)`/class-string constants, `ComponentName.tsx` importing
+   `ComponentName.styles.ts` for the styles function and class-string constants, `ComponentName.tsx` importing
    what it needs from it. Export every constant/type/component at its declaration, not in a block at
    the end of the file. Skip doc comments on props — let the prop name and type carry the meaning. The only comment
    allowed is a JSDoc right above the component or function (`inzumer/no-comments` enforces it).

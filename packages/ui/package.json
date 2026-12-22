@@ -1,6 +1,6 @@
 {
   "name": "@inzumer/ui-library",
-  "version": "6.2.0",
+  "version": "6.4.0",
   "private": false,
   "description": "React UI component library for the Inzumer design system",
   "license": "MIT",
@@ -132,6 +132,10 @@
     "./dropdown": {
       "types": "./dist/components/molecules/Dropdown/index.d.ts",
       "import": "./dist/components/molecules/Dropdown/index.js"
+    },
+    "./search-dropdown": {
+      "types": "./dist/components/molecules/SearchDropdown/index.d.ts",
+      "import": "./dist/components/molecules/SearchDropdown/index.js"
     },
     "./email-input": {
       "types": "./dist/components/molecules/EmailInput/index.d.ts",

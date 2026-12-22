@@ -1,5 +1,28 @@
 # @inzumer/ui-library
 
+## 6.4.0
+
+### Minor Changes
+
+- 06fb2fe: Add `SearchDropdown`, a dropdown for long lists that filters its options while typing. `Dropdown` now applies `rounded`, keeps the text of the active option readable and shows more options before scrolling.
+
+## 6.3.1
+
+### Patch Changes
+
+- 6d9505e: Remove the bottom border of the TopBar so it blends with the screen background.
+
+## 6.3.0
+
+### Minor Changes
+
+- fd41467: Add the Skeleton loading placeholder and increase EmailInput suggestion spacing to 8px.
+- 1aa3ea4: Simplify the Button styles into one flat `cn()` call and make `disabled` an explicit prop. `buttonStyles` accepts `disabled`, `loading` and `className`; it no longer reads the native `disabled` or `aria-busy` attributes, so pass them as options when styling another element.
+
+### Patch Changes
+
+- 5c6e738: DateInput: the calendar opens centered on the field, and only moves sideways when it would leave the screen.
+
 ## 6.2.0
 
 ### Minor Changes

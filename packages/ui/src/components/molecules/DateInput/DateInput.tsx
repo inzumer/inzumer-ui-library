@@ -51,17 +51,7 @@ const DEFAULT_LABELS: DateInputLabels = {
   clear: 'Clear',
 };
 
-const PANEL_WIDTH = 320;
-const PAGE_MARGIN = 16;
 const PICKER_KEYS = [' ', 'F4'];
-
-/** Side the panel lines up with: the left of the field, unless it only fits from the right. */
-const panelAlign = (field: DOMRect | undefined, viewport: number) => {
-  const width = Math.min(PANEL_WIDTH, viewport - 2 * PAGE_MARGIN);
-  const { left = 0, right = 0 } = field ?? {};
-
-  return left + width > viewport && right - width >= 0 ? 'end' : 'start';
-};
 
 /** Writes a value as if it was typed, so React and form libraries get their usual change event. */
 const typeValue = (input: HTMLInputElement, value: string) => {
@@ -108,7 +98,6 @@ export const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
     const setInputRef = useMergedRef(ref, inputRef);
     const [open, setOpen] = useState(false);
     const [selected, setSelected] = useState('');
-    const [align, setAlign] = useState<'start' | 'end'>('start');
     const texts = { ...DEFAULT_LABELS, ...labels };
     const inset = rounded ? fieldLabelInsets[inputSize ?? 'md'] : undefined;
     const locked = disabled || readOnly;
@@ -117,12 +106,6 @@ export const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
     useDismissableLayer(open, close, containerRef);
 
     const openCalendar = () => {
-      setAlign(
-        panelAlign(
-          containerRef.current?.getBoundingClientRect(),
-          document.documentElement.clientWidth,
-        ),
-      );
       setSelected(inputRef.current?.value ?? '');
       setOpen(true);
     };
@@ -207,7 +190,7 @@ export const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
             aria-expanded={open}
             aria-controls={open ? calendarId : undefined}
             disabled={locked}
-            className={dateInputTriggerStyles({ rounded })}
+            className={dateInputTriggerStyles({ rounded: Boolean(rounded), disabled: locked })}
             onClick={() => (open ? close() : openCalendar())}
           >
             <Icon name="calendar" className={dateInputTriggerIconStyles} />
@@ -224,7 +207,6 @@ export const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
               labels={texts}
               buttonIds={buttonIds}
               buttonTracks={buttonTracks}
-              align={align}
               rounded={Boolean(rounded)}
               clearable={!required}
               onSelect={select}

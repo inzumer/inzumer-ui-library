@@ -1,6 +1,6 @@
 import { Button, Icon, RichText } from '@components';
 import { cn } from '@utils';
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import {
   addMonths,
   addYears,
@@ -60,11 +60,37 @@ export interface CalendarProps {
   labels: CalendarLabels;
   buttonIds: Partial<Record<CalendarButton, string>>;
   buttonTracks: Partial<Record<CalendarButton, string>>;
-  align: 'start' | 'end';
   rounded: boolean;
   clearable: boolean;
   onSelect: (value: string) => void;
 }
+
+const PAGE_MARGIN = 16;
+
+/** Pixels that keep a centered panel inside the screen; `0` when it already fits. */
+const shiftIntoView = ({ left, right }: DOMRect, viewport: number) =>
+  Math.max(0, PAGE_MARGIN - left) - Math.max(0, right - (viewport - PAGE_MARGIN));
+
+/** Look of a cell: the picked one wins over today, and today over the days of other months. */
+const cellTone = ({
+  selected,
+  current,
+  outside = false,
+}: {
+  selected: boolean;
+  current: boolean;
+  outside?: boolean;
+}) => {
+  if (selected) {
+    return 'selected';
+  }
+
+  if (current) {
+    return 'current';
+  }
+
+  return outside ? 'outside' : 'default';
+};
 
 const NEXT_VIEW: Record<CalendarView, CalendarView> = {
   days: 'years',
@@ -84,7 +110,6 @@ export const Calendar = ({
   labels,
   buttonIds,
   buttonTracks,
-  align,
   rounded,
   clearable,
   onSelect,
@@ -94,8 +119,20 @@ export const Calendar = ({
   const today = todayIso();
   const limits = navigableRange(today, range);
   const formats = useMemo(() => calendarFormats(locale), [locale]);
+  const [shift, setShift] = useState(0);
   const [view, setView] = useState<CalendarView>(value ? 'days' : startView);
   const [focused, setFocused] = useState(() => clampDate(value || today, limits));
+
+  useLayoutEffect(() => {
+    if (panelRef.current) {
+      setShift(
+        shiftIntoView(
+          panelRef.current.getBoundingClientRect(),
+          document.documentElement.clientWidth,
+        ),
+      );
+    }
+  }, []);
 
   useEffect(() => {
     if (!shouldFocus.current) {
@@ -161,6 +198,8 @@ export const Calendar = ({
   const optionCell = (date: string, text: string, unit: number, onPick: () => void) => {
     const key = date.slice(0, unit);
     const selected = value.slice(0, unit) === key;
+    const current = today.slice(0, unit) === key;
+    const disabled = key < limits.min.slice(0, unit) || key > limits.max.slice(0, unit);
 
     return (
       <button
@@ -170,13 +209,13 @@ export const Calendar = ({
         data-testid={testId && `${testId}-option-${key}`}
         tabIndex={focused.slice(0, unit) === key ? 0 : -1}
         aria-pressed={selected}
-        aria-current={today.slice(0, unit) === key ? 'date' : undefined}
-        disabled={key < limits.min.slice(0, unit) || key > limits.max.slice(0, unit)}
+        aria-current={current ? 'date' : undefined}
+        disabled={disabled}
         className={calendarCellStyles({
           kind: 'option',
+          tone: cellTone({ selected, current }),
           rounded,
-          selected,
-          current: today.slice(0, unit) === key,
+          disabled,
         })}
         onClick={onPick}
       >
@@ -200,7 +239,8 @@ export const Calendar = ({
       role="dialog"
       aria-label={labels.open}
       tabIndex={-1}
-      className={calendarPanelStyles({ align })}
+      className={calendarPanelStyles}
+      style={{ marginLeft: shift }}
     >
       <div className={calendarHeaderStyles}>
         {navButton(-1)}
@@ -268,10 +308,14 @@ export const Calendar = ({
                       aria-current={date === today ? 'date' : undefined}
                       disabled={!isInRange(date, range)}
                       className={calendarCellStyles({
+                        kind: 'day',
+                        tone: cellTone({
+                          selected: date === value,
+                          current: date === today,
+                          outside: date.slice(0, 7) !== focused.slice(0, 7),
+                        }),
                         rounded,
-                        selected: date === value,
-                        current: date === today,
-                        outside: date.slice(0, 7) !== focused.slice(0, 7),
+                        disabled: !isInRange(date, range),
                       })}
                       onClick={() => onSelect(date)}
                     >

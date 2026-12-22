@@ -17,11 +17,15 @@ import { Button } from '@inzumer/ui-library';
 
 - `variant`: `primary` (default) | `secondary` | `ghost` | `destructive`
 - `size`: `sm` | `md` | `lg` | `icon`
+- `rounded`: fully rounded corners
 - `fullWidth`: stretches to the width of its container
-- Accepts every native `<button>` attribute (`disabled`, `type`, `form`, ...) and forwards its ref
+- `disabled`: dims the button and blocks every interaction
+- `loading`: disabled, `aria-busy` and pulsing, with the same icon and text
+- Accepts every native `<button>` attribute (`type`, `form`, ...) and forwards its ref
   to the underlying `HTMLButtonElement`
 
-`buttonStyles` is also exported to style any other element with the same variants:
+`buttonStyles` is also exported to style any other element with the same props. It does not read the
+native `disabled` attribute, so pass `disabled` to it too:
 
 ```tsx
 import { buttonStyles } from '@inzumer/ui-library';

@@ -176,18 +176,25 @@ describe('DateInput', () => {
     await vi.waitFor(() => expect(calendar()).not.toBeInTheDocument());
   });
 
-  it('follows the language, the first day of the week and the free side', async () => {
-    vi.spyOn(document.documentElement, 'clientWidth', 'get').mockReturnValue(1000);
-    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
-      left: 800,
-      right: 980,
-    } as DOMRect);
+  it('follows the language and the first day of the week', async () => {
     render(<Harness locale="es" weekStartsOn={0} labels={{ today: 'Hoy' }} rounded />);
     await userEvent.click(trigger());
     expect(screen.getByRole('grid', { name: 'diciembre de 2026' })).toBeInTheDocument();
     expect(screen.getAllByRole('columnheader')[0]).toHaveAttribute('abbr', 'domingo');
     expect(button('Hoy')).toBeInTheDocument();
-    expect(calendar()).toHaveClass('right-0');
+  });
+
+  it.each([
+    ['centered when it fits', { left: 100, right: 420 }, '0px'],
+    ['inside the left edge', { left: -60, right: 260 }, '76px'],
+    ['inside the right edge', { left: 740, right: 1060 }, '-76px'],
+  ])('opens %s', async (_, rect, marginLeft) => {
+    vi.spyOn(document.documentElement, 'clientWidth', 'get').mockReturnValue(1000);
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(rect as DOMRect);
+    render(<Harness />);
+    await userEvent.click(trigger());
+    expect(calendar()).toHaveClass('left-1/2', '-translate-x-1/2');
+    expect((calendar() as HTMLElement).style.marginLeft).toBe(marginLeft);
   });
 
   it('gives ids and tracking names to its buttons, but never tracks a day', async () => {
