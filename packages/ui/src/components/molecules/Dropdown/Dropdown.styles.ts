@@ -14,15 +14,15 @@ export const dropdownPanelStyles = [
   'focus:outline-hidden',
 ].join(' ');
 
-export const dropdownListStyles = `${dropdownPanelStyles} left-0 right-0 max-h-60 overflow-y-auto`;
+export const dropdownListStyles = `${dropdownPanelStyles} left-0 right-0 max-h-[240px] overflow-y-auto`;
 
 export const dropdownOptionStyles = cva(
-  'flex min-h-10 cursor-pointer items-center justify-between gap-3 rounded px-3 text-(--input-text)',
+  'flex min-h-10 cursor-pointer items-center justify-between gap-3 rounded px-3',
   {
     variants: {
       active: {
         true: 'bg-(--btn-primary-bg) text-(--btn-primary-text)',
-        false: '',
+        false: 'text-(--input-text)',
       },
       selected: {
         true: 'font-semibold',

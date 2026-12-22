@@ -11,6 +11,7 @@ import {
   useState,
   type KeyboardEvent,
 } from 'react';
+import { fieldLabelInsets } from '@components/atoms/Field/Field.styles';
 import { selectChevronStyles, selectStyles } from '@components/atoms/Select/Select.styles';
 import {
   dropdownCheckStyles,
@@ -62,6 +63,7 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(
       name,
       inputSize,
       state,
+      rounded,
       className,
     },
     ref,
@@ -79,6 +81,7 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(
     const showsPlaceholder = selectedIndex < 0;
     const [activeIndex, setActiveIndex] = useState(startIndex);
     const last = options.length - 1;
+    const labelInset = rounded ? fieldLabelInsets[inputSize ?? 'md'] : undefined;
     const resolvedState = error ? 'error' : state;
 
     const close = useCallback(() => setOpen(false), []);
@@ -163,6 +166,8 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(
         id={id}
         label={label}
         labelId={labelId}
+        labelClassName={labelInset}
+        errorClassName={labelInset}
         hint={hint}
         error={error}
         className={className}
@@ -184,7 +189,10 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(
             disabled={disabled}
             onClick={() => (open ? close() : openAt(startIndex))}
             onKeyDown={handleKeyDown}
-            className={cn(selectStyles({ state: resolvedState, inputSize }), dropdownTriggerStyles)}
+            className={cn(
+              selectStyles({ state: resolvedState, inputSize, rounded }),
+              dropdownTriggerStyles,
+            )}
           >
             <RichText
               as="span"
