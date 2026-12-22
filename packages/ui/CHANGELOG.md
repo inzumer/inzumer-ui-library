@@ -1,5 +1,16 @@
 # @inzumer/ui-library
 
+## 6.3.0
+
+### Minor Changes
+
+- fd41467: Add the Skeleton loading placeholder and increase EmailInput suggestion spacing to 8px.
+- 1aa3ea4: Simplify the Button styles into one flat `cn()` call and make `disabled` an explicit prop. `buttonStyles` accepts `disabled`, `loading` and `className`; it no longer reads the native `disabled` or `aria-busy` attributes, so pass them as options when styling another element.
+
+### Patch Changes
+
+- 5c6e738: DateInput: the calendar opens centered on the field, and only moves sideways when it would leave the screen.
+
 ## 6.2.0
 
 ### Minor Changes
