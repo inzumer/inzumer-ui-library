@@ -1,5 +1,11 @@
 # @inzumer/ui-library
 
+## 6.3.1
+
+### Patch Changes
+
+- 6d9505e: Remove the bottom border of the TopBar so it blends with the screen background.
+
 ## 6.3.0
 
 ### Minor Changes
