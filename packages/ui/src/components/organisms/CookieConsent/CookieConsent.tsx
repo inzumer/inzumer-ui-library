@@ -141,25 +141,26 @@ export const CookieConsent = ({
   const [innerOpen, setInnerOpen] = useState(false);
   const [stored, setStored] = useState<CookieChoices | null | undefined>(undefined);
   const value = storage ? (stored ?? null) : (controlledValue ?? null);
-  const storageKey = storage && `${storage.name}:${storage.version}`;
+  const { name: cookieName, version = 0 } = storage ?? {};
 
   useEffect(() => {
-    if (!storage) {
-      return undefined;
+    if (cookieName) {
+      setStored(readConsentCookie(document.cookie, { name: cookieName, version }));
     }
+  }, [cookieName, version]);
 
-    setStored(readConsentCookie(document.cookie, storage));
-
+  useEffect(() => {
     const openPreferences = () => {
       setInnerOpen(true);
       onOpenChange?.(true);
     };
 
-    window.addEventListener(COOKIE_CONSENT_OPEN_EVENT, openPreferences);
+    if (cookieName) {
+      window.addEventListener(COOKIE_CONSENT_OPEN_EVENT, openPreferences);
+    }
 
     return () => window.removeEventListener(COOKIE_CONSENT_OPEN_EVENT, openPreferences);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [storageKey]);
+  }, [cookieName, onOpenChange]);
 
   const onChange = (next: CookieChoices) => {
     if (storage) {

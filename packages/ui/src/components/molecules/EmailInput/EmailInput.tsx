@@ -156,7 +156,6 @@ export const EmailInput = forwardRef<HTMLInputElement, EmailInputProps>(
             className={cn(dropdownListStyles, 'mt-2')}
           >
             {suggestions.map((suggestion, index) => (
-              // eslint-disable-next-line jsx-a11y/click-events-have-key-events
               <li
                 key={suggestion}
                 id={`${id}-option-${index}`}

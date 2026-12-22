@@ -36,8 +36,8 @@ importers:
         specifier: ^3.0.3
         version: 3.0.3
       '@inzumer/eslint':
-        specifier: ^1.1.0
-        version: 1.1.0(@typescript-eslint/utils@8.59.2(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)(vitest@5.0.2)
+        specifier: ^1.3.0
+        version: 1.3.0(@typescript-eslint/utils@8.59.2(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)(vitest@5.0.2)
       '@inzumer/prettier':
         specifier: ^1.0.0
         version: 1.0.0(prettier@3.9.9)
@@ -836,8 +836,8 @@ packages:
       prettier-plugin-ember-template-tag:
         optional: true
 
-  '@inzumer/eslint@1.1.0':
-    resolution: {integrity: sha512-GwhLu1WH9mpbf/Jg3YHHsMfnwP2aDWC1L/AZgFvFmc3ho9U0Cmj4NVuYd+TkYeoRTGI2oEqUSJYWNR68ciBOMw==}
+  '@inzumer/eslint@1.3.0':
+    resolution: {integrity: sha512-2xOHFXMymMOGLOrBgYdHeUscho8U5qI0JpnHZaNLb3Zv12cKpw7l3M6xx9FffiR/Aj6oKnwvO9jHsIFusRGTdQ==}
     engines: {node: '>=20'}
     peerDependencies:
       eslint: '>=9'
@@ -4032,7 +4032,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@inzumer/eslint@1.1.0(@typescript-eslint/utils@8.59.2(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)(vitest@5.0.2)':
+  '@inzumer/eslint@1.3.0(@typescript-eslint/utils@8.59.2(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)(vitest@5.0.2)':
     dependencies:
       '@stylistic/eslint-plugin': 5.10.0(eslint@9.39.5(jiti@2.7.0))
       '@typescript-eslint/eslint-plugin': 8.59.2(@typescript-eslint/parser@8.59.2(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
