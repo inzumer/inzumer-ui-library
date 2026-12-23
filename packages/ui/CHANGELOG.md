@@ -1,5 +1,15 @@
 # @inzumer/ui-library
 
+## 6.9.0
+
+### Minor Changes
+
+- 2eb0577: Add `formFieldsStyles`, the space between the fields of a form (20px), so apps stop writing their own. `ContactForm` uses it.
+
+### Patch Changes
+
+- 4e5ae4b: Every field label has the same height: a plain `Dropdown` used to sit 4px closer to its label than `Input` and `SearchDropdown`.
+
 ## 6.8.0
 
 ### Minor Changes
