@@ -10,6 +10,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       className,
       variant,
       size,
+      edge,
       fullWidth,
       rounded,
       disabled = false,
@@ -23,6 +24,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       className={buttonStyles({
         variant,
         size,
+        edge,
         fullWidth,
         rounded,
         disabled,

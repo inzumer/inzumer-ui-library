@@ -27,6 +27,10 @@ const meta: Meta<typeof Button> = {
       control: 'select',
       options: ['sm', 'md', 'lg', 'icon'],
     },
+    edge: {
+      control: 'select',
+      options: [undefined, 'start', 'end'],
+    },
     fullWidth: {
       control: 'boolean',
     },
@@ -71,6 +75,25 @@ export const Ghost: Story = {
     variant: 'ghost',
     children: 'Button',
   },
+};
+
+export const GhostAtTheEdge: Story = {
+  render: () => (
+    <div className="flex w-80 flex-col items-start gap-2 rounded-lg border border-(--border-default) p-4">
+      <Button rounded edge="start" variant="ghost" size="lg">
+        Back
+      </Button>
+      <div className="flex w-full items-center justify-between">
+        <span>Passkey</span>
+        <Button rounded edge="end" variant="ghost" size="lg">
+          Remove
+        </Button>
+      </div>
+      <Button rounded fullWidth size="lg">
+        Save
+      </Button>
+    </div>
+  ),
 };
 
 export const Destructive: Story = {
