@@ -1,4 +1,5 @@
 import { cn } from '@utils';
+import { dropdownPanelStyles } from '@components/molecules/Dropdown/Dropdown.styles';
 import { focusRingStyles } from '@styles/focus';
 
 export const calendarInputControlStyles = [
@@ -26,3 +27,21 @@ export const calendarInputTriggerStyles = ({
   );
 
 export const calendarInputTriggerIconStyles = 'size-5';
+
+const PANEL_HEIGHT = 'min-h-[40.6rem]';
+
+export const calendarPanelStyles = cn(
+  dropdownPanelStyles,
+  PANEL_HEIGHT,
+  'left-1/2 w-full max-w-[36rem] min-w-[min(32rem,calc(100vw-3.2rem))] -translate-x-1/2 p-0',
+  'scroll-mb-[calc(9.6rem_+_env(safe-area-inset-bottom))]',
+  'transition-[opacity,translate] duration-250 ease-out motion-reduce:transition-none',
+  'starting:-translate-y-3 starting:opacity-0',
+);
+
+export const calendarPanelBodyStyles = 'p-2 focus:outline-hidden';
+
+export const calendarReservedSpaceStyles = cn(
+  PANEL_HEIGHT,
+  'pointer-events-none invisible absolute inset-x-0 top-full mt-2',
+);

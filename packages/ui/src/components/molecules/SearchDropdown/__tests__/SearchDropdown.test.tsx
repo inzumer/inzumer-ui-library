@@ -78,6 +78,18 @@ describe('SearchDropdown', () => {
     expect(field()).toHaveAttribute('aria-expanded', 'false');
   });
 
+  it('shows the text cursor only while searching', async () => {
+    render(<Harness />);
+    expect(field()).toHaveClass('caret-transparent');
+    await userEvent.click(field());
+    expect(field()).not.toHaveClass('caret-transparent');
+    await userEvent.click(screen.getByRole('option', { name: 'España' }));
+    expect(field()).toHaveFocus();
+    expect(field()).toHaveClass('caret-transparent');
+    await userEvent.keyboard('j');
+    expect(field()).not.toHaveClass('caret-transparent');
+  });
+
   it('starts a new search when typing over the selected option', async () => {
     const user = userEvent.setup();
     render(<Harness />);

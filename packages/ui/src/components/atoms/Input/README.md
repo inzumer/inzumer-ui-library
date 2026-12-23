@@ -50,6 +50,9 @@ the browser's or the phone's own one. Values are `YYYY-MM-DD` and `onChange` get
 
 - The panel is the one of `Dropdown`: same surface, border, shadow and gap with the field. It opens
   centered on the field and only moves sideways to stay inside the screen.
+- It fades and slides in, and scrolls smoothly into view; with `prefers-reduced-motion` both happen at
+  once. Its space is reserved from the first opening, so the page does not jump when it closes, and
+  the panel keeps its size while the calendar downloads.
 - It keeps a native date input inside: with a mouse the date can still be typed, and forms,
   autofill and validation work as usual. On touch screens the whole field opens the calendar.
 - Keyboard: Space, F4 or Alt+Down open it from the field. Arrows move by day, Home/End by week and

@@ -153,7 +153,7 @@ export const EmailInput = forwardRef<HTMLInputElement, EmailInputProps>(
             role="listbox"
             aria-label={label ? `${label} suggestions` : 'Email suggestions'}
             hidden={!isOpen}
-            className={cn(dropdownListStyles, 'mt-2')}
+            className={dropdownListStyles}
           >
             {suggestions.map((suggestion, index) => (
               <li

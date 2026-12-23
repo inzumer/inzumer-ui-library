@@ -9,7 +9,7 @@ export const dropdownPlaceholderStyles = 'text-(--input-placeholder)';
 export const dropdownChevronStyles = 'transition-transform duration-150 ease-out';
 
 export const dropdownPanelStyles = [
-  'absolute top-full z-50 mt-1 p-1',
+  'absolute top-full z-50 mt-2 p-1',
   'rounded-md border border-(--input-border) bg-(--input-bg) shadow-lg',
   'focus:outline-hidden',
 ].join(' ');

@@ -260,4 +260,28 @@ describe('Input type="calendar"', () => {
     await userEvent.click(trigger());
     expect(calendar()).toBeInTheDocument();
   });
+
+  it.each([
+    ['smoothly', false, 'smooth'],
+    ['at once with reduced motion', true, 'auto'],
+  ])('comes into view %s', async (_, matches, behavior) => {
+    const scrollIntoView = vi.fn();
+    HTMLElement.prototype.scrollIntoView = scrollIntoView;
+    vi.stubGlobal('matchMedia', () => ({ matches }));
+    render(<Harness />);
+    await userEvent.click(trigger());
+    expect(scrollIntoView).toHaveBeenCalledExactlyOnceWith({ block: 'nearest', behavior });
+    vi.unstubAllGlobals();
+    Reflect.deleteProperty(HTMLElement.prototype, 'scrollIntoView');
+  });
+
+  it('keeps its space after closing, so the page does not jump back', async () => {
+    const { container } = render(<Harness />);
+    const reserved = () => container.querySelector('.invisible');
+    expect(reserved()).not.toBeInTheDocument();
+    await userEvent.click(trigger());
+    await userEvent.keyboard('{Escape}');
+    expect(calendar()).not.toBeInTheDocument();
+    expect(reserved()).toHaveAttribute('aria-hidden', 'true');
+  });
 });

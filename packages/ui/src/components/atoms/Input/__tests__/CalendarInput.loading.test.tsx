@@ -1,10 +1,12 @@
-import { Input } from '@components';
+import { Calendar, Input } from '@components';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { CalendarPanel } from '@components/molecules/Calendar/CalendarPanel';
-import { loadPanel } from '../CalendarInput.panel';
+import { loadCalendar } from '../CalendarInput.loader';
 
-vi.mock('../CalendarInput.panel', () => ({ getLoadedPanel: () => undefined, loadPanel: vi.fn() }));
+vi.mock('../CalendarInput.loader', () => ({
+  getLoadedCalendar: () => undefined,
+  loadCalendar: vi.fn(),
+}));
 
 const showPicker = vi.fn<() => void>();
 
@@ -12,23 +14,28 @@ const open = () => fireEvent.click(screen.getByRole('button', { name: 'Open cale
 
 describe('Input calendar download', () => {
   beforeEach(() => {
-    vi.mocked(loadPanel).mockReset().mockResolvedValue(CalendarPanel);
+    vi.mocked(loadCalendar).mockReset().mockResolvedValue(Calendar);
     showPicker.mockReset();
     HTMLInputElement.prototype.showPicker = showPicker;
   });
 
   it('downloads the calendar only for its type', async () => {
     const { rerender } = render(<Input type="date" label="Date" />);
-    expect(loadPanel).not.toHaveBeenCalled();
+    expect(loadCalendar).not.toHaveBeenCalled();
     await act(async () => rerender(<Input type="calendar" label="Date" />));
-    expect(loadPanel).toHaveBeenCalledOnce();
+    expect(loadCalendar).toHaveBeenCalledOnce();
   });
 
-  it('shows the calendar as soon as it arrives', async () => {
+  it('keeps the place of the calendar while it arrives', async () => {
     render(<Input type="calendar" label="Date" />);
     open();
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    expect(await screen.findByRole('dialog', { name: 'Open calendar' })).toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: 'Open calendar' })).toHaveAttribute(
+      'aria-busy',
+      'true',
+    );
+    expect(screen.queryByRole('grid')).not.toBeInTheDocument();
+    expect(await screen.findByRole('grid')).toBeInTheDocument();
+    expect(screen.getByRole('dialog')).toHaveAttribute('aria-busy', 'false');
   });
 
   it.each([
@@ -42,7 +49,7 @@ describe('Input calendar download', () => {
     ],
   ])('%s if the calendar cannot be downloaded', async (_, picker, focused) => {
     showPicker.mockImplementation(picker);
-    vi.mocked(loadPanel).mockRejectedValue(new Error('Offline'));
+    vi.mocked(loadCalendar).mockRejectedValue(new Error('Offline'));
     render(<Input type="calendar" label="Date" />);
     await act(async () => open());
     expect(showPicker).toHaveBeenCalledOnce();

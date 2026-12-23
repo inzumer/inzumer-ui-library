@@ -190,6 +190,7 @@ export const SearchDropdown = forwardRef<HTMLInputElement, SearchDropdownProps>(
             className={cn(
               inputStyles({ state: error ? 'error' : state, inputSize, rounded }),
               searchDropdownFieldStyles,
+              !open && 'caret-transparent',
             )}
           />
           <Icon

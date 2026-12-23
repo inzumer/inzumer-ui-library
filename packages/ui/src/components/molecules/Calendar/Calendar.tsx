@@ -173,6 +173,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
     const setRootRef = useMergedRef(ref, rootRef);
     const yearsRef = useRef<HTMLDivElement>(null);
     const shouldFocus = useRef(focusOnMount);
+    const opening = useRef(focusOnMount);
     const labels = { ...DEFAULT_LABELS, ...labelsProp };
     const value = isIsoDate(valueProp) ? valueProp : '';
     const range = { min: min || undefined, max: max || undefined };
@@ -209,7 +210,12 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
       shouldFocus.current = false;
       const cell = rootRef.current?.querySelector<HTMLElement>(FOCUSED_CELL);
       cell?.focus({ preventScroll: true });
-      cell?.scrollIntoView?.({ block: 'nearest' });
+
+      if (!opening.current) {
+        cell?.scrollIntoView?.({ block: 'nearest' });
+      }
+
+      opening.current = false;
     }, [view, focused]);
 
     const pick = (date: string) => {
