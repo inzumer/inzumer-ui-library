@@ -30,10 +30,15 @@ import { Dropdown, formFieldsStyles, Input } from '@inzumer/ui-library';
 
 For fields side by side, add the grid and keep the space: `cn(formFieldsStyles, 'grid grid-cols-2')`.
 
+## Touch target
+
+The label reaches the control with no gap in between, so tapping either one works and together they
+pass the 44px of WCAG AAA (2.5.5) without a taller field.
+
 ## Props
 
 - `id` — the control's id; the hint and the error get `<id>-hint` and `<id>-error`
 - `label`, `hint`, `error` — the error replaces the hint and is announced (`role="alert"`)
-- `labelId` — render the label as a `<span>` with this id, for controls named with
-  `aria-labelledby` (a combobox button, for example)
+- `labelId` — id of the `<label>`, for controls named with `aria-labelledby` (a combobox button,
+  for example)
 - `fieldAria(id, { hint, error })` — the `aria-describedby` / `aria-invalid` for the control

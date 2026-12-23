@@ -26,4 +26,5 @@ import { TopBar } from '@inzumer/ui-library';
 ## Notes
 
 - Icon buttons have a 44px touch target.
+- A long title, or one with larger text, takes more lines instead of being cut.
 - Each `id` also goes to `data-testid`, and each `track` to `data-track` for GTM.

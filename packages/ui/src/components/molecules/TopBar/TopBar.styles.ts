@@ -5,7 +5,7 @@ export const topBarStyles = [
   'min-h-[calc(5.6rem_+_env(safe-area-inset-top))] pt-[env(safe-area-inset-top)]',
 ].join(' ');
 
-export const topBarTitleStyles = 'min-w-0 flex-1 truncate font-semibold';
+export const topBarTitleStyles = 'min-w-0 flex-1 font-semibold wrap-anywhere';
 
 export const topBarButtonStyles = [
   'inline-flex size-11 shrink-0 items-center justify-center rounded-full text-(--text-primary)',

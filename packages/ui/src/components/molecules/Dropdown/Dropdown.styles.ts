@@ -17,7 +17,7 @@ export const dropdownPanelStyles = [
 export const dropdownListStyles = `${dropdownPanelStyles} left-0 right-0 max-h-[240px] overflow-y-auto`;
 
 export const dropdownOptionStyles = cva(
-  'flex min-h-10 cursor-pointer items-center justify-between gap-3 rounded px-3',
+  'flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded px-3',
   {
     variants: {
       active: {

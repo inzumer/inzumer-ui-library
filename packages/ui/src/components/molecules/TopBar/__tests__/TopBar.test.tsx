@@ -58,6 +58,13 @@ describe('TopBar', () => {
     expect(header.className).toContain('safe-area-inset-top');
   });
 
+  it('should wrap a long title instead of cutting it', () => {
+    render(<TopBar title="A very long title" />);
+
+    expect(screen.getByRole('heading')).toHaveClass('wrap-anywhere');
+    expect(screen.getByRole('heading')).not.toHaveClass('truncate');
+  });
+
   it('should blend with the screen without a bottom border', () => {
     render(<TopBar title="Home" />);
 

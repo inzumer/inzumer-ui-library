@@ -27,7 +27,7 @@ describe('Field', () => {
     expect(screen.getByLabelText('Name')).toHaveAttribute('aria-invalid', 'true');
   });
 
-  it('can render the label as a span with an id', () => {
+  it('can give the label an id for controls named with it', () => {
     render(
       <Field id="city" label="City" labelId="city-label">
         <button type="button" aria-labelledby="city-label">
@@ -36,6 +36,7 @@ describe('Field', () => {
       </Field>,
     );
     expect(screen.getByRole('button', { name: 'City' })).toBeInTheDocument();
+    expect(screen.getByText('City').closest('label')).toHaveAttribute('for', 'city');
   });
 
   it('keeps the space between fields when they go side by side', () => {
@@ -44,12 +45,12 @@ describe('Field', () => {
     expect(classes).not.toContain('flex');
   });
 
-  it('gives the label only the height of its text, as in the controls named with a span', () => {
+  it('leaves no gap between the label and its control, so both are one touch target', () => {
     render(
       <Field id="name" label="Name">
         <input id="name" />
       </Field>,
     );
-    expect(screen.getByText('Name').closest('label')).toHaveClass('flex');
+    expect(screen.getByText('Name').closest('label')).toHaveClass('flex', '-mb-1.5', 'pb-1.5');
   });
 });
