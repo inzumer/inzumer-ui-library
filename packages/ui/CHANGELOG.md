@@ -1,5 +1,11 @@
 # @inzumer/ui-library
 
+## 6.12.0
+
+### Minor Changes
+
+- 0d6e1a3: `Carousel`: `buttonsPosition="sides"` puts a chevron over each side of the cards and hides it while there is nothing left to see on that side.
+
 ## 6.11.0
 
 ### Minor Changes
