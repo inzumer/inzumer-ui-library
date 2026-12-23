@@ -1,5 +1,15 @@
 # @inzumer/ui-library
 
+## 6.10.0
+
+### Minor Changes
+
+- c3fbeb3: Every field that opens a panel closes it when it is tapped again: `SearchDropdown` (unless a search is typed), `EmailInput` and the date field of `Input type="calendar"`, as `Dropdown` already did. Escape in `Dropdown` and `EmailInput` closes only the list, not the sheet around it.
+
+### Patch Changes
+
+- 2212192: The error under a field is easier to read: 14px instead of 12px.
+
 ## 6.9.0
 
 ### Minor Changes
