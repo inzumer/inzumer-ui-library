@@ -1,8 +1,8 @@
-import { EmailInput } from '@components';
+import { BottomSheet, EmailInput } from '@components';
 import { render, screen } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { useState } from 'react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 const Harness = ({ domains, rounded = false }: { domains?: string[]; rounded?: boolean }) => {
   const [value, setValue] = useState('');
@@ -74,6 +74,40 @@ describe('EmailInput', () => {
     await user.keyboard('{Escape}');
 
     expect(input).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('closes only the list with Escape, not the sheet around it', async () => {
+    const onClose = vi.fn();
+    render(
+      <BottomSheet open onClose={onClose} title="Invite">
+        <Harness />
+      </BottomSheet>,
+    );
+    await userEvent.type(screen.getByRole('combobox', { name: 'Email' }), 'ana@gm');
+    await userEvent.keyboard('{Escape}');
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it('closes when the field is tapped again or outside, and comes back while typing', async () => {
+    render(
+      <>
+        <Harness />
+        <p>Outside</p>
+      </>,
+    );
+    const input = screen.getByRole('combobox', { name: 'Email' });
+    await userEvent.type(input, 'ana@g');
+    await userEvent.click(input);
+    expect(input).toHaveAttribute('aria-expanded', 'false');
+    await userEvent.keyboard('m');
+    expect(input).toHaveAttribute('aria-expanded', 'true');
+    await userEvent.click(input);
+    await userEvent.click(input);
+    expect(input).toHaveAttribute('aria-expanded', 'true');
+    await userEvent.click(screen.getByText('Outside'));
+    expect(input).toHaveAttribute('aria-expanded', 'false');
+    await userEvent.click(input);
+    expect(input).toHaveAttribute('aria-expanded', 'true');
   });
 
   it('clears the active descendant if the controlled value narrows suggestions', async () => {

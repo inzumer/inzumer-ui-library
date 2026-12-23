@@ -37,6 +37,8 @@ import { Dropdown } from '@inzumer/ui-library';
 
 - WAI-ARIA "select-only combobox": focus stays on the trigger and the active option is announced
   with `aria-activedescendant`.
+- Tapping the field again closes the list, and so does a tap outside. Escape closes only the list, not
+  the sheet around it.
 - Keyboard: arrows, Home/End, Enter/Space to open and pick, Escape or Tab to close, and a letter
   jumps to the next option starting with it.
 - Short lists only (no search). With more than five options, use `SearchDropdown`.

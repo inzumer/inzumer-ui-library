@@ -1,8 +1,10 @@
 import { Field, fieldAria, Icon, RichText } from '@components';
+import { useDismissableLayer } from '@hooks';
 import { cn, idAttributes } from '@utils';
 import type { VariantProps } from 'class-variance-authority';
 import {
   forwardRef,
+  useCallback,
   useEffect,
   useId,
   useRef,
@@ -79,6 +81,7 @@ export const SearchDropdown = forwardRef<HTMLInputElement, SearchDropdownProps>(
     const generatedId = useId();
     const id = idProp ?? generatedId;
     const listId = `${id}-listbox`;
+    const containerRef = useRef<HTMLDivElement>(null);
     const panelRef = useRef<HTMLDivElement>(null);
     const listRef = useRef<HTMLUListElement>(null);
     const [query, setQuery] = useState<string | null>(null);
@@ -93,6 +96,9 @@ export const SearchDropdown = forwardRef<HTMLInputElement, SearchDropdownProps>(
       : [];
     const activeOption = results[activeIndex];
     const labelInset = rounded ? fieldLabelInsets[inputSize ?? 'md'] : undefined;
+
+    const closeList = useCallback(() => setQuery(null), []);
+    useDismissableLayer(open, closeList, containerRef);
 
     const optionId = (option: DropdownOption) => `${id}-option-${options.indexOf(option)}`;
 
@@ -118,7 +124,7 @@ export const SearchDropdown = forwardRef<HTMLInputElement, SearchDropdownProps>(
       setQuery('');
     };
 
-    const closeList = () => setQuery(null);
+    const toggleList = open ? closeList : openList;
 
     const choose = (option: DropdownOption) => {
       if (option.value !== value) {
@@ -166,7 +172,7 @@ export const SearchDropdown = forwardRef<HTMLInputElement, SearchDropdownProps>(
         error={error}
         className={className}
       >
-        <div className="relative">
+        <div ref={containerRef} className="relative">
           <input
             ref={ref}
             {...idAttributes(idProp, track)}
@@ -184,7 +190,7 @@ export const SearchDropdown = forwardRef<HTMLInputElement, SearchDropdownProps>(
             placeholder={open ? searchPlaceholder : placeholder}
             value={query ?? selectedLabel}
             onChange={search}
-            onClick={open ? undefined : openList}
+            onClick={query ? undefined : toggleList}
             onKeyDown={handleKeyDown}
             onBlur={closeList}
             className={cn(

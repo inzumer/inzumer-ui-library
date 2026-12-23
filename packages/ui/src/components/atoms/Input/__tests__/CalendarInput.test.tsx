@@ -201,6 +201,9 @@ describe('Input type="calendar"', () => {
     await userEvent.click(trigger());
     expect(calendar()).not.toBeInTheDocument();
     await userEvent.click(trigger());
+    await userEvent.click(field());
+    expect(calendar()).not.toBeInTheDocument();
+    await userEvent.click(trigger());
     await userEvent.click(screen.getByText('Outside'));
     expect(calendar()).not.toBeInTheDocument();
     await userEvent.click(trigger());

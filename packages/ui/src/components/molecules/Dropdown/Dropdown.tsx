@@ -117,6 +117,8 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(
       return match ? options.indexOf(match) : -1;
     };
 
+    const closesList = (key: string) => open && key === 'Escape';
+
     const openKeys: Record<string, () => void> = {
       ArrowDown: () => setActiveIndex((index) => Math.min(last, index + 1)),
       ArrowUp: () => setActiveIndex((index) => Math.max(0, index - 1)),
@@ -141,6 +143,10 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(
         close();
 
         return;
+      }
+
+      if (closesList(event.key)) {
+        event.stopPropagation();
       }
 
       const action = (open ? openKeys : closedKeys)[event.key];

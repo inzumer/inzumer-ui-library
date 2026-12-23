@@ -152,6 +152,26 @@ describe('SearchDropdown', () => {
     expect(field()).toHaveAttribute('aria-activedescendant', 'country-option-1');
   });
 
+  it('closes when the field is tapped again or outside, but not while correcting the search', async () => {
+    render(
+      <>
+        <Harness />
+        <p>Outside</p>
+      </>,
+    );
+    await userEvent.click(field());
+    await userEvent.click(field());
+    expect(field()).toHaveAttribute('aria-expanded', 'false');
+    await userEvent.click(field());
+    await userEvent.keyboard('esp');
+    await userEvent.click(field());
+    expect(field()).toHaveValue('esp');
+    expect(field()).toHaveAttribute('aria-expanded', 'true');
+    fireEvent.pointerDown(screen.getByText('Outside'));
+    expect(field()).toHaveAttribute('aria-expanded', 'false');
+    expect(field()).toHaveValue('Argentina');
+  });
+
   it('closes only the list with Escape, and leaves the next Escape to the overlay', async () => {
     const closeOverlay = vi.fn();
     const user = userEvent.setup();
