@@ -15,7 +15,7 @@ export const bottomSheetOverlayStyles = cva([overlayBackdropStyles, 'items-end']
 
 export const bottomSheetPanelStyles = cva(
   [
-    'relative flex w-full max-w-[768px] flex-col overflow-hidden rounded-t-xl border border-b-0 border-(--border-default)',
+    'relative flex w-full max-w-[768px] flex-col overflow-hidden rounded-t-3xl border border-b-0 border-(--border-default)',
     'bg-(--surface-secondary) p-6 shadow-lg',
     'pb-[calc(1.5rem_+_env(safe-area-inset-bottom))]',
     'transition-transform duration-200 ease-out motion-reduce:transition-none',

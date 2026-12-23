@@ -66,7 +66,7 @@ describe('BottomSheet', () => {
         Content
       </BottomSheet>,
     );
-    expect(screen.getByRole('dialog')).toHaveClass('custom-class', 'rounded-t-xl');
+    expect(screen.getByRole('dialog')).toHaveClass('custom-class', 'rounded-t-3xl');
   });
 
   it('takes up to 80% of the height and scrolls only its body', () => {

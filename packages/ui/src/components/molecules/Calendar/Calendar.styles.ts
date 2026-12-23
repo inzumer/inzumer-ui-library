@@ -1,6 +1,5 @@
 import { cn } from '@utils';
 import { focusRingStyles } from '@styles/focus';
-import { dropdownPanelStyles } from '../Dropdown/Dropdown.styles';
 
 const shapeStyles = (rounded: boolean | undefined) => (rounded ? 'rounded-full' : 'rounded-md');
 
@@ -109,11 +108,3 @@ export const calendarLegendSwatchStyles = cn(
 export const calendarLegendLabelStyles = 'min-w-0 flex-1 text-(--text-primary)';
 
 export const calendarLegendDatesStyles = 'shrink-0 text-(--text-primary) tabular-nums';
-
-export const calendarPanelStyles = cn(
-  dropdownPanelStyles,
-  'left-1/2 w-full max-w-[36rem] min-w-[min(32rem,calc(100vw-3.2rem))] -translate-x-1/2 p-0',
-  'scroll-mb-[calc(9.6rem_+_env(safe-area-inset-bottom))]',
-);
-
-export const calendarPanelBodyStyles = 'p-2 focus:outline-hidden';

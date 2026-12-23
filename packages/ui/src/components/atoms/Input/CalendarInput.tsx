@@ -15,12 +15,15 @@ import { Field, fieldAria } from '@components/atoms/Field';
 import { fieldLabelInsets } from '@components/atoms/Field/Field.styles';
 import { CalendarIcon } from '@components/atoms/Icons/material/CalendarIcon';
 import type { CalendarButton, CalendarLabels, CalendarProps } from '@components/molecules/Calendar';
-import { getLoadedPanel, loadPanel } from './CalendarInput.panel';
+import { getLoadedCalendar, loadCalendar } from './CalendarInput.loader';
 import {
   calendarInputControlStyles,
   calendarInputTriggerIconStyles,
   calendarInputTriggerStyles,
+  calendarPanelBodyStyles,
+  calendarReservedSpaceStyles,
 } from './CalendarInput.styles';
+import { CalendarPanel } from './CalendarPanel';
 import type { InputProps } from './Input';
 import { inputStyles } from './Input.styles';
 
@@ -99,7 +102,8 @@ export const CalendarInput = forwardRef<HTMLInputElement, CalendarInputProps>(
     const triggerRef = useRef<HTMLButtonElement>(null);
     const setInputRef = useMergedRef(ref, inputRef);
     const [open, setOpen] = useState(false);
-    const [Panel, setPanel] = useState(() => getLoadedPanel());
+    const [Calendar, setCalendar] = useState(() => getLoadedCalendar());
+    const [spaceReserved, setSpaceReserved] = useState(false);
     const [selected, setSelected] = useState('');
     const openLabel = labels?.open ?? DEFAULT_OPEN_LABEL;
     const inset = rounded ? fieldLabelInsets[inputSize ?? 'md'] : undefined;
@@ -109,19 +113,20 @@ export const CalendarInput = forwardRef<HTMLInputElement, CalendarInputProps>(
     useDismissableLayer(open, close, containerRef);
 
     useEffect(() => {
-      loadPanel().then(
-        (panel) => setPanel(() => panel),
+      loadCalendar().then(
+        (calendar) => setCalendar(() => calendar),
         () => undefined,
       );
     }, []);
 
     const openCalendar = () => {
       setSelected(inputRef.current?.value ?? '');
+      setSpaceReserved(true);
       setOpen(true);
 
-      if (!Panel) {
-        loadPanel().then(
-          (panel) => setPanel(() => panel),
+      if (!Calendar) {
+        loadCalendar().then(
+          (calendar) => setCalendar(() => calendar),
           () => {
             close();
             openNativePicker(inputRef.current);
@@ -216,26 +221,32 @@ export const CalendarInput = forwardRef<HTMLInputElement, CalendarInputProps>(
           >
             <CalendarIcon className={calendarInputTriggerIconStyles} />
           </button>
-          {open && Panel && (
-            <Panel
-              panelId={calendarId}
-              panelLabel={openLabel}
-              cellTestId={idProp}
-              value={selected}
-              onSelect={select}
-              min={min}
-              max={max}
-              periods={periods}
-              locale={locale}
-              weekStartsOn={weekStartsOn}
-              startView={startView}
-              labels={labels}
-              buttonIds={buttonIds}
-              buttonTracks={buttonTracks}
-              rounded={Boolean(rounded)}
-              clearable={!required}
-              onKeyDown={handleEscape}
-            />
+          {spaceReserved && <div aria-hidden className={calendarReservedSpaceStyles} />}
+          {open && (
+            <CalendarPanel id={calendarId} label={openLabel} busy={!Calendar}>
+              {Calendar && (
+                <Calendar
+                  cellTestId={idProp}
+                  value={selected}
+                  onSelect={select}
+                  min={min}
+                  max={max}
+                  periods={periods}
+                  locale={locale}
+                  weekStartsOn={weekStartsOn}
+                  startView={startView}
+                  labels={labels}
+                  buttonIds={buttonIds}
+                  buttonTracks={buttonTracks}
+                  rounded={Boolean(rounded)}
+                  clearable={!required}
+                  focusOnMount
+                  tabIndex={-1}
+                  className={calendarPanelBodyStyles}
+                  onKeyDown={handleEscape}
+                />
+              )}
+            </CalendarPanel>
           )}
         </div>
       </Field>

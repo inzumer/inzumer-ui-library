@@ -39,4 +39,6 @@ import { SearchDropdown } from '@inzumer/ui-library';
   is announced with `aria-activedescendant`.
 - Keyboard: arrows and Enter to open and pick, Escape to close only the list (not the sheet around
   it). Leaving without picking keeps the previous option.
+- The text cursor only shows while the list is open: after picking, the field keeps the focus and its
+  ring, without a blinking cursor.
 - The panel scrolls into view when it opens and when the phone keyboard changes the visible area.
