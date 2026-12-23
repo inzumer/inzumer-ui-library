@@ -70,7 +70,7 @@ export interface CarouselSideButtonStyleProps {
 /** A chevron over one side of the track; it leaves the page while nothing is hidden on that side. */
 export const carouselSideButtonStyles = ({ side, hidden }: CarouselSideButtonStyleProps): string =>
   cn(
-    'absolute top-1/2 z-10 h-11 w-11 -translate-y-1/2 rounded-full shadow-md',
+    'absolute top-[var(--carousel-buttons-top,50%)] z-10 h-11 w-11 -translate-y-1/2 rounded-full shadow-md',
     'bg-(--surface-secondary) text-(--text-link)',
     SIDES[side],
     hidden && 'invisible',
