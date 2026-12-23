@@ -27,7 +27,7 @@ const meta = {
   argTypes: {
     indicatorsPosition: { control: 'inline-radio', options: ['start', 'center', 'end'] },
     indicatorStyle: { control: 'inline-radio', options: ['dots', 'counter'] },
-    buttonsPosition: { control: 'inline-radio', options: ['start', 'center', 'end'] },
+    buttonsPosition: { control: 'inline-radio', options: ['start', 'center', 'end', 'sides'] },
   },
 } satisfies Meta<typeof Carousel>;
 
@@ -94,4 +94,13 @@ export const ButtonsRightIndicatorsLeft: Story = {
 
 export const TogetherOnTheRight: Story = {
   args: { ...Recipes.args, buttonsPosition: 'end', indicatorsPosition: 'end' },
+};
+
+export const ButtonsOnTheSides: Story = {
+  args: { ...Recipes.args, buttonsPosition: 'sides', indicators: false },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.queryByRole('button', { name: 'Previous recipes' })).toBeNull();
+    await expect(canvas.getByRole('button', { name: 'Next recipes' })).toBeVisible();
+  },
 };

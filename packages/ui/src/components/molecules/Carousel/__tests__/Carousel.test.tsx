@@ -224,4 +224,37 @@ describe('Carousel', () => {
     setup({ buttons: false, indicators: false });
     expect(screen.queryAllByRole('button')).toHaveLength(0);
   });
+
+  it('puts the buttons on the sides and hides the one with nothing left to see', () => {
+    setup({ buttonsPosition: 'sides', indicators: false });
+    expect(screen.queryByRole('button', { name: 'Next' })).toBeNull();
+
+    const track = layout(0);
+    const previous = screen.getByRole('button', { name: 'Previous' });
+    const next = screen.getByRole('button', { name: 'Next' });
+    expect(previous).toHaveClass('invisible');
+    expect(next).not.toHaveClass('invisible');
+    fireEvent.click(next);
+    expect(track.scrollBy).toHaveBeenCalledWith({ left: 270, behavior: 'smooth' });
+
+    layout(300);
+    expect(previous).not.toHaveClass('invisible');
+    fireEvent.click(previous);
+    expect(track.scrollBy).toHaveBeenCalledWith({ left: -270, behavior: 'smooth' });
+  });
+
+  it('keeps the indicators below when the buttons go on the sides', () => {
+    setup({ buttonsPosition: 'sides' });
+    layout(0);
+    expect(screen.getByRole('button', { name: 'Go to slide 2' })).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: 'Next' })).toHaveLength(1);
+  });
+
+  it('moves the focus to the track when the focused side button hides', () => {
+    setup({ buttonsPosition: 'sides' });
+    layout(0);
+    screen.getByRole('button', { name: 'Next' }).focus();
+    const track = layout(600);
+    expect(track).toHaveFocus();
+  });
 });

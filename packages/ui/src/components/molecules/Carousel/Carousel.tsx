@@ -1,7 +1,15 @@
 import { Button, Icon, RichText } from '@components';
 import { useHorizontalScroll } from '@hooks';
 import { cn, idAttributes } from '@utils';
-import { Children, forwardRef, useRef, useState, type HTMLAttributes, type ReactNode } from 'react';
+import {
+  Children,
+  forwardRef,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type HTMLAttributes,
+  type ReactNode,
+} from 'react';
 import {
   carouselButtonStyles,
   carouselChevronStyles,
@@ -11,14 +19,18 @@ import {
   carouselDotStyles,
   carouselIndicatorsStyles,
   carouselIndicatorStyles,
+  carouselSideButtonStyles,
   carouselSlideStyles,
   carouselSlideWidthStyles,
   carouselSlotStyles,
   carouselStyles,
   carouselTrackStyles,
+  carouselViewportStyles,
 } from './Carousel.styles';
 
 export type CarouselControlPosition = 'start' | 'center' | 'end';
+
+export type CarouselButtonsPosition = CarouselControlPosition | 'sides';
 
 export type CarouselIndicatorStyle = 'dots' | 'counter';
 
@@ -34,7 +46,7 @@ export type CarouselProps = Omit<HTMLAttributes<HTMLElement>, 'children'> & {
   indicatorStyle?: CarouselIndicatorStyle;
   indicatorsPosition?: CarouselControlPosition;
   buttons?: boolean;
-  buttonsPosition?: CarouselControlPosition;
+  buttonsPosition?: CarouselButtonsPosition;
   header?: ReactNode;
   slideClassName?: string;
   buttonIds?: { previous?: string; next?: string; indicator?: (index: number) => string };
@@ -66,6 +78,8 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(
     },
     ref,
   ) => {
+    const previousRef = useRef<HTMLButtonElement>(null);
+    const nextRef = useRef<HTMLButtonElement>(null);
     const slideRefs = useRef<Array<HTMLDivElement | null>>([]);
     const [active, setActive] = useState(0);
     const [measured, setMeasured] = useState(false);
@@ -96,13 +110,25 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(
       setMeasured(true);
     });
 
+    const onSides = buttonsPosition === 'sides';
+
+    useLayoutEffect(() => {
+      const hiding = [edges.start && previousRef.current, edges.end && nextRef.current];
+
+      if (onSides && hiding.some((side) => side && side === document.activeElement)) {
+        trackRef.current?.focus({ preventScroll: true });
+      }
+    }, [edges.start, edges.end, onSides, trackRef]);
+
     const goTo = (index: number) => scrollToOffset(offsetOf(index));
 
     const scrollable = !(edges.start && edges.end);
     const trackTabIndex = scrollable || !measured ? 0 : undefined;
     const showButtons = buttons && scrollable;
     const showIndicators = indicators && slides.length > 1 && scrollable;
-    const together = showButtons && showIndicators && buttonsPosition === indicatorsPosition;
+    const showSides = showButtons && onSides;
+    const rowPosition = showButtons && !onSides ? buttonsPosition : null;
+    const together = showIndicators && rowPosition === indicatorsPosition;
 
     const button = (direction: 1 | -1) => (
       <Button
@@ -114,6 +140,28 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(
         className={carouselButtonStyles}
         aria-label={direction < 0 ? previousLabel : nextLabel}
         disabled={direction < 0 ? edges.start : edges.end}
+        onClick={() => scrollByPage(direction)}
+      >
+        <Icon
+          name={direction < 0 ? 'chevron-left' : 'chevron-right'}
+          className={carouselChevronStyles}
+        />
+      </Button>
+    );
+
+    const sideButton = (direction: 1 | -1) => (
+      <Button
+        ref={direction < 0 ? previousRef : nextRef}
+        id={direction < 0 ? buttonIds.previous : buttonIds.next}
+        data-track={direction < 0 ? buttonTracks.previous : buttonTracks.next}
+        type="button"
+        variant="secondary"
+        size="icon"
+        className={carouselSideButtonStyles({
+          side: direction < 0 ? 'start' : 'end',
+          hidden: direction < 0 ? edges.start : edges.end,
+        })}
+        aria-label={direction < 0 ? previousLabel : nextLabel}
         onClick={() => scrollByPage(direction)}
       >
         <Icon
@@ -162,39 +210,43 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(
     return (
       <section ref={ref} aria-label={label} className={cn(carouselStyles, className)} {...props}>
         {header}
-        <div
-          ref={trackRef}
-          className={carouselTrackStyles}
-          data-carousel-track=""
-          tabIndex={trackTabIndex}
-          onScroll={update}
-        >
-          {slides.map((slide, index) => (
-            <div
-              key={index}
-              ref={(node) => {
-                slideRefs.current[index] = node;
-              }}
-              role="group"
-              aria-label={slideLabel(index, slides.length)}
-              className={cn(carouselSlideStyles, carouselSlideWidthStyles, slideClassName)}
-            >
-              {slide}
-            </div>
-          ))}
+        <div className={carouselViewportStyles}>
+          {showSides && sideButton(-1)}
+          <div
+            ref={trackRef}
+            className={carouselTrackStyles}
+            data-carousel-track=""
+            tabIndex={trackTabIndex}
+            onScroll={update}
+          >
+            {slides.map((slide, index) => (
+              <div
+                key={index}
+                ref={(node) => {
+                  slideRefs.current[index] = node;
+                }}
+                role="group"
+                aria-label={slideLabel(index, slides.length)}
+                className={cn(carouselSlideStyles, carouselSlideWidthStyles, slideClassName)}
+              >
+                {slide}
+              </div>
+            ))}
+          </div>
+          {showSides && sideButton(1)}
         </div>
-        {(showButtons || showIndicators) && (
+        {(rowPosition || showIndicators) && (
           <div className={carouselControlsStyles}>
             {together ? (
-              <div className={carouselSlotStyles({ position: buttonsPosition })}>
+              <div className={carouselSlotStyles({ position: indicatorsPosition })}>
                 {button(-1)}
                 {dots}
                 {button(1)}
               </div>
             ) : (
               <>
-                {showButtons && (
-                  <div className={carouselSlotStyles({ position: buttonsPosition })}>
+                {rowPosition && (
+                  <div className={carouselSlotStyles({ position: rowPosition })}>
                     {button(-1)}
                     {button(1)}
                   </div>
