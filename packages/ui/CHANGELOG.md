@@ -1,5 +1,15 @@
 # @inzumer/ui-library
 
+## 6.7.0
+
+### Minor Changes
+
+- 749211d: Add `edge` to `Button`: the text of a ghost button at the start or the end of a row lines up with the content around it.
+
+### Patch Changes
+
+- 97c584e: Keep the cookie consent open handler up to date when `onOpenChange` changes.
+
 ## 6.6.0
 
 ### Minor Changes
