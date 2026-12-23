@@ -77,3 +77,5 @@ export const carouselSideButtonStyles = ({ side, hidden }: CarouselSideButtonSty
   );
 
 export const carouselChevronStyles = 'h-5 w-5';
+
+export const carouselSideChevronStyles = 'h-8 w-8';
