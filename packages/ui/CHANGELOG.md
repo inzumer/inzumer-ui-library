@@ -1,5 +1,11 @@
 # @inzumer/ui-library
 
+## 6.12.1
+
+### Patch Changes
+
+- 805cab0: `Carousel`: the chevrons of `buttonsPosition="sides"` are larger, so they are easier to see.
+
 ## 6.12.0
 
 ### Minor Changes
