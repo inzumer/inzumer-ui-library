@@ -19,6 +19,11 @@ const SIZES = {
   icon: 'h-10 w-10 text-sm leading-none',
 };
 
+const EDGES = {
+  start: '-ms-4 ps-4',
+  end: '-me-4 pe-4',
+};
+
 const DISABLED = 'pointer-events-none opacity-50';
 
 const LOADING =
@@ -27,6 +32,7 @@ const LOADING =
 export interface ButtonStyleProps {
   variant?: keyof typeof VARIANTS | undefined;
   size?: keyof typeof SIZES | undefined;
+  edge?: keyof typeof EDGES | undefined;
   fullWidth?: boolean | undefined;
   rounded?: boolean | undefined;
   disabled?: boolean | undefined;
@@ -38,6 +44,7 @@ export interface ButtonStyleProps {
 export const buttonStyles = ({
   variant = 'primary',
   size = 'md',
+  edge,
   fullWidth,
   rounded,
   disabled,
@@ -50,6 +57,7 @@ export const buttonStyles = ({
     focusRingStyles,
     VARIANTS[variant],
     SIZES[size],
+    edge && EDGES[edge],
     rounded ? 'rounded-full' : 'rounded-md',
     fullWidth && 'w-full',
     disabled && DISABLED,

@@ -17,6 +17,8 @@ import { Button } from '@inzumer/ui-library';
 
 - `variant`: `primary` (default) | `secondary` | `ghost` | `destructive`
 - `size`: `sm` | `md` | `lg` | `icon`
+- `edge`: `start` | `end`, for a `ghost` button at the side of a row or a screen: its text lines up with
+  the content around it instead of its invisible background
 - `rounded`: fully rounded corners
 - `fullWidth`: stretches to the width of its container
 - `disabled`: dims the button and blocks every interaction

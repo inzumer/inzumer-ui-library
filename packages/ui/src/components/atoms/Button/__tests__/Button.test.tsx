@@ -64,6 +64,25 @@ describe('Button', () => {
     expect(classes).not.toContain('rounded-md');
   });
 
+  it('should line its text up with the edge it sits on', () => {
+    const { rerender } = render(<Button edge="end">Remove</Button>);
+    expect(screen.getByRole('button')).toHaveClass('-me-4', 'pe-4');
+
+    rerender(<Button edge="start">Back</Button>);
+    expect(screen.getByRole('button')).toHaveClass('-ms-4', 'ps-4');
+    expect(screen.getByRole('button')).not.toHaveClass('-me-4');
+  });
+
+  it('should give every variant the same padding', () => {
+    const paddingOf = (variant: 'primary' | 'secondary' | 'ghost' | 'destructive') =>
+      buttonStyles({ variant, size: 'lg' })
+        .split(' ')
+        .filter((name) => /^(h|p[xytrblse]?)-/.test(name));
+    expect(paddingOf('ghost')).toEqual(paddingOf('primary'));
+    expect(paddingOf('ghost')).toEqual(paddingOf('secondary'));
+    expect(paddingOf('ghost')).toEqual(paddingOf('destructive'));
+  });
+
   it('should stretch when fullWidth is set', () => {
     render(<Button fullWidth>Wide</Button>);
     expect(screen.getByRole('button')).toHaveClass('w-full');
