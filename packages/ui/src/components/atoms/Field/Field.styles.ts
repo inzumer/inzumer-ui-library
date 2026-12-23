@@ -32,6 +32,8 @@ export const fieldControlVariants = {
   },
 } as const;
 
+export const formFieldsStyles = 'flex flex-col gap-5';
+
 export const fieldStyles = 'flex flex-col gap-1.5';
 export const fieldLabelStyles = 'text-sm font-medium text-(--text-primary)';
 export const fieldLabelInsets = {

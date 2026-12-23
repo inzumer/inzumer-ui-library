@@ -1,5 +1,6 @@
-import { Field, fieldAria } from '@components';
+import { Field, fieldAria, formFieldsStyles } from '@components';
 import { render, screen } from '@testing-library/react';
+import { cn } from '@utils';
 import { describe, expect, it } from 'vitest';
 
 describe('Field', () => {
@@ -35,5 +36,11 @@ describe('Field', () => {
       </Field>,
     );
     expect(screen.getByRole('button', { name: 'City' })).toBeInTheDocument();
+  });
+
+  it('keeps the space between fields when they go side by side', () => {
+    const classes = cn(formFieldsStyles, 'grid grid-cols-2').split(' ');
+    expect(classes).toEqual(expect.arrayContaining(['gap-5', 'grid', 'grid-cols-2']));
+    expect(classes).not.toContain('flex');
   });
 });
