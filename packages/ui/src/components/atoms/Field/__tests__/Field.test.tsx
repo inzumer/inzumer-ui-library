@@ -43,4 +43,13 @@ describe('Field', () => {
     expect(classes).toEqual(expect.arrayContaining(['gap-5', 'grid', 'grid-cols-2']));
     expect(classes).not.toContain('flex');
   });
+
+  it('gives the label only the height of its text, as in the controls named with a span', () => {
+    render(
+      <Field id="name" label="Name">
+        <input id="name" />
+      </Field>,
+    );
+    expect(screen.getByText('Name').closest('label')).toHaveClass('flex');
+  });
 });
