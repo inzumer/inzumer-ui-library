@@ -1,13 +1,16 @@
-import { useEmailSuggestions } from '@hooks';
+import { useDismissableLayer, useEmailSuggestions } from '@hooks';
 import { cn } from '@utils';
 import type { VariantProps } from 'class-variance-authority';
 import {
   forwardRef,
+  useCallback,
   useId,
+  useRef,
   useState,
   type FocusEvent,
   type InputHTMLAttributes,
   type KeyboardEvent,
+  type MouseEvent,
 } from 'react';
 import { Field, fieldAria } from '@components/atoms/Field';
 import { fieldLabelInsets } from '@components/atoms/Field/Field.styles';
@@ -48,6 +51,8 @@ export const EmailInput = forwardRef<HTMLInputElement, EmailInputProps>(
       onFocus,
       onBlur,
       onKeyDown,
+      onMouseDown,
+      onClick,
       ...props
     },
     ref,
@@ -60,16 +65,21 @@ export const EmailInput = forwardRef<HTMLInputElement, EmailInputProps>(
       ...(suggestionLimit !== undefined ? { limit: suggestionLimit } : {}),
     });
     const [open, setOpen] = useState(false);
+    const wasOpen = useRef(false);
+    const containerRef = useRef<HTMLDivElement>(null);
     const [activeIndex, setActiveIndex] = useState(-1);
     const activeOptionIndex = activeIndex < suggestions.length ? activeIndex : -1;
     const isOpen = open && suggestions.length > 0 && !disabled;
+
+    const close = useCallback(() => setOpen(false), []);
+    useDismissableLayer(isOpen, close, containerRef);
 
     const chooseSuggestion = (index: number) => {
       const suggestion = suggestions[index];
 
       if (suggestion) {
         onChange(suggestion);
-        setOpen(false);
+        close();
       }
     };
 
@@ -93,8 +103,20 @@ export const EmailInput = forwardRef<HTMLInputElement, EmailInputProps>(
         chooseSuggestion(activeOptionIndex);
       } else if (event.key === 'Escape' && isOpen) {
         event.preventDefault();
-        setOpen(false);
+        event.stopPropagation();
+        close();
       }
+    };
+
+    const handleMouseDown = (event: MouseEvent<HTMLInputElement>) => {
+      onMouseDown?.(event);
+      wasOpen.current = isOpen;
+    };
+
+    const handleClick = (event: MouseEvent<HTMLInputElement>) => {
+      onClick?.(event);
+      setOpen(!wasOpen.current);
+      wasOpen.current = false;
     };
 
     const handleFocus = (event: FocusEvent<HTMLInputElement>) => {
@@ -106,7 +128,7 @@ export const EmailInput = forwardRef<HTMLInputElement, EmailInputProps>(
 
     const handleBlur = (event: FocusEvent<HTMLInputElement>) => {
       onBlur?.(event);
-      setOpen(false);
+      close();
     };
 
     return (
@@ -118,7 +140,7 @@ export const EmailInput = forwardRef<HTMLInputElement, EmailInputProps>(
         hint={hint}
         error={error}
       >
-        <div className="relative">
+        <div ref={containerRef} className="relative">
           <input
             {...props}
             ref={ref}
@@ -144,6 +166,8 @@ export const EmailInput = forwardRef<HTMLInputElement, EmailInputProps>(
               setActiveIndex(-1);
               setOpen(true);
             }}
+            onMouseDown={handleMouseDown}
+            onClick={handleClick}
             onFocus={handleFocus}
             onBlur={handleBlur}
             onKeyDown={handleKeyDown}

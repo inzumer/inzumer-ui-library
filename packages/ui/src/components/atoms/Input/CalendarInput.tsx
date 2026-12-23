@@ -147,6 +147,7 @@ export const CalendarInput = forwardRef<HTMLInputElement, CalendarInputProps>(
     const handleInputClick = (event: MouseEvent<HTMLInputElement>) => {
       onClick?.(event);
       event.preventDefault();
+      close();
     };
 
     const handleEscape = (event: KeyboardEvent<HTMLElement>) => {

@@ -1,4 +1,4 @@
-import { Dropdown } from '@components';
+import { BottomSheet, Dropdown } from '@components';
 import { render, screen } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { useState } from 'react';
@@ -113,6 +113,21 @@ describe('Dropdown', () => {
     await user.click(trigger());
     await user.click(trigger());
     expect(trigger()).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('closes only the list with Escape, and leaves the next Escape to the sheet', async () => {
+    const onClose = vi.fn();
+    render(
+      <BottomSheet open onClose={onClose} title="Price">
+        <Harness />
+      </BottomSheet>,
+    );
+    await userEvent.click(trigger());
+    await userEvent.keyboard('{Escape}');
+    expect(trigger()).toHaveAttribute('aria-expanded', 'false');
+    expect(onClose).not.toHaveBeenCalled();
+    await userEvent.keyboard('{Escape}');
+    expect(onClose).toHaveBeenCalledOnce();
   });
 
   it('highlights the option under the pointer', async () => {

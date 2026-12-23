@@ -37,6 +37,8 @@ import { SearchDropdown } from '@inzumer/ui-library';
 
 - WAI-ARIA "editable combobox with list autocomplete": focus stays on the field and the active option
   is announced with `aria-activedescendant`.
+- Tapping the field again closes the list, and so does a tap outside. While there is text typed, a tap
+  on the field only moves the text cursor, so the search can be corrected.
 - Keyboard: arrows and Enter to open and pick, Escape to close only the list (not the sheet around
   it). Leaving without picking keeps the previous option.
 - The text cursor only shows while the list is open: after picking, the field keeps the focus and its

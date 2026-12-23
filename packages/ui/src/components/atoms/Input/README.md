@@ -55,6 +55,7 @@ the browser's or the phone's own one. Values are `YYYY-MM-DD` and `onChange` get
   the panel keeps its size while the calendar downloads.
 - It keeps a native date input inside: with a mouse the date can still be typed, and forms,
   autofill and validation work as usual. On touch screens the whole field opens the calendar.
+- Tapping the field or its button again closes the calendar, and so does a tap outside.
 - Keyboard: Space, F4 or Alt+Down open it from the field. Arrows move by day, Home/End by week and
   Page Up/Down by month; Enter picks and Escape closes without closing the sheet or modal around it.
 - The title switches to the years, then the months, then the days.
