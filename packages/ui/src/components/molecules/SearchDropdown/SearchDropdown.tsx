@@ -24,7 +24,6 @@ import {
 import {
   searchDropdownEmptyStyles,
   searchDropdownFieldStyles,
-  searchDropdownOptionStyles,
   searchDropdownPanelStyles,
 } from './SearchDropdown.styles';
 
@@ -222,13 +221,10 @@ export const SearchDropdown = forwardRef<HTMLInputElement, SearchDropdownProps>(
                   aria-selected={option === selected}
                   onPointerMove={() => setActiveIndex(index)}
                   onClick={() => choose(option)}
-                  className={cn(
-                    dropdownOptionStyles({
-                      active: index === activeIndex,
-                      selected: option === selected,
-                    }),
-                    searchDropdownOptionStyles,
-                  )}
+                  className={dropdownOptionStyles({
+                    active: index === activeIndex,
+                    selected: option === selected,
+                  })}
                 >
                   <RichText as="span" variant="s3" className="text-inherit">
                     {option.label}

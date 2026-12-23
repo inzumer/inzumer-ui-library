@@ -54,6 +54,12 @@ describe('Dropdown', () => {
     expect(trigger()).toHaveAttribute('aria-expanded', 'false');
   });
 
+  it('opens from its label too', async () => {
+    render(<Harness />);
+    await userEvent.setup().click(screen.getByText('Currency'));
+    expect(trigger()).toHaveAttribute('aria-expanded', 'true');
+  });
+
   it('works with the keyboard like a native select', async () => {
     const onChange = vi.fn();
     const user = userEvent.setup();

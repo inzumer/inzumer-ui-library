@@ -3,7 +3,7 @@ import { dropdownPanelStyles } from '@components/molecules/Dropdown/Dropdown.sty
 import { focusRingStyles } from '@styles/focus';
 
 export const calendarInputControlStyles = [
-  'appearance-none pr-10 text-left tabular-nums',
+  'appearance-none pr-11 text-left tabular-nums',
   '[&::-webkit-calendar-picker-indicator]:hidden',
   '[&::-webkit-date-and-time-value]:text-left',
 ].join(' ');
@@ -19,7 +19,8 @@ export const calendarInputTriggerStyles = ({
   disabled?: boolean | undefined;
 }): string =>
   cn(
-    'absolute inset-y-0 right-0 flex w-10 items-center justify-end pr-3 text-(--text-secondary)',
+    'absolute inset-y-0 right-0 flex w-11 items-center justify-end pr-3 text-(--text-secondary)',
+    'after:absolute after:inset-x-0 after:-inset-y-0.5',
     'pointer-coarse:w-full',
     focusRingStyles,
     shapeStyles(rounded),

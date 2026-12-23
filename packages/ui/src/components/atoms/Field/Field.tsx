@@ -1,7 +1,13 @@
 import { RichText } from '@components';
 import { cn } from '@utils';
 import type { ReactNode } from 'react';
-import { fieldErrorStyles, fieldHintStyles, fieldLabelStyles, fieldStyles } from './Field.styles';
+import {
+  fieldErrorStyles,
+  fieldHintStyles,
+  fieldLabelAreaStyles,
+  fieldLabelStyles,
+  fieldStyles,
+} from './Field.styles';
 
 export interface FieldProps {
   id: string;
@@ -36,23 +42,13 @@ export const Field = ({
   children,
 }: FieldProps) => (
   <div className={cn(fieldStyles, className)}>
-    {label &&
-      (labelId ? (
-        <RichText
-          as="span"
-          id={labelId}
-          variant="p3"
-          className={cn(fieldLabelStyles, labelClassName)}
-        >
+    {label && (
+      <label htmlFor={id} id={labelId} className={fieldLabelAreaStyles}>
+        <RichText as="span" variant="p3" className={cn(fieldLabelStyles, labelClassName)}>
           {label}
         </RichText>
-      ) : (
-        <label htmlFor={id} className="flex">
-          <RichText as="span" variant="p3" className={cn(fieldLabelStyles, labelClassName)}>
-            {label}
-          </RichText>
-        </label>
-      ))}
+      </label>
+    )}
     {children}
     {error ? (
       <RichText
