@@ -41,5 +41,5 @@ export const fieldLabelInsets = {
   md: 'px-3',
   lg: 'px-4',
 } as const;
-export const fieldErrorStyles = 'text-xs text-(--border-error)';
+export const fieldErrorStyles = 'text-sm text-(--border-error)';
 export const fieldHintStyles = 'text-xs text-(--text-secondary)';
