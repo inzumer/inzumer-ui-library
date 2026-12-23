@@ -47,7 +47,7 @@ export const Field = ({
           {label}
         </RichText>
       ) : (
-        <label htmlFor={id}>
+        <label htmlFor={id} className="flex">
           <RichText as="span" variant="p3" className={cn(fieldLabelStyles, labelClassName)}>
             {label}
           </RichText>
