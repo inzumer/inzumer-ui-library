@@ -1,7 +1,10 @@
+import { cn } from '@utils';
 import { cva } from 'class-variance-authority';
 import { focusRingStyles } from '@styles/focus';
 
 export const carouselStyles = 'relative flex flex-col gap-3';
+
+export const carouselViewportStyles = 'relative';
 
 export const carouselTrackStyles = [
   'flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-1 px-1 pb-2',
@@ -53,5 +56,24 @@ export const carouselCounterStyles =
 export const carouselCounterCurrentStyles = 'text-(--text-primary)';
 
 export const carouselButtonStyles = 'rounded-full shadow-md disabled:shadow-none';
+
+const SIDES = {
+  start: 'start-0',
+  end: 'end-0',
+};
+
+export interface CarouselSideButtonStyleProps {
+  side: keyof typeof SIDES;
+  hidden: boolean;
+}
+
+/** A chevron over one side of the track; it leaves the page while nothing is hidden on that side. */
+export const carouselSideButtonStyles = ({ side, hidden }: CarouselSideButtonStyleProps): string =>
+  cn(
+    'absolute top-1/2 z-10 h-11 w-11 -translate-y-1/2 rounded-full shadow-md',
+    'bg-(--surface-secondary) text-(--text-link)',
+    SIDES[side],
+    hidden && 'invisible',
+  );
 
 export const carouselChevronStyles = 'h-5 w-5';
