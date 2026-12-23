@@ -20,6 +20,7 @@ import {
   carouselIndicatorsStyles,
   carouselIndicatorStyles,
   carouselSideButtonStyles,
+  carouselSideChevronStyles,
   carouselSlideStyles,
   carouselSlideWidthStyles,
   carouselSlotStyles,
@@ -166,7 +167,7 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(
       >
         <Icon
           name={direction < 0 ? 'chevron-left' : 'chevron-right'}
-          className={carouselChevronStyles}
+          className={carouselSideChevronStyles}
         />
       </Button>
     );
