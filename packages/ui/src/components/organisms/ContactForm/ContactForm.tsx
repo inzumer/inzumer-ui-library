@@ -1,4 +1,4 @@
-import { Button, Dropdown, Input, RichText, Textarea } from '@components';
+import { Button, Dropdown, formFieldsStyles, Input, RichText, Textarea } from '@components';
 import { cn, idAttributes } from '@utils';
 import { useId, useRef, useState, type FormEvent } from 'react';
 
@@ -112,7 +112,7 @@ export const ContactForm = ({
     <form
       aria-labelledby={`${id}-title`}
       onSubmit={onSubmit}
-      className={cn('flex flex-col gap-4', className)}
+      className={cn(formFieldsStyles, className)}
     >
       <RichText as={titleAs} id={`${id}-title`} variant="s1" className="font-semibold">
         {labels.title}

@@ -14,6 +14,22 @@ import { Field, fieldAria } from '@inzumer/ui-library';
 </Field>;
 ```
 
+## Space between fields
+
+`formFieldsStyles` stacks the fields of a form with the same space everywhere (20px). Put it on the
+element that holds them, instead of writing a gap in each form:
+
+```tsx
+import { Dropdown, formFieldsStyles, Input } from '@inzumer/ui-library';
+
+<form className={formFieldsStyles}>
+  <Dropdown label="Relative" options={relatives} value={relative} onChange={setRelative} />
+  <Input label="Name" />
+</form>;
+```
+
+For fields side by side, add the grid and keep the space: `cn(formFieldsStyles, 'grid grid-cols-2')`.
+
 ## Props
 
 - `id` — the control's id; the hint and the error get `<id>-hint` and `<id>-error`

@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, within } from '@storybook/test';
+import { Input } from '@components/atoms/Input';
 import { inputStyles } from '@components/atoms/Input/Input.styles';
 import { Field, fieldAria } from './Field';
+import { formFieldsStyles } from './Field.styles';
 import readme from './README.md?raw';
 
 const meta = {
@@ -46,4 +48,15 @@ export const WithError: Story = {
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getByRole('alert')).toHaveTextContent('already taken');
   },
+};
+
+export const InAForm: Story = {
+  args: WithHint.args,
+  render: () => (
+    <form className={formFieldsStyles}>
+      <Input label="First name" />
+      <Input label="Last name" />
+      <Input type="calendar" label="Birth date" />
+    </form>
+  ),
 };

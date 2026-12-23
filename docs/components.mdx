@@ -45,7 +45,8 @@ per-component prop tables.
   the other getting in the way. Exported style names are short and end in `Styles` (`buttonStyles`,
   `inputStyles`, `modalPanelStyles`, ...) rather than the older `xVariants` naming. These are internal
   implementation details — the component file imports what it needs from its styles file but doesn't
-  re-export it, so `buttonStyles` etc. aren't part of the package's public API.
+  re-export it. The exceptions are the ones an app puts on its own element: `buttonStyles` on a link
+  and `formFieldsStyles` on a form.
 - **Styles are one flat `cn(...)` call.** Take `Button` as the example: shared classes first, then a
   lookup by `variant` and `size`, then one line per state, and `className` last so it always wins.
   States come from props (`disabled`, `loading`, `rounded`), not from stacked `disabled:` or
