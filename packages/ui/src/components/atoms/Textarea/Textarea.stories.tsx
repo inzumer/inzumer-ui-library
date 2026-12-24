@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, within } from '@storybook/test';
+import { formFieldsStyles } from '@components/atoms/Field';
+import { Input } from '@components/atoms/Input';
 import readme from './README.md?raw';
 import { Textarea } from './Textarea';
 
@@ -16,6 +18,11 @@ const meta = {
   },
   argTypes: {
     rounded: { control: 'boolean' },
+    showCount: { control: 'boolean' },
+    maxLength: { control: 'number' },
+    rows: { control: 'number' },
+    inputSize: { control: 'select', options: ['sm', 'md', 'lg'] },
+    resize: { control: 'select', options: ['vertical', 'none'] },
   },
 } satisfies Meta<typeof Textarea>;
 
@@ -36,6 +43,21 @@ export const WithError: Story = {
   args: { label: 'Prices', error: 'Add at least two prices.', rows: 5 },
 };
 
-export const Rounded: Story = {
-  args: { label: 'Description', rows: 5, rounded: true },
+export const WithLimit: Story = {
+  args: { label: 'Note', hint: 'Anything worth remembering.', maxLength: 40 },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.type(canvas.getByRole('textbox', { name: 'Note' }), 'Take it with food');
+    await expect(canvas.getByText('17/40')).toBeVisible();
+  },
+};
+
+export const InARoundedForm: Story = {
+  args: { label: 'Description', maxLength: 500, rounded: true },
+  render: (args) => (
+    <form className={formFieldsStyles}>
+      <Input rounded label="Name" />
+      <Textarea {...args} />
+    </form>
+  ),
 };
