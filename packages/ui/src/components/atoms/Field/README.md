@@ -41,4 +41,6 @@ pass the 44px of WCAG AAA (2.5.5) without a taller field.
 - `label`, `hint`, `error` — the error replaces the hint and is announced (`role="alert"`)
 - `labelId` — id of the `<label>`, for controls named with `aria-labelledby` (a combobox button,
   for example)
-- `fieldAria(id, { hint, error })` — the `aria-describedby` / `aria-invalid` for the control
+- `counter` — `{ text, announced }`, shown at the end of the line under the control (`Textarea` uses it
+  for its characters); its id is `<id>-counter` and `announced` makes screen readers read each change
+- `fieldAria(id, { hint, error, counter })` — the `aria-describedby` / `aria-invalid` for the control

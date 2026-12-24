@@ -44,3 +44,5 @@ export const fieldLabelInsets = {
 } as const;
 export const fieldErrorStyles = 'text-sm text-(--border-error)';
 export const fieldHintStyles = 'text-xs text-(--text-secondary)';
+export const fieldMessageRowStyles = 'flex items-start justify-between gap-3';
+export const fieldCounterStyles = 'ms-auto shrink-0 text-xs tabular-nums text-(--text-secondary)';

@@ -1,27 +1,39 @@
-import { cva } from 'class-variance-authority';
+import { cn } from '@utils';
 import { fieldControlBase, fieldControlVariants } from '@components/atoms/Field/Field.styles';
 
-export const textareaStyles = cva(
-  [...fieldControlBase, 'min-h-24 max-h-80 px-3 py-2', 'placeholder:text-(--input-placeholder)'],
-  {
-    variants: {
-      state: fieldControlVariants.variants.state,
-      rounded: fieldControlVariants.variants.rounded,
-      inputSize: {
-        sm: 'text-xs',
-        md: 'text-sm',
-        lg: 'text-base',
-      },
-      resize: {
-        vertical: 'resize-y',
-        none: 'resize-none',
-      },
-    },
-    defaultVariants: {
-      state: 'default',
-      inputSize: 'md',
-      rounded: false,
-      resize: 'vertical',
-    },
-  },
-);
+const STATES = fieldControlVariants.variants.state;
+
+const SIZES = {
+  sm: 'min-h-8 text-xs',
+  md: 'min-h-10 text-sm',
+  lg: 'min-h-12 text-base',
+};
+
+const RESIZES = {
+  vertical: 'resize-y',
+  none: 'resize-none',
+};
+
+export interface TextareaStyleProps {
+  state?: keyof typeof STATES | null | undefined;
+  inputSize?: keyof typeof SIZES | null | undefined;
+  resize?: keyof typeof RESIZES | null | undefined;
+  className?: string | undefined;
+}
+
+/** Builds the classes of a textarea from its props; `className` goes last so it always wins. */
+export const textareaStyles = ({
+  state,
+  inputSize,
+  resize,
+  className,
+}: TextareaStyleProps = {}): string =>
+  cn(
+    fieldControlBase,
+    'max-h-80 px-3 py-2',
+    'placeholder:text-(--input-placeholder)',
+    STATES[state ?? 'default'],
+    SIZES[inputSize ?? 'md'],
+    RESIZES[resize ?? 'vertical'],
+    className,
+  );
