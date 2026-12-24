@@ -21,8 +21,10 @@ import {
   isInRange,
   isIsoDate,
   isSameMonth,
+  joinsDay,
   monthsOfYear,
   navigableRange,
+  paintOfDay,
   periodsOfMonth,
   todayIso,
   weeksOfMonth,
@@ -46,12 +48,15 @@ import {
   calendarMonthsStyles,
   calendarNavHiddenStyles,
   calendarNavStyles,
+  calendarPeriodDotStyles,
   calendarPeriodStyles,
   calendarTitleStyles,
   calendarTitleTextStyles,
+  calendarTodayDotStyles,
   calendarWeekdayStyles,
   calendarWeekdayTextStyles,
   calendarYearsStyles,
+  type CalendarPeriodVariant,
 } from './Calendar.styles';
 
 export interface CalendarLabels {
@@ -76,12 +81,16 @@ const PERIOD_TONES = {
 
 export type CalendarPeriodTone = keyof typeof PERIOD_TONES;
 
+export type { CalendarPeriodVariant };
+
 export interface CalendarPeriod {
   from: string;
   to: string;
   label: string;
   tone?: CalendarPeriodTone | undefined;
   color?: string | undefined;
+  textColor?: string | undefined;
+  variant?: CalendarPeriodVariant | undefined;
 }
 
 export type CalendarProps = Omit<HTMLAttributes<HTMLDivElement>, 'onSelect' | 'children'> & {
@@ -118,14 +127,19 @@ const FOCUSED_CELL = '[data-calendar-cell][tabindex="0"]';
 const periodColor = ({ color, tone = 'info' }: CalendarPeriod) =>
   ({ '--calendar-period': color ?? PERIOD_TONES[tone] }) as CSSProperties;
 
+const periodTextColor = ({ textColor = 'var(--text-primary)' }: CalendarPeriod) =>
+  ({ '--calendar-period-text': textColor }) as CSSProperties;
+
 /** Look of a cell: the picked one wins over today, and today over the days of other months. */
 const cellTone = ({
   selected,
   current,
+  today = false,
   outside = false,
 }: {
   selected: boolean;
-  current: boolean;
+  current?: boolean;
+  today?: boolean;
   outside?: boolean;
 }) => {
   if (selected) {
@@ -134,6 +148,10 @@ const cellTone = ({
 
   if (current) {
     return 'current';
+  }
+
+  if (today) {
+    return 'today';
   }
 
   return outside ? 'outside' : 'default';
@@ -184,6 +202,9 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
     const [focused, setFocused] = useState(() => clampDate(value || today, limits));
     const [shownValue, setShownValue] = useState(value);
     const monthPeriods = periodsOfMonth(focused, periods);
+    const listedPeriods = [...monthPeriods].sort((left, right) =>
+      left.from.localeCompare(right.from),
+    );
 
     if (value !== shownValue) {
       setShownValue(value);
@@ -309,7 +330,8 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
     const dayCell = (date: string) => {
       const inMonth = isSameMonth(date, focused);
       const dayPeriods = monthPeriods.filter(({ from, to }) => from <= date && date <= to);
-      const painted = inMonth ? dayPeriods.at(-1) : undefined;
+      const { band, dot } = paintOfDay(date, inMonth ? monthPeriods : []);
+      const painted = dot ?? band;
       const disabled = !isInRange(date, range);
 
       return (
@@ -319,16 +341,25 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
           aria-selected={date === value}
           className={calendarDayCellStyles}
         >
-          {painted && (
+          {band && (
             <span
               aria-hidden
               data-calendar-period=""
               className={calendarPeriodStyles({
-                starts: date === painted.from,
-                ends: date === painted.to,
+                variant: band.variant ?? 'soft',
+                joinsPrevious: joinsDay(date, -1, monthPeriods, weekStartsOn),
+                joinsNext: joinsDay(date, 1, monthPeriods, weekStartsOn),
                 rounded,
               })}
-              style={periodColor(painted)}
+              style={periodColor(band)}
+            />
+          )}
+          {dot && (
+            <span
+              aria-hidden
+              data-calendar-dot=""
+              className={calendarPeriodDotStyles(rounded)}
+              style={periodColor(dot)}
             />
           )}
           <button
@@ -343,19 +374,21 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
               kind: 'day',
               tone: cellTone({
                 selected: date === value,
-                current: date === today,
+                today: date === today,
                 outside: !inMonth,
               }),
               rounded,
               disabled,
               marked: Boolean(painted),
             })}
+            style={painted && periodTextColor(painted)}
             onClick={() => {
               shouldFocus.current = !inMonth;
               pick(date);
             }}
           >
             {Number(date.slice(8))}
+            {date === today && <span aria-hidden className={calendarTodayDotStyles} />}
           </button>
         </td>
       );
@@ -444,14 +477,14 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 
         {view === 'days' && monthPeriods.length > 0 && (
           <ul className={calendarLegendStyles}>
-            {monthPeriods.map((period) => (
+            {listedPeriods.map((period) => (
               <li
                 key={`${period.from}-${period.to}-${period.label}`}
                 className={calendarLegendItemStyles}
               >
                 <span
                   aria-hidden
-                  className={calendarLegendSwatchStyles}
+                  className={calendarLegendSwatchStyles(period.variant ?? 'soft')}
                   style={periodColor(period)}
                 />
                 <RichText as="span" variant="p3" className={calendarLegendLabelStyles}>

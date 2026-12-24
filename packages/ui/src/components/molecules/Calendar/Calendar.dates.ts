@@ -102,6 +102,40 @@ export const periodsOfMonth = <Period extends { from: string; to: string }>(
       from <= to && from.slice(0, 7) <= iso.slice(0, 7) && to.slice(0, 7) >= iso.slice(0, 7),
   );
 
+type PaintedPeriod = { from: string; to: string; variant?: string | undefined };
+
+const isDot = ({ variant }: PaintedPeriod) => variant === 'dot';
+
+const periodsOfDay = <Period extends PaintedPeriod>(iso: string, periods: readonly Period[]) =>
+  periods.filter(({ from, to }) => from <= iso && iso <= to);
+
+/** The strip of a day and the dot over it: the last period of the list wins, and a dot keeps the strip below. */
+export const paintOfDay = <Period extends PaintedPeriod>(
+  iso: string,
+  periods: readonly Period[],
+) => {
+  const dayPeriods = periodsOfDay(iso, periods);
+  const last = dayPeriods.at(-1);
+  const band = dayPeriods.filter((period) => !isDot(period)).at(-1);
+
+  return { band, dot: last && isDot(last) ? last : undefined };
+};
+
+/** Whether the strip of a day continues on a day next to it, in the same week and month. */
+export const joinsDay = <Period extends PaintedPeriod>(
+  iso: string,
+  step: 1 | -1,
+  periods: readonly Period[],
+  weekStartsOn: number,
+) => {
+  const next = addDays(iso, step);
+  const sameRow =
+    isSameMonth(iso, next) && startOfWeek(iso, weekStartsOn) === startOfWeek(next, weekStartsOn);
+  const { band } = paintOfDay(iso, periods);
+
+  return sameRow && band !== undefined && paintOfDay(next, periods).band === band;
+};
+
 /** Every year of the range, on the closest day to the given date. */
 export const yearsOfRange = (iso: string, { min, max }: { min: string; max: string }) =>
   Array.from({ length: Math.max(0, yearOf(max) - yearOf(min) + 1) }, (_, index) =>
@@ -155,13 +189,28 @@ export const calendarFormats = (locale: string) => {
     return (iso: string) => format.format(toDate(iso));
   };
 
-  const dates = (from: string, to: string) =>
-    new Intl.DateTimeFormat(locale, {
-      day: 'numeric',
-      month: 'short',
-      timeZone: 'UTC',
-      ...(yearOf(from) !== yearOf(to) && { year: 'numeric' }),
-    }).formatRange(toDate(from), toDate(to));
+  const dayAndMonth = formatter({ day: 'numeric', month: 'short' });
+  const fullDate = new Intl.DateTimeFormat(locale, {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+  const shortDate = new Intl.DateTimeFormat(locale, {
+    day: 'numeric',
+    month: 'short',
+    timeZone: 'UTC',
+  });
+
+  const dates = (from: string, to: string) => {
+    if (addYears(from, 1) <= to) {
+      return fullDate.formatRange(toDate(from), toDate(to));
+    }
+
+    return yearOf(from) === yearOf(to)
+      ? shortDate.formatRange(toDate(from), toDate(to))
+      : `${dayAndMonth(from)} – ${dayAndMonth(to)}`;
+  };
 
   return {
     dates,

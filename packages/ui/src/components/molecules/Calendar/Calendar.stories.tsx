@@ -81,6 +81,49 @@ export const Periods: Story = {
   render: (args) => <CalendarDemo {...args} />,
 };
 
+export const PeriodVariants: Story = {
+  args: {
+    'aria-label': 'Calendario',
+    locale: 'es',
+    labels: SPANISH_LABELS,
+    value: '2026-12-15',
+    periods: [
+      {
+        from: '2026-12-31',
+        to: '2027-01-04',
+        label: 'Período estimado',
+        color: '#c8372d',
+        variant: 'dashed',
+      },
+      {
+        from: '2026-12-12',
+        to: '2026-12-18',
+        label: 'Días fértiles estimados',
+        color: '#8fe3d3',
+        textColor: '#1e1b39',
+        variant: 'solid',
+      },
+      {
+        from: '2026-12-17',
+        to: '2026-12-17',
+        label: 'Ovulación estimada',
+        color: '#0b5c55',
+        textColor: '#ffffff',
+        variant: 'dot',
+      },
+      {
+        from: '2026-12-03',
+        to: '2026-12-07',
+        label: 'Período',
+        color: '#ff8a7d',
+        textColor: '#1e1b39',
+        variant: 'solid',
+      },
+    ],
+  },
+  render: (args) => <CalendarDemo {...args} />,
+};
+
 export const PregnancyStages: Story = {
   args: {
     'aria-label': 'Calendario',
