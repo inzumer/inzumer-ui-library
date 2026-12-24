@@ -1,5 +1,11 @@
 # @inzumer/ui-library
 
+## 6.16.1
+
+### Patch Changes
+
+- 9856d9d: `ListItem`: the icon circle starts at the height of the title instead of above it
+
 ## 6.16.0
 
 ### Minor Changes
