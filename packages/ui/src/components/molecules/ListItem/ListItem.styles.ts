@@ -9,7 +9,9 @@ export const listItemInteractiveStyles = [
   focusRingStyles,
 ].join(' ');
 
-export const listItemLeadingStyles = [
+export const listItemLeadingStyles = 'flex shrink-0';
+
+export const listItemIconStyles = [
   'inline-flex size-10 shrink-0 items-center justify-center rounded-full',
   'bg-[rgb(var(--color-primary-100))] text-[rgb(var(--color-primary-700))]',
   'dark:bg-[rgb(var(--color-primary-900))] dark:text-[rgb(var(--color-primary-100))]',
@@ -21,4 +23,4 @@ export const listItemTitleStyles = 'font-medium';
 
 export const listItemSubtitleStyles = 'text-(--text-secondary)';
 
-export const listItemTrailingStyles = 'flex shrink-0 items-center text-(--text-secondary)';
+export const listItemTrailingStyles = 'flex h-6 shrink-0 items-center text-(--text-secondary)';

@@ -55,13 +55,13 @@ describe('ListItem', () => {
     expect(screen.getByText('Admin')).toBeInTheDocument();
   });
 
-  it('should line up the icon and the chevron with the title', () => {
+  it('should start the icon at the title and keep the chevron on its first line', () => {
     render(<ListItem title="Security" subtitle="Passkeys" icon="lock" href="/user/security" />);
     const link = screen.getByRole('link', { name: /Security/ });
 
     expect(link).toHaveClass('items-start');
-    expect(screen.getByText('Security').parentElement).toHaveClass('pt-2');
-    expect(link.lastElementChild).toHaveClass('h-10', 'items-center');
+    expect(link.firstElementChild).toHaveClass('mt-1.5');
+    expect(link.lastElementChild).toHaveClass('h-6', 'items-center');
   });
 
   it('should line up the chevron with the title when there is no icon', () => {
@@ -69,13 +69,14 @@ describe('ListItem', () => {
     const link = screen.getByRole('link', { name: /Allergies/ });
 
     expect(link).toHaveClass('items-start');
-    expect(screen.getByText('Allergies').parentElement).not.toHaveClass('pt-2');
     expect(link.lastElementChild).toHaveClass('h-6', 'items-center');
   });
 
   it('should center a row that only has a title', () => {
-    render(<ListItem title="Allergies" href="/history/allergies" />);
+    render(<ListItem title="Allergies" icon="allergies" href="/history/allergies" />);
+    const link = screen.getByRole('link', { name: 'Allergies' });
 
-    expect(screen.getByRole('link', { name: 'Allergies' })).toHaveClass('items-center');
+    expect(link).toHaveClass('items-center');
+    expect(link.firstElementChild).not.toHaveClass('mt-1.5');
   });
 });
