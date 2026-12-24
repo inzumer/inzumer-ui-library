@@ -243,6 +243,22 @@ describe('Carousel', () => {
     expect(track.scrollBy).toHaveBeenCalledWith({ left: -270, behavior: 'smooth' });
   });
 
+  it('fades only the sides that hide more cards, and nothing without side buttons', () => {
+    const { unmount } = setup({ buttonsPosition: 'sides' });
+    const track = layout(0);
+    expect(track).toHaveClass('mask-r-to-100%', 'has-focus-visible:mask-none');
+    expect(track).not.toHaveClass('mask-l-to-100%');
+    layout(300);
+    expect(track).toHaveClass('mask-r-to-100%', 'mask-l-to-100%');
+    layout(600);
+    expect(track).toHaveClass('mask-l-to-100%');
+    expect(track).not.toHaveClass('mask-r-to-100%');
+    unmount();
+
+    setup();
+    expect(layout(300).className).not.toContain('mask-');
+  });
+
   it('keeps the indicators below when the buttons go on the sides', () => {
     setup({ buttonsPosition: 'sides' });
     layout(0);

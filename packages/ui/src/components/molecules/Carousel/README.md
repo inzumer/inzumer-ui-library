@@ -58,6 +58,8 @@ import { Carousel, Showcase } from '@inzumer/ui-library';
   `--border-strong`; focus rings use `--border-focus`.
 - The buttons scroll one page (90% of the visible width) and are disabled at the edges; each
   indicator has a 24px hit area.
+- With `buttonsPosition="sides"` the cards fade out over 64px on each side that hides more of them. The fade goes away
+  while the keyboard is on the cards, so the focus ring is always whole.
 - With `buttonsPosition="sides"` the buttons are 44px, with a 32px chevron. They sit halfway up the cards;
   `--carousel-buttons-top` moves them, for example to line up with a picture above a label.
   If the focused one gets hidden at the edge,

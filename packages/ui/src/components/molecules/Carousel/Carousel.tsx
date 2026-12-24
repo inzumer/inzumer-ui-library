@@ -17,6 +17,7 @@ import {
   carouselCounterCurrentStyles,
   carouselCounterStyles,
   carouselDotStyles,
+  carouselFadeStyles,
   carouselIndicatorsStyles,
   carouselIndicatorStyles,
   carouselSideButtonStyles,
@@ -215,7 +216,13 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(
           {showSides && sideButton(-1)}
           <div
             ref={trackRef}
-            className={carouselTrackStyles}
+            className={cn(
+              carouselTrackStyles,
+              carouselFadeStyles({
+                start: showSides && !edges.start,
+                end: showSides && !edges.end,
+              }),
+            )}
             data-carousel-track=""
             tabIndex={trackTabIndex}
             onScroll={update}
