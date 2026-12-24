@@ -1,7 +1,7 @@
 import { focusRingStyles } from '@styles/focus';
 
 export const listItemStyles = [
-  'flex w-full min-h-16 items-center gap-3 rounded-lg bg-(--surface-secondary) px-4 py-3 text-left',
+  'flex w-full min-h-16 gap-3 rounded-lg bg-(--surface-secondary) px-4 py-3 text-left',
 ].join(' ');
 
 export const listItemInteractiveStyles = [
@@ -21,4 +21,4 @@ export const listItemTitleStyles = 'font-medium';
 
 export const listItemSubtitleStyles = 'text-(--text-secondary)';
 
-export const listItemTrailingStyles = 'shrink-0 text-(--text-secondary)';
+export const listItemTrailingStyles = 'flex shrink-0 items-center text-(--text-secondary)';

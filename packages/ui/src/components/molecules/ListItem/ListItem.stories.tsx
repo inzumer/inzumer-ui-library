@@ -23,6 +23,15 @@ export const Link: Story = {
   },
 };
 
+export const LongText: Story = {
+  args: {
+    title: 'Lock screen widget with the data an emergency team needs',
+    subtitle: 'Blood type, allergies, current medication, conditions and emergency contacts',
+    icon: 'scan-qr',
+    href: '#lock-screen',
+  },
+};
+
 export const Button: Story = {
   args: { title: 'Change profile', icon: 'family', onClick: () => undefined },
 };
