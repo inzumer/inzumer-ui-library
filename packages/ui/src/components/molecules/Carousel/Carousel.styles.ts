@@ -57,6 +57,19 @@ export const carouselCounterCurrentStyles = 'text-(--text-primary)';
 
 export const carouselButtonStyles = 'rounded-full shadow-md disabled:shadow-none';
 
+const FADE_START = 'mask-l-from-[calc(100%-64px)] mask-l-to-100%';
+const FADE_END = 'mask-r-from-[calc(100%-64px)] mask-r-to-100%';
+const NO_FADE_ON_FOCUS = 'focus-visible:mask-none has-focus-visible:mask-none';
+
+export interface CarouselFadeStyleProps {
+  start: boolean;
+  end: boolean;
+}
+
+/** Fades the cards out on each side that hides more of them, except while the keyboard is on them. */
+export const carouselFadeStyles = ({ start, end }: CarouselFadeStyleProps): string =>
+  cn(start && FADE_START, end && FADE_END, (start || end) && NO_FADE_ON_FOCUS);
+
 const SIDES = {
   start: 'start-0',
   end: 'end-0',
