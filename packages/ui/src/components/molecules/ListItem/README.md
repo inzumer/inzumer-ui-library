@@ -26,6 +26,6 @@ import { ListItem } from '@inzumer/ui-library';
 ## Notes
 
 - Rows are at least 64px tall, above the 44px touch target.
-- The icon and the trailing content line up with the first line of the title, not with the middle of
-  the row, however long the title or the subtitle are. A custom `leading` should be 40px tall, like
-  the icon circle.
+- With a subtitle, the icon circle starts at the height of the title, never above it, and the trailing
+  content sits on the first line of the title, however long the texts are.
+- With only a title, the row is centered.
