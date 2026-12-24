@@ -1,5 +1,11 @@
 # @inzumer/ui-library
 
+## 6.13.0
+
+### Minor Changes
+
+- 00efaef: `Carousel`: with `buttonsPosition="sides"` the cards fade out on each side that hides more of them, instead of being cut.
+
 ## 6.12.1
 
 ### Patch Changes
