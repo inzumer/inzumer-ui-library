@@ -100,12 +100,67 @@ describe('Calendar', () => {
     expect(day('2026-12-17')).toHaveAccessibleName('Thursday, December 17, 2026, Trip, Rest');
   });
 
+  it('rounds a strip where a week or the month cuts it', () => {
+    render(
+      <Harness
+        rounded
+        periods={[
+          { from: '2026-12-05', to: '2026-12-08', label: 'Trip' },
+          { from: '2026-12-31', to: '2027-01-02', label: 'Holidays' },
+        ]}
+      />,
+    );
+    expect(strip('2026-12-05')).not.toHaveClass('rounded-r-full');
+    expect(strip('2026-12-06')).toHaveClass('rounded-r-full');
+    expect(strip('2026-12-07')).toHaveClass('rounded-l-full');
+    expect(strip('2026-12-31')).toHaveClass('rounded-l-full', 'rounded-r-full');
+  });
+
+  it('marks a day over its strip, unless a later period covers it', () => {
+    const fertile: CalendarPeriod = { from: '2026-12-15', to: '2026-12-18', label: 'Trip' };
+    const mark: CalendarPeriod = {
+      from: '2026-12-17',
+      to: '2026-12-17',
+      label: 'Show',
+      color: 'navy',
+      textColor: 'white',
+      variant: 'dot',
+    };
+    const dot = () =>
+      day('2026-12-17').parentElement?.querySelector<HTMLElement>('[data-calendar-dot]');
+    const { rerender } = render(<Harness periods={[fertile, mark]} />);
+
+    expect(dot()?.style.getPropertyValue('--calendar-period')).toBe('navy');
+    expect(day('2026-12-17').style.getPropertyValue('--calendar-period-text')).toBe('white');
+    expect(strip('2026-12-16')).not.toHaveClass('rounded-r-md');
+    rerender(<Harness periods={[mark, fertile]} />);
+    expect(dot()).toBeNull();
+  });
+
+  it('draws expected days with a dashed outline', () => {
+    render(
+      <Harness
+        periods={[{ from: '2026-12-15', to: '2026-12-17', label: 'Trip', variant: 'dashed' }]}
+      />,
+    );
+    expect(strip('2026-12-15')).toHaveClass('border-dashed', 'border-l');
+    expect(strip('2026-12-16')).not.toHaveClass('border-l');
+    expect(strip('2026-12-17')).toHaveClass('border-r');
+  });
+
+  it('keeps the color of the period on the picked day', () => {
+    render(<Harness periods={PERIODS} value="2026-12-16" />);
+    expect(strip('2026-12-16')).not.toBeNull();
+    expect(day('2026-12-16')).toHaveClass('border-(--btn-primary-bg)');
+    expect(day('2026-12-16')).not.toHaveClass('bg-(--btn-primary-bg)');
+  });
+
   it('lists the periods of the month with their dates', async () => {
     render(<Harness periods={PERIODS} />);
     const items = () => within(screen.getByRole('list')).getAllByRole('listitem');
     expect(items()).toHaveLength(3);
     expect(items()[0]).toHaveTextContent(/^Trip.*15.*17/);
-    expect(items()[2]).toHaveTextContent(/2026.*2027/);
+    expect(items()[2]).toHaveTextContent(/^Holidays.*30.*2$/);
     expect(strip('2027-01-02')).toBeNull();
 
     await userEvent.click(screen.getByRole('button', { name: 'Next month' }));
