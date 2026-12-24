@@ -1,5 +1,11 @@
 # @inzumer/ui-library
 
+## 6.14.0
+
+### Minor Changes
+
+- 365d71a: `Textarea`: `maxLength` shows a character counter (`showCount={false}` hides it), it is two lines tall by default (`rows` changes it) and `rounded` no longer gives it the pill radius, it only aligns the label with the other rounded fields. `Field`: new `counter`.
+
 ## 6.13.0
 
 ### Minor Changes
