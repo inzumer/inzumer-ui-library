@@ -1,5 +1,11 @@
 # @inzumer/ui-library
 
+## 6.16.0
+
+### Minor Changes
+
+- ecce90b: `ListItem`: the icon and the trailing content line up with the first line of the title instead of the middle of the row
+
 ## 6.15.0
 
 ### Minor Changes
