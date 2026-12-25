@@ -24,14 +24,13 @@ While you work, run only the tests you touched. Run everything once at the end.
 3. **Styles** are one flat `cn(...)`, like `Button`. No `cva`.
 4. **No comments and no JSDoc.** Describe props in the `argTypes` of the story.
 5. **Stories** react to every prop: `render` always uses its `args`.
-6. **Light**: import icons one by one and check `pnpm size` before adding anything.
-7. **No cycles**: inside `src/components`, import another component from its folder
+6. **Light**: check `pnpm size` before adding anything.
+7. **Imports**: inside `src/components`, import another component from its folder
    (`@components/atoms/Button`), never from `@components`.
-8. **One copy of each package**: what the library needs at runtime is a peer dependency.
-9. **Any React project**: no app code, texts from props, colors from CSS variables, sizes from the
+8. **Any React project**: no app code, texts from props, colors from CSS variables, sizes from the
    spacing scale and never loose `rem` values.
-10. **Ids and `data-track`** on every interactive element. See [ids](./docs/ids-and-test-ids.mdx).
-11. **Works in the apps**, which are WebViews. See [WebView](./docs/webview-apps.mdx).
+9. **Ids and `data-track`** on every interactive element. See [ids](./docs/ids-and-test-ids.mdx).
+10. **Works in the apps**, which are WebViews. See [WebView](./docs/webview-apps.mdx).
 
 ```ts
 export const chipStyles = ({ size = 'md', disabled, className }: ChipStyleProps): string =>
@@ -39,6 +38,14 @@ export const chipStyles = ({ size = 'md', disabled, className }: ChipStyleProps)
 ```
 
 Steps for a new component: [components](./docs/components.mdx).
+
+## Avoid
+
+- **Circular dependencies**: a file never imports something that ends up importing it.
+- **Repeated packages**: one version of each package. `pnpm dedupe --check` must pass.
+- **Private copies**: what the project already installs (React, TypeScript, tokens) is a peer dependency. Only what nobody else uses is a normal dependency.
+- **Loading more than you use**: import one by one, never a whole registry or package for one piece.
+- **Own lint or format setup**: import `@inzumer/eslint` and `@inzumer/prettier` as they are. A missing rule goes in their repository.
 
 ## Pull requests
 
