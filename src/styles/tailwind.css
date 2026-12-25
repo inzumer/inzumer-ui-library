@@ -1,0 +1,3 @@
+@import '@inzumer/tokens/css/variables' layer(base);
+
+@source './**/*.js';

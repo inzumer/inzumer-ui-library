@@ -1,78 +1,26 @@
-import { Meta } from '@storybook/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 
 <Meta title="Documentation/Introduction" />
 
 # Inzumer UI Library
 
-`@inzumer/ui-library` is the shared React component library for the Inzumer design system. It provides
-accessible, token-driven components (`Button`, `Input`, `Card`) meant to be installed into other
-repositories instead of copy-pasting UI code between projects.
+React components shared by every Inzumer project.
 
-## Why this exists
+- **Accessible**: WCAG AAA, checked on every story in light and dark.
+- **Adaptable**: colors come from CSS variables, texts from props. No app code inside.
+- **Light**: each component is its own import, with a weight limit in CI.
 
-- **One source of truth for UI.** A button fix or a new input state ships once, from this repo, instead
-  of being duplicated (and drifting) across every project that needs it.
-- **Token-driven, not hardcoded.** Components never hardcode a hex color or a pixel value — they read
-  CSS custom properties (`var(--btn-primary-bg)`, `var(--surface-primary)`, ...) supplied by
-  `@inzumer/tokens`. Rebranding a consumer app means swapping the token values, not editing component
-  code — see [Overriding Styles](/docs/documentation-overriding-styles--docs).
-- **Accessible by default.** Semantic HTML, visible focus states, and keyboard support are
-  non‑negotiable — enforced by `eslint-plugin-jsx-a11y` at lint time and `@storybook/addon-a11y`
-  (axe-core) at render time.
+## Guides
 
-## What lives where
+- [Consuming The Library](/docs/documentation-consuming-the-library--docs): use it in a project.
+- [Theming](/docs/documentation-theming--docs): colors, dark mode and brands.
+- [Components](/docs/documentation-components--docs) and [Hooks](/docs/documentation-hooks--docs): add or change one.
+- [Accessibility](/docs/documentation-accessibility--docs): AAA, keyboard and focus.
+- [Testing And Coverage](/docs/documentation-testing-and-coverage--docs).
+- [Ids and Tracking](/docs/documentation-ids-and-tracking--docs).
+- [WebView Apps](/docs/documentation-webview-apps--docs).
 
-This repo (a **pnpm + Turborepo** workspace) publishes the components; the tokens live in their own repo:
+## Tools
 
-<table>
-  <thead>
-    <tr>
-      <th>Package</th>
-      <th>Published as</th>
-      <th>Contains</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>
-        <code>packages/ui</code>
-      </td>
-      <td>
-        <code>@inzumer/ui-library</code>
-      </td>
-      <td>
-        The components themselves (<code>Button</code>, <code>Input</code>, <code>Card</code>)
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <a href="https://github.com/inzumer/inzumer-tokens">
-          <code>inzumer-tokens</code>
-        </a>
-      </td>
-      <td>
-        <code>@inzumer/tokens</code>
-      </td>
-      <td>Design tokens, theming, CSS variables, Tailwind preset</td>
-    </tr>
-  </tbody>
-</table>
-
-The tokens and the shared tooling live in their own repositories, one per package
-(`inzumer-<name>` → `@inzumer/<name>`): [`inzumer-tokens`](https://github.com/inzumer/inzumer-tokens),
-[`inzumer-eslint`](https://github.com/inzumer/inzumer-eslint),
-[`inzumer-prettier`](https://github.com/inzumer/inzumer-prettier) and
-[`inzumer-tsconfig`](https://github.com/inzumer/inzumer-tsconfig).
-
-## Where to go next
-
-- New to the repo? Start with [Installation](/docs/documentation-installation--docs) and
-  [Tech Stack](/docs/documentation-tech-stack--docs).
-- Building a component? See [Components](/docs/documentation-components--docs) and
-  [Import Aliases](/docs/documentation-import-aliases--docs).
-- Theming or rebranding? See [Design Tokens](/docs/documentation-design-tokens--docs),
-  [Theming](/docs/documentation-theming--docs), and
-  [Overriding Styles](/docs/documentation-overriding-styles--docs).
-- Using this library from another project? See
-  [Consuming The Library](/docs/documentation-consuming-the-library--docs).
-- Curious about the `.claude/agents` setup? See [Claude Agents](/docs/documentation-claude-agents--docs).
+pnpm, TypeScript, tsdown (build, Rust), Tailwind 4, Vitest, Storybook and Changesets. Tokens, lint,
+format and TypeScript rules live in their own `inzumer-*` repositories.

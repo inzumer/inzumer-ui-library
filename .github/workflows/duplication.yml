@@ -12,5 +12,5 @@ jobs:
   duplication:
     uses: inzumer/inzumer-ci/.github/workflows/duplication.yml@v1
     with:
-      paths: packages/ui/src
+      paths: src
       ignore: '**/*.json,**/*.md,**/__tests__/**,**/*.stories.tsx'

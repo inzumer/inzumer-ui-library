@@ -1,0 +1,41 @@
+import { useDelayedUnmount } from '@hooks/useDelayedUnmount';
+import { useDismissableLayer } from '@hooks/useDismissableLayer';
+import { useFocusTrap } from '@hooks/useFocusTrap';
+import { useMergedRef } from '@hooks/useMergedRef';
+import { useScrollLock } from '@hooks/useScrollLock';
+import { useId, useRef, type Ref } from 'react';
+
+export interface DialogLayerOptions<T extends HTMLElement> {
+  open: boolean;
+  onClose: () => void;
+  ref: Ref<T>;
+  exitDurationMs: number;
+  closeOnBackdropClick?: boolean;
+}
+
+export const useDialogLayer = <T extends HTMLElement>({
+  open,
+  onClose,
+  ref,
+  exitDurationMs,
+  closeOnBackdropClick = true,
+}: DialogLayerOptions<T>) => {
+  const panelRef = useRef<T | null>(null);
+  const setPanelRef = useMergedRef(ref, panelRef);
+  const titleId = useId();
+  const { mounted, visible } = useDelayedUnmount(open, exitDurationMs);
+
+  useDismissableLayer(open, onClose, panelRef, closeOnBackdropClick);
+  useFocusTrap(open && mounted, panelRef);
+  useScrollLock(open);
+
+  const dialogProps = (hasTitle: boolean) => ({
+    ref: setPanelRef,
+    role: 'dialog' as const,
+    'aria-modal': true as const,
+    'aria-labelledby': hasTitle ? titleId : undefined,
+    tabIndex: -1,
+  });
+
+  return { mounted, visible, titleId, dialogProps };
+};

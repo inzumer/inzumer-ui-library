@@ -1,69 +1,50 @@
 # CLAUDE.md
 
-Guidance for Claude Code (and any other AI coding agent) working in this repository.
+`@inzumer/ui-library`: React components shared by every Inzumer project. One package, code in `src`.
 
-## Project
+## Commands
 
-`inzumer-ui-library` repository (pnpm workspaces + Turborepo) with one published package: `packages/ui` → `@inzumer/ui-library`. The design tokens (`@inzumer/tokens`, repo `inzumer-tokens`) and the shared configs (`@inzumer/eslint`, `@inzumer/prettier`, `@inzumer/tsconfig`) live in their own `inzumer-*` repositories; change them there, not here. See [README.md](./README.md) and [docs](./docs) for conventions on components, hooks, utils, and imports.
+| Command              | What it does                                       |
+| -------------------- | -------------------------------------------------- |
+| `pnpm storybook`     | Storybook with live controls                       |
+| `pnpm typecheck`     | TypeScript                                         |
+| `pnpm lint`          | ESLint                                             |
+| `pnpm test:coverage` | Unit tests, 90% minimum                            |
+| `pnpm test:a11y`     | Every story in a real browser: AAA, light and dark |
+| `pnpm build`         | `dist` with JS, types and CSS                      |
+| `pnpm size`          | Weight of each export. Fails over the limit        |
 
-Key commands: `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm test:coverage` (90% gate), `pnpm build`, `pnpm build-storybook`.
+While you work, run only the tests you touched. Run everything once at the end.
 
-## Mobile apps (WebView)
+## Rules
 
-The mobile apps open each project's website in a WebView; there is no native component library. Every component must also work inside those apps: safe-area insets on anything pinned to an edge, `overscroll-contain` in overlays, `dvh` for screen heights, gestures with a button alternative, no hover-only actions. Follow [docs/webview-apps.mdx](./docs/webview-apps.mdx) and the `mobile-bridge` agent ([.claude/agents/mobile-bridge-agent.md](./.claude/agents/mobile-bridge-agent.md)).
+1. **Accessibility is WCAG AAA, always.** See [accessibility](./docs/accessibility.mdx).
+2. **Focus goes to what we highlight**: a message, sheet or dialog takes it when it opens and gives
+   it back when it closes. Only someone typing keeps it.
+3. **Styles** are one flat `cn(...)`, like `Button`. No `cva`.
+4. **No comments and no JSDoc.** Describe props in the `argTypes` of the story.
+5. **Stories** react to every prop: `render` always uses its `args`.
+6. **Light**: import icons one by one and check `pnpm size` before adding anything.
+7. **No cycles**: inside `src/components`, import another component from its folder
+   (`@components/atoms/Button`), never from `@components`.
+8. **One copy of each package**: what the library needs at runtime is a peer dependency.
+9. **Any React project**: no app code, texts from props, colors from CSS variables, sizes from the
+   spacing scale and never loose `rem` values.
+10. **Ids and `data-track`** on every interactive element. See [ids](./docs/ids-and-test-ids.mdx).
+11. **Works in the apps**, which are WebViews. See [WebView](./docs/webview-apps.mdx).
 
-## No comments
+```ts
+export const chipStyles = ({ size = 'md', disabled, className }: ChipStyleProps): string =>
+  cn('inline-flex items-center rounded-full', SIZES[size], disabled && DISABLED, className);
+```
 
-Code carries its own meaning through names and types. The only comment allowed is a JSDoc right above a top-level function (components, hooks, utils): never on types, interfaces, props or constants, and never inside a function body. No `eslint-disable`: fix the code, or adjust the rule once in `@inzumer/eslint`; the lint ignores those comments. Tool pragmas stay (`@ts-…`, `@vitest-environment`, `/// <reference>`). `pnpm lint` enforces it with `inzumer/no-comments`.
-
-## Component styles
-
-Styles are one flat `cn(...)` call, with `Button` as the example: shared classes, a lookup by `variant` and `size`, one line per state (`disabled && DISABLED`, `rounded ? 'rounded-full' : 'rounded-md'`) and `className` last so it always wins. States come from props, not from stacked `disabled:` or `aria-busy:` classes. No new `cva(...)`; a component that still uses it moves over when it is next edited. See [docs/components.mdx](./docs/components.mdx).
-
-## Ids and tracking (analytics)
-
-Two separate names per interactive element. **Ids** are for tests: every interactive element a component renders must accept an id, and an id always comes with the same `data-testid` (`idAttributes(id)` from `@utils`; atoms render `data-testid={props.id}` before `{...props}`). **`data-track`** is what Google Tag Manager reads, without event code: `{page}.{section}.{component}.{action}` (`home.hero.button.descarga-android`; `trackName()` builds and validates it, `trackerFor(path, { routes, locales })` takes the page from the current path with the project's route map), fixed strings with no personal data, never derived from the id or generated by the lib. Atoms take `data-track` as an attribute; elements a component renders by itself get an id prop and a tracking prop side by side (`closeId` + `closeTrack`, `buttonIds` + `buttonTracks`, `items[].id` + `items[].track`). Follow [docs/ids-and-test-ids.mdx](./docs/ids-and-test-ids.mdx) and the `tracking` agent ([.claude/agents/tracking-agent.md](./.claude/agents/tracking-agent.md)).
-
-## Commit messages & PR titles
-
-This repo strictly follows [Conventional Commits v1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) for every commit message and pull request title generated or suggested here.
-
-Format: `<type>[optional scope]: <description>`
-
-Allowed types:
-
-| Type       | Use for                                  |
-| ---------- | ---------------------------------------- |
-| `feat`     | New functionality (semver minor)         |
-| `fix`      | Bug fix (semver patch)                   |
-| `chore`    | Maintenance, dependencies, routine tasks |
-| `refactor` | Code change with no functional impact    |
-| `docs`     | Documentation only                       |
-| `test`     | Adding or fixing tests                   |
-| `style`    | Formatting/whitespace, no logic change   |
-| `perf`     | Performance improvements                 |
-| `ci`       | CI configuration                         |
-| `build`    | Build system / tooling                   |
-
-Breaking changes: append `!` before the colon (e.g. `feat(api)!: ...`) and/or add a `BREAKING CHANGE:` footer explaining the break.
-
-Scope is optional but encouraged when a change is package- or area-specific, e.g. `feat(ui): ...`, `fix(carousel): ...`, `docs(storybook): ...`.
+Steps for a new component: [components](./docs/components.mdx).
 
 ## Pull requests
 
-Every PR must use [.github/PULL_REQUEST_TEMPLATE.md](./.github/PULL_REQUEST_TEMPLATE.md) filled out in full, not left as the blank scaffold. When a task is executed end-to-end here (component/hook/util creation or maintenance, bug fixes, docs), the resulting PR description is where that work gets reviewed later, so:
-
-- Describe what changed and why, not just what files moved.
-- Check off the template's checklist items only once they're actually true (validation commands run, changeset added if a published package changed, stories/README/docs updated for component or hook changes).
-- Leave a clear trail in "Notas adicionales" for any non-obvious decision — only worth writing if it wouldn't be obvious from reading the diff.
-
-## Releases
-
-Versioning and publishing go through [Changesets](https://github.com/changesets/changesets). Any change to `@inzumer/ui-library` should come with a changeset: run `pnpm changeset` and describe the change. Token changes are released from `inzumer-tokens`; bump `@inzumer/tokens` here afterwards.
-
-`.github/workflows/release.yml` runs on every push to `main`:
-
-- If there are unreleased changesets, it opens/updates a "Version Packages" PR that bumps versions and updates CHANGELOGs (`changeset version`).
-- When that PR is merged (no changesets left pending), the same workflow publishes the bumped packages to npm (`changeset publish`).
-
-Publishing uses npm trusted publishing (OIDC, with provenance): `@inzumer/ui-library` trusts this repo's `release.yml` on npmjs.com, so no `NPM_TOKEN` secret is needed.
+- Branch from `main`, [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) in
+  commits and title, template filled in.
+- Any change to the package needs `pnpm changeset`. Breaking changes are `major`, with a note on how
+  to migrate.
+- Merging to `main` opens the "Version Packages" PR. Merging that one publishes to npm.
+- Tokens change in `inzumer-tokens`; lint, format and TypeScript rules, in their `inzumer-*` repo.

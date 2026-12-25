@@ -1,8 +1,21 @@
 {
   "extends": "@inzumer/tsconfig/react-library",
   "compilerOptions": {
-    "noEmit": true
+    "noEmit": true,
+    "sourceMap": false,
+    "declarationMap": false,
+    "types": ["node", "vite/client"],
+    "paths": {
+      "@/*": ["./src/*"],
+      "@components": ["./src/components/index.ts"],
+      "@components/*": ["./src/components/*"],
+      "@hooks": ["./src/hooks/index.ts"],
+      "@hooks/*": ["./src/hooks/*"],
+      "@utils": ["./src/utils/index.ts"],
+      "@utils/*": ["./src/utils/*"],
+      "@styles/*": ["./src/styles/*"]
+    }
   },
-  "include": [".storybook", "*.config.ts", "*.config.mjs"],
-  "exclude": ["node_modules", "packages", "dist"]
+  "include": ["src", ".storybook", "scripts", "*.config.ts"],
+  "exclude": ["node_modules", "dist", "storybook-static"]
 }

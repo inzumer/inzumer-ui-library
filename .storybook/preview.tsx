@@ -1,13 +1,15 @@
-import type { Decorator, Preview } from '@storybook/react';
+import type { Decorator, Preview } from '@storybook/react-vite';
 import { theme } from './theme';
-import '../packages/ui/src/styles/globals.css';
+import '../src/styles/globals.css';
 import './brand-themes.css';
 
 const withThemeWrapper: Decorator = (Story, context) => {
   if (context.viewMode === 'docs') {
     return <Story />;
   }
+
   const { colorScheme, brandTheme } = context.globals;
+
   return (
     <div
       data-color-scheme={colorScheme}
@@ -53,7 +55,7 @@ const preview: Preview = {
     },
   },
   initialGlobals: {
-    colorScheme: 'light',
+    colorScheme: import.meta.env['STORYBOOK_COLOR_SCHEME'] ?? 'light',
     brandTheme: 'default',
   },
   decorators: [withThemeWrapper],
@@ -61,34 +63,6 @@ const preview: Preview = {
     docs: {
       theme,
       toc: true,
-    },
-    options: {
-      storySort: {
-        order: [
-          'Documentation',
-          [
-            'Introduction',
-            'Installation',
-            'Tech Stack',
-            'Components',
-            'Hooks',
-            'Design Tokens',
-            'Theming',
-            'Overriding Styles',
-            'Import Aliases',
-            'WebView Apps',
-            'Testing And Coverage',
-            'Consuming The Library',
-            'Claude Agents',
-          ],
-          'Atoms',
-          'Molecules',
-          'Organisms',
-          'Templates',
-          'Special',
-          'Icons',
-        ],
-      },
     },
     controls: {
       matchers: {
@@ -98,12 +72,21 @@ const preview: Preview = {
       sort: 'requiredFirst',
     },
     a11y: {
-      config: {
-        rules: [{ id: 'color-contrast', enabled: true }],
+      test: 'error',
+      options: {
+        runOnly: [
+          'wcag2a',
+          'wcag2aa',
+          'wcag2aaa',
+          'wcag21a',
+          'wcag21aa',
+          'wcag22aa',
+          'best-practice',
+        ],
       },
     },
     viewport: {
-      viewports: {
+      options: {
         mobile: { name: 'Mobile', styles: { width: '375px', height: '812px' } },
         mobileLg: { name: 'Mobile LG', styles: { width: '430px', height: '932px' } },
         tablet: { name: 'Tablet', styles: { width: '768px', height: '1024px' } },

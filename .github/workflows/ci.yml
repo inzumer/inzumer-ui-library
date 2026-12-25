@@ -29,6 +29,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: No duplicated versions
+        run: pnpm dedupe --check
+
       - name: Audit (any vulnerability fails)
         run: pnpm audit --audit-level=low
 
@@ -41,8 +44,17 @@ jobs:
       - name: Test (coverage)
         run: pnpm test:coverage
 
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps --only-shell chromium
+
+      - name: Accessibility (AAA, light and dark)
+        run: pnpm test:a11y
+
       - name: Build
         run: pnpm build
+
+      - name: Weight
+        run: pnpm size
 
       - name: Build Storybook
         run: pnpm build-storybook

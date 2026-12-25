@@ -1,0 +1,38 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Documentation/Accessibility" />
+
+# Accessibility
+
+WCAG **AAA**, always. `pnpm test:a11y` opens every story in a browser, in light and dark, runs its
+keyboard steps and fails on any axe violation. The Accessibility panel of each story shows the same.
+
+## Focus goes to what we highlight
+
+| Component                        | On open                             | On close           |
+| -------------------------------- | ----------------------------------- | ------------------ |
+| `Modal`, `BottomSheet`, `Drawer` | The dialog. Tab stays inside        | Back to the opener |
+| `Stories`, `Loader screen`       | The layer. Tab stays inside         | Back to the opener |
+| `Snackbar`                       | The message. Tab reaches its action | Back to the opener |
+| `CookieConsent` banner           | The banner, when it appears         | It is not a dialog |
+| `ContactForm`                    | The first field with an error       | -                  |
+| `Banner`                         | Never: it is part of the page       | -                  |
+
+- The focus goes to the message itself, not to its close button, so it is read whole.
+- A `Snackbar` never interrupts someone who is typing: it is only announced.
+- With several layers open, Escape closes the top one.
+
+For a new message use `useAnnouncementFocus`; for a dialog, `useDialogLayer`.
+
+## Rules
+
+- Contrast 7:1 in texts and 3:1 in borders of fields and focus. The default tokens already comply;
+  check your own colors.
+- Everything works with the keyboard, with a visible focus.
+- An area that scrolls can be reached with Tab: `useScrollableRegion`.
+- Targets of 44 px. A smaller field reaches it with its label.
+- Errors are linked to their field and announced. Color is never the only sign.
+- Animations respect `motion-reduce`.
+- ARIA only when HTML is not enough.
+
+The automatic check does not replace a real screen reader (VoiceOver, TalkBack).
