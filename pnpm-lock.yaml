@@ -246,8 +246,8 @@ importers:
         specifier: ^1.0.0
         version: 1.0.0(prettier@3.10.3)
       '@inzumer/tokens':
-        specifier: ^1.3.0
-        version: 1.3.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^1.4.0
+        version: 1.4.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@inzumer/tsconfig':
         specifier: ^1.0.0
         version: 1.0.0
@@ -656,8 +656,8 @@ packages:
     resolution: {integrity: sha512-MfN3xHV0hPwIn5BNVJWS1S5a7/0ErNymDtdFRIbnN0B0k85nfQQt6FsxbYSpngXyJYgePrwa9iGnS/Om7vtxDA==}
     engines: {node: '>=20'}
 
-  '@inzumer/tokens@1.3.0':
-    resolution: {integrity: sha512-aQDKNwWHFpmBu4BQPgCpRqcp61XJbj8hLCJTn8HBhDBN/GS+G1E8sGmgKpTz+bLIS6Wu2IkiEi2byXrRFfpg7A==}
+  '@inzumer/tokens@1.4.0':
+    resolution: {integrity: sha512-s/STZ3zk4kEkZxssraGtNtBrznxtaQUvTVRgxWMXkIy6/wA/AvHS23Q4biFrnutkGux30fDWFWUNDU1/n3sKfg==}
     engines: {node: '>=20'}
     peerDependencies:
       react: '>=18'
@@ -2778,7 +2778,7 @@ snapshots:
       - prettier-plugin-ember-template-tag
       - supports-color
 
-  '@inzumer/tokens@1.3.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@inzumer/tokens@1.4.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
