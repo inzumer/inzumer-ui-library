@@ -13,9 +13,6 @@ storybook-static/
 # Tests / coverage
 coverage/
 
-# Lint cache
-.eslintcache
-
 # Package publishing
 # Tarballs from `pnpm pack`, used to test the library locally before publishing.
 *.tgz

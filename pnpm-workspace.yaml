@@ -5,3 +5,4 @@ allowBuilds:
   esbuild: false
 minimumReleaseAgeExclude:
   - '@inzumer/tokens@1.3.0'
+  - '@inzumer/eslint@2.0.1'
