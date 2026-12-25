@@ -1,0 +1,18 @@
+@import '@inzumer/tokens/css/reset' layer(base);
+@import '@inzumer/tokens/css/variables' layer(base);
+@import '@inzumer/tokens/css/typography' layer(base);
+@import '@inzumer/tokens/css/scrollbar' layer(base);
+
+@import 'tailwindcss';
+
+@config '../../tailwind.config.ts';
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}

@@ -1,132 +1,66 @@
-import { Meta } from '@storybook/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 
 <Meta title="Documentation/Consuming The Library" />
 
 # Consuming The Library
 
-This page covers using `@inzumer/ui-library` **from another repository**. For working on the
-library itself, see
-[Installation](/docs/documentation-installation--docs).
-
-## Once published to npm
-
 ```bash
-pnpm add @inzumer/ui-library @inzumer/tokens react react-dom class-variance-authority clsx tailwind-merge
+pnpm add @inzumer/ui-library
 ```
 
-```tsx
-// e.g. src/app/layout.tsx in a Next.js app
-import '@inzumer/tokens/css/reset';
-import '@inzumer/tokens/css/variables';
-import '@inzumer/tokens/css/typography';
-```
+React, `@inzumer/tokens`, `clsx` and `tailwind-merge` are peer dependencies: your project downloads
+each one **once**, and the library uses that same copy. npm and pnpm add them on their own; with Yarn,
+add them yourself. React has to be 18 or later.
 
-`css/reset` sets `html { font-size: 62.5% }` (`1rem = 10px` at the browser default) — this matches
-the convention across the Inzumer ecosystem, and every token in
-`@inzumer/tokens` (spacing, radius, font sizes) is scaled to match it. If your app doesn't apply
-this reset, or sets a different root font-size, components will render at the wrong scale (e.g. a
-button sized for `1rem = 16px` renders ~62.5% too small under a `1rem = 10px` root, or vice versa).
-`1rem` still tracks the user's own font-size preference regardless, since it's a percentage of
-their browser/OS default rather than a fixed pixel value.
+## Styles
 
-```ts
-// tailwind.config.ts
-import type { Config } from 'tailwindcss';
-import { DefaultPreset } from '@inzumer/tokens/tailwind';
+Pick the case of your project.
 
-export default {
-  presets: [DefaultPreset],
-  content: ['./src/**/*.{ts,tsx}'],
-} satisfies Config;
-```
-
-The library needs **Tailwind 4**: load that config from your main CSS and let Tailwind scan the
-library's built files, which it skips inside `node_modules` by default:
+**Tailwind 4, with the usual 16 px root.** No extra config:
 
 ```css
 @import 'tailwindcss';
+@import '@inzumer/ui-library/tailwind.css';
+```
+
+**Without Tailwind.** One ready stylesheet, with a 16 px root:
+
+```ts
+import '@inzumer/ui-library/styles.css';
+```
+
+**Inzumer projects, where `1rem` is 10 px.** Reset and preset of the tokens:
+
+```css
+@import '@inzumer/tokens/css/reset' layer(base);
+@import 'tailwindcss';
+@import '@inzumer/ui-library/tailwind.css';
 @config './tailwind.config.ts';
-@source '../node_modules/@inzumer/ui-library/dist';
 ```
+
+```ts
+import { DefaultPreset } from '@inzumer/tokens/tailwind';
+
+export default { presets: [DefaultPreset] };
+```
+
+Do not mix them: the reset without the preset, or the preset without the reset, breaks the sizes.
+
+## Imports
 
 ```tsx
-import { Button, Card, CardContent, CardHeader, CardTitle, Input } from '@inzumer/ui-library';
-
-export function ContactForm() {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Contact us</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <Input label="Email" type="email" placeholder="you@example.com" />
-        <Button variant="primary">Send</Button>
-      </CardContent>
-    </Card>
-  );
-}
+import { Button, Modal } from '@inzumer/ui-library';
+import { Button } from '@inzumer/ui-library/button';
 ```
 
-Subpath imports are also available if you want smaller, more explicit imports, e.g.
-`@inzumer/ui-library/button`, `@inzumer/ui-library/input`, `@inzumer/ui-library/card`,
-`@inzumer/ui-library/icon` — see the `exports` map in `packages/ui/package.json` for the full list
-(one per component, atoms and molecules alike). The shared hooks are published the same way —
-`@inzumer/ui-library/use-media-query`, `@inzumer/ui-library/use-delayed-unmount`, etc. (see
-[Hooks](/docs/documentation-hooks--docs)) — or import them from the package root alongside the
-components:
+Both load only what you use. Hooks work the same: `@inzumer/ui-library/use-media-query`.
 
-```tsx
-import { useMediaQuery } from '@inzumer/ui-library';
-```
+`Icon`, `ListItem`, `TabBar` and `TopBar` take an icon by name, so they load the whole set. For a
+single icon import it alone: `import { CloseIcon } from '@inzumer/ui-library/icons'`.
 
-## Publishing (maintainers)
-
-This repo uses [Changesets](https://github.com/changesets/changesets):
+## Try a change before publishing
 
 ```bash
-pnpm changeset          # describe the change, pick which package(s) bump
-pnpm changeset:version  # applies version bumps + changelogs
-pnpm changeset:publish  # builds every package and runs `npm publish`
+pnpm build && pnpm pack
+pnpm add /path/to/inzumer-ui-library-<version>.tgz
 ```
-
-Requires being logged in to npm with publish rights to the `@inzumer` scope. `changeset publish`
-publishes any workspace package whose version changed and isn't marked private.
-
-## Testing an unpublished version in another repo
-
-Useful while developing a change here that you want to try in another project before
-cutting a release.
-
-**Option A — tarball (closest to a real install, no live-reload):**
-
-```bash
-# in this repo
-pnpm --filter @inzumer/ui-library build
-cd packages/ui && pnpm pack   # produces inzumer-ui-library-<version>.tgz
-
-# in the consumer repo
-pnpm add /absolute/path/to/inzumer-ui-library-<version>.tgz
-```
-
-**Option B — `pnpm link` (live iteration, rebuild to see changes):**
-
-```bash
-# in this repo
-cd packages/ui && pnpm link --global
-
-# in the consumer repo
-pnpm link --global @inzumer/ui-library
-```
-
-With linking, changes require re-running `pnpm build` (or `pnpm dev` for a `tsup --watch` rebuild) in
-this repo — the consumer app doesn't rebuild the library for you.
-
-Either way, do the same for `@inzumer/tokens` if you're also testing token changes — `packages/ui`
-depends on it via `workspace:*` inside this monorepo, but an external consumer needs its own real (or
-linked) copy.
-
-## Version compatibility
-
-`@inzumer/ui-library`'s peer dependencies accept both React 18 and 19
-(`react: ">=18 || ^19"`) — check [Installation](/docs/documentation-installation--docs) for the full
-peer dependency table before upgrading either side.

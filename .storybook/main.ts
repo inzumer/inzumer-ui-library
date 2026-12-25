@@ -1,35 +1,36 @@
-import { resolve } from 'path';
 import type { StorybookConfig } from '@storybook/react-vite';
-import tsconfigPaths from 'vite-tsconfig-paths';
+import tailwindcss from '@tailwindcss/vite';
+import { mergeConfig } from 'vite';
 
 const config: StorybookConfig = {
-  stories: ['../packages/ui/src/**/*.stories.@(ts|tsx)', '../docs/**/*.mdx'],
-  addons: [
-    '@storybook/addon-docs',
-    '@storybook/addon-actions',
-    '@storybook/addon-interactions',
-    '@storybook/addon-a11y',
-    '@storybook/addon-viewport',
-    '@storybook/addon-toolbars',
-  ],
-  docs: {
-    autodocs: 'tag',
-  },
+  stories: ['../src/**/*.stories.tsx', '../docs/**/*.mdx'],
+  addons: ['@storybook/addon-docs', '@storybook/addon-a11y', '@storybook/addon-vitest'],
   staticDirs: ['./public'],
-  framework: {
-    name: '@storybook/react-vite',
-    options: {},
-  },
-  viteFinal: (config) => {
-    const root = process.cwd();
-    config.plugins = config.plugins ?? [];
-    config.plugins.push(
-      tsconfigPaths({
-        projects: [resolve(root, 'packages/ui/tsconfig.json')],
-      }),
-    );
-    return config;
-  },
+  framework: '@storybook/react-vite',
+  storySorts: [
+    {
+      order: [
+        'Documentation',
+        [
+          'Introduction',
+          'Consuming The Library',
+          'Theming',
+          'Components',
+          'Hooks',
+          'Accessibility',
+          'Testing And Coverage',
+          'Ids and Tracking',
+          'WebView Apps',
+        ],
+        'Atoms',
+        'Molecules',
+        'Organisms',
+        'Icons',
+      ],
+    },
+  ],
+  viteFinal: (viteConfig) =>
+    mergeConfig(viteConfig, { plugins: [tailwindcss()], resolve: { tsconfigPaths: true } }),
 };
 
 export default config;
