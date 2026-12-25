@@ -1,5 +1,11 @@
 # @inzumer/ui-library
 
+## 6.18.1
+
+### Patch Changes
+
+- a7fe5e6: The Material icons weigh 15% less, with the same drawing. `Icon`, `ListItem`, `TabBar` and `TopBar` download 1 kB less.
+
 ## 6.18.0
 
 ### Minor Changes
