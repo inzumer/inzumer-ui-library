@@ -23,7 +23,7 @@ export const calendarInputTriggerStyles = ({
     'pointer-coarse:w-full',
     'focus-ring',
     shapeStyles(rounded),
-    disabled && 'cursor-not-allowed opacity-50',
+    disabled && 'disabled-state',
   );
 
 export const calendarInputTriggerIconStyles = 'size-5';

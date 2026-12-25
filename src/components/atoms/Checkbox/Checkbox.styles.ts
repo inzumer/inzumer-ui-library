@@ -19,7 +19,7 @@ export const checkboxBoxStyles = ({ checked, className }: CheckboxBoxStyleProps)
   cn(
     'inline-center h-5 w-5 rounded-sm border-2 transition-control',
     'focus-ring--peer',
-    'peer-disabled:cursor-not-allowed peer-disabled:opacity-50',
+    'disabled-state--peer',
     checked
       ? 'border-(--btn-primary-bg) btn-fill--primary'
       : 'border-(--border-strong) bg-transparent text-transparent',

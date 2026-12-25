@@ -5,15 +5,14 @@ const shapeStyles = (rounded: boolean | undefined) =>
 
 export const calendarHeaderStyles = 'flex items-center justify-between gap-1';
 
-export const calendarTitleStyles = 'h-11 min-w-0 flex-1 gap-1 px-2';
+export const calendarTitleStyles = 'touch-target--height min-w-0 flex-1 gap-1 px-2';
 
 export const calendarTitleTextStyles =
   'inline-block truncate font-semibold text-(--text-primary) first-letter:uppercase';
 
-export const calendarChevronStyles =
-  'size-5 transition-transform duration-150 ease-out motion-reduce:transition-none';
+export const calendarChevronStyles = 'size-5 transition-icon';
 
-export const calendarNavStyles = 'size-11 shrink-0 p-0';
+export const calendarNavStyles = 'touch-target shrink-0 p-0';
 
 export const calendarNavHiddenStyles = 'invisible';
 
@@ -32,8 +31,8 @@ export const calendarYearsStyles =
   'relative grid h-[calc(theme(spacing.72)_+_theme(spacing.2))] grid-cols-4 content-start gap-1 overflow-y-auto overscroll-contain p-1';
 
 const CELL_KINDS = {
-  day: 'size-11 max-w-full',
-  option: 'h-11 w-full first-letter:uppercase',
+  day: 'touch-target max-w-full',
+  option: 'touch-target--height w-full first-letter:uppercase',
 };
 
 const CELL_TONES = {
@@ -80,7 +79,7 @@ export const calendarCellStyles = ({
 
 export const calendarFooterStyles = 'flex items-center justify-between gap-2 pt-1';
 
-export const calendarFooterButtonStyles = 'h-11 text-sm text-(--text-link)';
+export const calendarFooterButtonStyles = 'touch-target--height text-sm text-(--text-link)';
 
 export const calendarTodayDotStyles =
   'pointer-events-none absolute bottom-1 left-1/2 size-1.5 -translate-x-1/2 rounded-full bg-current';

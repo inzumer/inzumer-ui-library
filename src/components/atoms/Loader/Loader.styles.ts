@@ -23,8 +23,8 @@ export const loaderStyles = ({ layout = 'inline', screen, className }: LoaderSty
   );
 
 const EFFECTS = {
-  spin: 'animate-spin motion-reduce:animate-[pulse_2.4s_ease-in-out_infinite]',
-  pulse: 'animate-pulse motion-reduce:animate-[pulse_2.4s_ease-in-out_infinite]',
+  spin: 'loading-state--spin',
+  pulse: 'loading-state',
 };
 
 const SIZES = {
@@ -36,8 +36,8 @@ const SIZES = {
 
 const SPEEDS = {
   normal: '',
-  slow: '[animation-duration:2s]',
-  fast: '[animation-duration:0.6s]',
+  slow: 'motion-safe:[animation-duration:2s]',
+  fast: 'motion-safe:[animation-duration:0.6s]',
 };
 
 export interface LoaderMarkStyleProps {

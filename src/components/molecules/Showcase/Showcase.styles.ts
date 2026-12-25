@@ -13,7 +13,7 @@ export interface ShowcaseStyleProps {
 
 export const showcaseStyles = ({ aspect = 'portrait', className }: ShowcaseStyleProps): string =>
   cn(
-    'group relative isolate flex flex-col justify-end overflow-hidden rounded-media bg-(--surface-tertiary) shadow-xs',
+    'group relative isolate flex flex-col justify-end overflow-hidden rounded-media bg-(--surface-tertiary) elevation-card',
     ASPECTS[aspect],
     className,
   );
@@ -44,4 +44,4 @@ export const showcaseLinkStyles = [
 export const showcaseBadgeStyles = 'mb-1 self-start';
 
 export const showcaseActionsStyles =
-  'absolute right-3 top-3 z-2 flex gap-2 *:rounded-full *:shadow-md';
+  'absolute right-3 top-3 z-2 flex gap-2 *:rounded-full *:elevation-floating';

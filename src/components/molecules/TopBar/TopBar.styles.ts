@@ -6,7 +6,7 @@ export const topBarStyles = [
 export const topBarTitleStyles = 'min-w-0 flex-1 font-semibold wrap-anywhere';
 
 export const topBarButtonStyles = [
-  'inline-center size-11 shrink-0 rounded-full text-(--text-primary)',
+  'inline-center touch-target shrink-0 rounded-full text-(--text-primary)',
   '-mx-2.5 transition-control hover:bg-(--surface-secondary)',
   'focus-ring',
 ].join(' ');

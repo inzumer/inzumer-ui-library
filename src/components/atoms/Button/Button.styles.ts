@@ -12,10 +12,10 @@ const VARIANTS = {
 };
 
 const SIZES = {
-  sm: 'h-8 px-3 text-xs',
-  md: 'h-10 px-4 text-sm',
-  lg: 'h-12 px-6 text-base',
-  icon: 'h-10 w-10 text-sm leading-none',
+  sm: 'control-height--sm px-3 text-xs',
+  md: 'control-height--md px-4 text-sm',
+  lg: 'control-height--lg px-6 text-base',
+  icon: 'control-height--md w-[var(--control-height-md,theme(spacing.10))] text-sm leading-none',
 };
 
 const EDGES = {
@@ -23,10 +23,9 @@ const EDGES = {
   end: '-me-4 pe-4',
 };
 
-const DISABLED = 'pointer-events-none opacity-50';
+const DISABLED = 'pointer-events-none disabled-state';
 
-const LOADING =
-  'pointer-events-none animate-pulse opacity-80 motion-reduce:animate-[pulse_2.4s_ease-in-out_infinite]';
+const LOADING = 'pointer-events-none loading-state opacity-80';
 
 export interface ButtonStyleProps {
   variant?: keyof typeof VARIANTS | undefined;

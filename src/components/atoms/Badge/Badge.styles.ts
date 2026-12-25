@@ -2,7 +2,7 @@ import { cn } from '@utils';
 
 const SIZES = {
   sm: 'gap-1.5 px-2.5 py-1 text-xs font-bold',
-  md: 'min-h-11 gap-2 px-4 text-sm font-semibold',
+  md: 'touch-target--height gap-2 px-4 text-sm font-semibold',
 };
 
 const RADII = {

@@ -6,7 +6,7 @@ export interface CardStyleProps {
 }
 
 export const cardStyles = ({ padding = true, className }: CardStyleProps): string =>
-  cn('panel rounded-card shadow-xs', padding && 'p-6', className);
+  cn('panel rounded-card elevation-card', padding && 'p-6', className);
 
 export const cardHeaderStyles = 'flex flex-col gap-1.5 p-6';
 

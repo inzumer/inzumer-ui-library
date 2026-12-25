@@ -43,7 +43,7 @@ export const drawerPanelStyles = ({
   cn(
     'absolute inset-y-0 flex w-full flex-col gap-6 overflow-y-auto overscroll-contain',
     'pt-safe-4 pb-safe-4',
-    'border-(--border-default) bg-(--surface-primary) p-6 shadow-xl',
+    'border-(--border-default) bg-(--surface-primary) p-6 elevation-overlay--side',
     'transition-panel focus-ring--inset',
     SIDES[side],
     visible ? 'translate-x-0' : HIDDEN[side],

@@ -24,7 +24,7 @@ export const modalPanelStyles = ({
   className,
 }: ModalPanelStyleProps): string =>
   cn(
-    'relative flex w-[90vw] max-w-[768px] flex-col overflow-hidden rounded-card panel p-6 shadow-lg',
+    'relative flex w-[90vw] max-w-[768px] flex-col overflow-hidden rounded-card panel p-6 elevation-overlay',
     'transition-panel focus-ring',
     visible ? 'scale-100 opacity-100' : 'scale-95 opacity-0',
     MAX_HEIGHTS[maxHeight],

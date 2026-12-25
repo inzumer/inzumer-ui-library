@@ -104,10 +104,7 @@ const NavbarGroup = ({ id, track, label, items }: NavbarLinkGroup) => {
         <ExpandMoreIcon
           className={iconStyles({
             size: 'sm',
-            className: cn(
-              'transition-transform motion-reduce:transition-none',
-              position && 'rotate-180',
-            ),
+            className: cn('transition-icon', position && 'rotate-180'),
           })}
         />
       </button>

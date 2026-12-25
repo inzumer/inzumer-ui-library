@@ -62,7 +62,7 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(
     }
 
     return (
-      <div className="fixed inset-0 z-50">
+      <div className="fixed inset-0 layer-overlay">
         <div aria-hidden="true" className={drawerOverlayStyles({ visible })} />
         <div
           {...dialogProps(Boolean(title))}
@@ -89,7 +89,7 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(
                   data-track={closeTrack}
                   aria-label={closeLabel}
                   onClick={onClose}
-                  className="ml-auto size-11"
+                  className="ml-auto touch-target"
                 >
                   <CloseIcon className={iconStyles()} />
                 </Button>

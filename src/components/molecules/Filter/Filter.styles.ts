@@ -24,6 +24,6 @@ export const filterEdgeStyles = ({ side }: FilterEdgeStyleProps): string =>
     SIDES[side],
   );
 
-export const filterButtonStyles = 'pointer-events-auto rounded-full shadow-md';
+export const filterButtonStyles = 'pointer-events-auto rounded-full elevation-floating';
 
 export const filterChevronStyles = 'h-5 w-5';

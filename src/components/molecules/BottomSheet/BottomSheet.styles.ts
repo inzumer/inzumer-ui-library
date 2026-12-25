@@ -25,7 +25,7 @@ export const bottomSheetPanelStyles = ({
 }: BottomSheetPanelStyleProps): string =>
   cn(
     'relative flex w-full max-w-[768px] flex-col overflow-hidden rounded-t-3xl panel border-b-0',
-    'p-6 shadow-lg',
+    'p-6 elevation-overlay',
     'pb-safe-4',
     'transition-panel focus-ring--inset',
     visible ? 'translate-y-0' : 'translate-y-full',
@@ -34,7 +34,7 @@ export const bottomSheetPanelStyles = ({
   );
 
 export const bottomSheetHandleAreaStyles =
-  '-mx-6 -mt-6 mb-2 flex h-11 shrink-0 cursor-grab touch-none items-center justify-center active:cursor-grabbing';
+  '-mx-6 -mt-6 mb-2 flex touch-target--height shrink-0 cursor-grab touch-none items-center justify-center active:cursor-grabbing';
 
 export const bottomSheetHandleStyles = 'h-1.5 w-10 rounded-full bg-(--border-strong)';
 

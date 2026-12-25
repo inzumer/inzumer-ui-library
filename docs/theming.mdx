@@ -52,31 +52,41 @@ light and dark.
 They come with the tokens, so your project can use them too. Names are BEM: `block`, `block__part`,
 `block--variant`.
 
-| Class                                     | What it does                                               |
-| ----------------------------------------- | ---------------------------------------------------------- |
-| `focus-ring`                              | Focus ring, only with the keyboard                         |
-| `focus-ring--inset`                       | The same ring, inside the element                          |
-| `focus-ring--peer`                        | The ring of a hidden `peer` input, drawn on its sibling    |
-| `rounded-control`                         | Corners of buttons and fields: `--radius-control`          |
-| `rounded-item`                            | Corners of rows and tables: `--radius-item`                |
-| `rounded-card`                            | Corners of cards and dialogs: `--radius-card`              |
-| `rounded-media`                           | Corners of banners and photos: `--radius-media`            |
-| `transition-control`                      | Color changes, 150 ms, off with reduced motion             |
-| `transition-panel`                        | Dialogs coming in and out, 200 ms, off with reduced motion |
-| `inline-center`                           | Inline box with its content centered                       |
-| `btn-fill--primary`                       | Background and text of the primary button                  |
-| `panel`                                   | Border and background of cards and dialogs                 |
-| `panel__title`, `panel__description`      | Their texts                                                |
-| `panel__body`, `panel__footer`            | The part that scrolls, and the row of actions              |
-| `panel__backdrop`                         | The dark layer behind a dialog                             |
-| `pt-safe-*`, `pr-`, `pb-` and `pl-safe-*` | Padding of the scale plus the safe area of the phone       |
+| Class                                          | What it does                                                                        |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `focus-ring`                                   | Focus ring, only with the keyboard: `--focus-ring-width`, `--focus-ring-offset`     |
+| `focus-ring--inset`                            | The same ring, inside the element                                                   |
+| `focus-ring--peer`                             | The ring of a hidden `peer` input, drawn on its sibling                             |
+| `rounded-control`                              | Corners of buttons and fields: `--radius-control`                                   |
+| `rounded-item`                                 | Corners of rows and tables: `--radius-item`                                         |
+| `rounded-card`                                 | Corners of cards and dialogs: `--radius-card`                                       |
+| `rounded-media`                                | Corners of banners and photos: `--radius-media`                                     |
+| `transition-control`                           | Color changes, 150 ms, off with reduced motion: `--duration-control`                |
+| `transition-panel`                             | Dialogs coming in and out, 200 ms, off with reduced motion                          |
+| `transition-icon`                              | Arrows and switches that move, 150 ms, off with reduced motion                      |
+| `control-height--sm`, `--md`, `--lg`           | Height of buttons and fields: `--control-height-sm`, `-md`, `-lg`                   |
+| `touch-target`, `touch-target--height`         | At least 44 px to touch: `--touch-target`                                           |
+| `elevation-card`, `elevation-floating`         | Shadow of cards and of floating buttons: `--elevation-card`, `--elevation-floating` |
+| `elevation-overlay`, `elevation-overlay--side` | Shadow of dialogs, menus and messages: `--elevation-overlay`                        |
+| `layer-overlay`                                | Everything that opens over the page: `--layer-overlay`                              |
+| `disabled-state`, `--self`, `--peer`           | Disabled look, by prop, by `disabled` or by a `peer` input: `--disabled-opacity`    |
+| `loading-state`, `loading-state--spin`         | Loading animation, calmer with reduced motion                                       |
+| `inline-center`                                | Inline box with its content centered                                                |
+| `btn-fill--primary`                            | Background and text of the primary button                                           |
+| `panel`                                        | Border and background of cards and dialogs                                          |
+| `panel__title`, `panel__description`           | Their texts                                                                         |
+| `panel__body`, `panel__footer`                 | The part that scrolls, and the row of actions                                       |
+| `panel__backdrop`                              | The dark layer behind a dialog                                                      |
+| `pt-safe-*`, `pr-`, `pb-` and `pl-safe-*`      | Padding of the scale plus the safe area of the phone                                |
 
-Change the corners of a whole project with one variable each:
+Change a whole project with one variable each:
 
 ```css
 :root {
   --radius-control: 0;
   --radius-card: 2rem;
+  --control-height-md: 4.4rem;
+  --elevation-overlay: 0 8px 24px rgb(0 0 0 / 0.2);
 }
 ```
 

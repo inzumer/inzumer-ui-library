@@ -30,6 +30,11 @@ describe('cn', () => {
     ['transition-control', 'transition-panel'],
     ['transition-control', 'transition-none'],
     ['focus-ring', 'focus-ring--inset'],
+    ['control-height--md', 'h-11'],
+    ['control-height--md', 'touch-target'],
+    ['touch-target', 'size-9'],
+    ['touch-target--height', 'min-h-0'],
+    ['transition-icon', 'transition-none'],
     ['font-semibold leading-none text-lg', 'panel__title'],
   ])('should replace %s with %s', (first, last) => {
     expect(cn(first, last)).toBe(last);
@@ -37,6 +42,7 @@ describe('cn', () => {
 
   it.each([
     ['panel__title', 'text-sm'],
+    ['control-height--md', 'w-full'],
     ['inline-center', 'justify-start'],
     ['panel', 'border-b-0'],
     ['focus-ring', 'focus-visible:ring-offset-0'],

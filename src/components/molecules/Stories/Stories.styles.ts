@@ -15,7 +15,7 @@ export interface StoriesPanelStyleProps {
 export const storiesPanelStyles = ({ visible, className }: StoriesPanelStyleProps): string =>
   cn(
     'relative flex h-dvh w-full flex-col overflow-hidden overscroll-contain bg-(--stories-surface,#000) text-(--stories-text,#fff)',
-    'sm:h-[min(90dvh,540px)] sm:w-auto sm:aspect-9/16 sm:rounded-media sm:shadow-lg',
+    'sm:h-[min(90dvh,540px)] sm:w-auto sm:aspect-9/16 sm:rounded-media sm:elevation-overlay',
     'transition-panel',
     'focus-visible:outline-hidden',
     visible ? 'scale-100 opacity-100' : 'scale-95 opacity-0',
@@ -46,7 +46,7 @@ export const storiesBarFillStyles = 'block h-full w-full origin-left bg-current'
 export const storiesControlsStyles = 'flex items-center justify-end gap-1';
 
 export const storiesControlStyles = [
-  'size-11 rounded-full text-inherit hover:bg-(--stories-hover,rgb(255_255_255/0.15)) hover:text-inherit',
+  'touch-target rounded-full text-inherit hover:bg-(--stories-hover,rgb(255_255_255/0.15)) hover:text-inherit',
   'focus-visible:ring-(--stories-text,#fff)',
 ].join(' ');
 

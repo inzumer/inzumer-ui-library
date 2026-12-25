@@ -1,6 +1,6 @@
 export const cookieBannerStyles = [
   'fixed inset-x-0 bottom-0 z-40 border-t border-(--border-default)',
-  'bg-(--surface-primary) shadow-lg',
+  'bg-(--surface-primary) elevation-overlay',
   'pb-safe-0 pl-safe-0 pr-safe-0',
   'focus-ring',
 ].join(' ');
@@ -13,7 +13,7 @@ export const cookieTextStyles = 'panel__description';
 
 export const cookieBannerActionsStyles = 'flex flex-wrap gap-2';
 
-export const cookieBannerButtonStyles = 'min-h-11 flex-1';
+export const cookieBannerButtonStyles = 'touch-target--height flex-1';
 
 export const cookiePreferencesIntroStyles = 'mb-4 panel__description';
 

@@ -47,11 +47,11 @@ export const carouselDotStyles = ({ active }: CarouselDotStyleProps): string =>
   );
 
 export const carouselCounterStyles =
-  'flex h-11 items-center px-1 tracking-[0.2em] text-(--text-tertiary) tabular-nums';
+  'flex touch-target--height items-center px-1 tracking-[0.2em] text-(--text-tertiary) tabular-nums';
 
 export const carouselCounterCurrentStyles = 'text-(--text-primary)';
 
-export const carouselButtonStyles = 'rounded-full shadow-md disabled:shadow-none';
+export const carouselButtonStyles = 'rounded-full elevation-floating disabled:shadow-none';
 
 const FADE_START = 'mask-l-from-[calc(100%-64px)] mask-l-to-100%';
 const FADE_END = 'mask-r-from-[calc(100%-64px)] mask-r-to-100%';
@@ -77,7 +77,7 @@ export interface CarouselSideButtonStyleProps {
 
 export const carouselSideButtonStyles = ({ side, hidden }: CarouselSideButtonStyleProps): string =>
   cn(
-    'absolute top-[var(--carousel-buttons-top,50%)] z-10 h-11 w-11 -translate-y-1/2 rounded-full shadow-md',
+    'absolute top-[var(--carousel-buttons-top,50%)] z-10 touch-target -translate-y-1/2 rounded-full elevation-floating',
     'bg-(--surface-secondary) text-(--text-link)',
     SIDES[side],
     hidden && 'invisible',

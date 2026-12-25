@@ -22,7 +22,7 @@ export const navbarListStyles = ({ align = 'end' }: NavbarListStyleProps): strin
   cn('flex gap-1 overflow-x-auto whitespace-nowrap', ALIGNS[align]);
 
 export const navbarLinkStyles = [
-  'inline-flex min-h-11 items-center rounded-control px-3 text-(--text-secondary)',
+  'inline-flex touch-target--height items-center rounded-control px-3 text-(--text-secondary)',
   'transition-control',
   navbarHoverStyles,
   'focus-ring',
@@ -30,7 +30,7 @@ export const navbarLinkStyles = [
 ].join(' ');
 
 export const navbarMenuButtonStyles = [
-  'ms-auto inline-center size-11 shrink-0 rounded-control text-(--text-primary) md:hidden',
+  'ms-auto inline-center touch-target shrink-0 rounded-control text-(--text-primary) md:hidden',
   navbarHoverStyles,
   'focus-ring',
 ].join(' ');
@@ -42,11 +42,11 @@ export const navbarMenuLinkStyles = [
 ].join(' ');
 
 export const navbarPanelStyles = [
-  'fixed z-50 flex min-w-56 flex-col gap-1 rounded-card border border-(--border-default) bg-(--surface-primary) p-2 shadow-lg',
+  'fixed layer-overlay flex min-w-56 flex-col gap-1 rounded-card border border-(--border-default) bg-(--surface-primary) p-2 elevation-overlay',
 ].join(' ');
 
 export const navbarPanelLinkStyles = [
-  'flex min-h-11 items-center rounded-control px-3 text-(--text-primary)',
+  'flex touch-target--height items-center rounded-control px-3 text-(--text-primary)',
   navbarHoverStyles,
   'focus-ring',
   'aria-[current=page]:font-semibold',

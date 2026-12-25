@@ -19,7 +19,7 @@ export const switchTrackStyles = ({ checked, className }: SwitchTrackStyleProps)
   cn(
     'absolute inset-0 rounded-full transition-control',
     'focus-ring--peer',
-    'peer-disabled:cursor-not-allowed peer-disabled:opacity-50',
+    'disabled-state--peer',
     checked ? 'bg-(--btn-primary-bg)' : 'bg-(--border-strong)',
     className,
   );
@@ -30,6 +30,6 @@ export interface SwitchThumbStyleProps {
 
 export const switchThumbStyles = ({ checked }: SwitchThumbStyleProps): string =>
   cn(
-    'absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow-xs transition-transform duration-150 ease-in-out',
+    'absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white elevation-card transition-icon',
     checked && 'translate-x-5',
   );

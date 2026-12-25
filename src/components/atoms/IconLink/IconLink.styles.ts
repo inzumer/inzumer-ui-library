@@ -1,7 +1,7 @@
 import { cn } from '@utils';
 
 const SIZES = {
-  md: 'h-11 w-11',
+  md: 'touch-target',
   lg: 'h-12 w-12',
 };
 
