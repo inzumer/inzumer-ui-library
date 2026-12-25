@@ -8,7 +8,7 @@
 | -------------------- | -------------------------------------------------- |
 | `pnpm storybook`     | Storybook with live controls                       |
 | `pnpm typecheck`     | TypeScript                                         |
-| `pnpm lint`          | ESLint                                             |
+| `pnpm lint`          | Oxlint                                             |
 | `pnpm test:coverage` | Unit tests, 90% minimum                            |
 | `pnpm test:a11y`     | Every story in a real browser: AAA, light and dark |
 | `pnpm build`         | `dist` with JS, types and CSS                      |
