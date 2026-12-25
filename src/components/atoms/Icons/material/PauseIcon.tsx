@@ -2,6 +2,6 @@ import type { SVGProps } from 'react';
 
 export const PauseIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden {...props}>
-    <path d="M520-200v-560h240v560H520Zm-320 0v-560h240v560H200Zm400-80h80v-400h-80v400Zm-320 0h80v-400h-80v400Zm0-400v400-400Zm320 0v400-400Z" />
+    <path d="M520-200v-560h240v560zm-320 0v-560h240v560zm400-80h80v-400h-80zm-320 0h80v-400h-80zm0-400v400zm320 0v400z" />
   </svg>
 );
