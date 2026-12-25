@@ -1,6 +1,5 @@
 import { cn } from '@utils';
 import { dropdownPanelStyles } from '@components/molecules/Dropdown/Dropdown.styles';
-import { focusRingStyles } from '@styles/focus';
 
 export const calendarInputControlStyles = [
   'appearance-none pr-11 text-left tabular-nums',
@@ -8,7 +7,8 @@ export const calendarInputControlStyles = [
   '[&::-webkit-date-and-time-value]:text-left',
 ].join(' ');
 
-const shapeStyles = (rounded: boolean | undefined) => (rounded ? 'rounded-full' : 'rounded-md');
+const shapeStyles = (rounded: boolean | undefined) =>
+  rounded ? 'rounded-full' : 'rounded-control';
 
 export const calendarInputTriggerStyles = ({
   rounded,
@@ -21,7 +21,7 @@ export const calendarInputTriggerStyles = ({
     'absolute inset-y-0 right-0 flex w-11 items-center justify-end pr-3 text-(--text-secondary)',
     'after:absolute after:inset-x-0 after:-inset-y-0.5',
     'pointer-coarse:w-full',
-    focusRingStyles,
+    'focus-ring',
     shapeStyles(rounded),
     disabled && 'cursor-not-allowed opacity-50',
   );

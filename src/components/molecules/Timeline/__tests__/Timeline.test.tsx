@@ -52,7 +52,7 @@ describe('Timeline', () => {
     expect(photo).toHaveAttribute('src', '/steps/batter.jpg');
     expect(photo).toHaveAttribute('loading', 'lazy');
     expect(photo).toHaveClass('aspect-4/3');
-    expect(photo.parentElement).toHaveClass('rounded-xl');
+    expect(photo.parentElement).toHaveClass('rounded-card');
     expect(screen.getByTestId('oven')).toBeInTheDocument();
     expect(screen.getAllByRole('img')).toHaveLength(1);
   });

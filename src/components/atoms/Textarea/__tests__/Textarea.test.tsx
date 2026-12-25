@@ -32,7 +32,7 @@ describe('Textarea', () => {
 
   it('aligns the label with rounded fields and never gets the pill radius', () => {
     render(<Textarea rounded label="Description" />);
-    expect(screen.getByRole('textbox')).toHaveClass('rounded-md');
+    expect(screen.getByRole('textbox')).toHaveClass('rounded-control');
     expect(screen.getByRole('textbox')).not.toHaveClass('rounded-full');
     expect(screen.getByText('Description')).toHaveClass('px-3');
   });

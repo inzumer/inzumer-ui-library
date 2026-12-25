@@ -1,12 +1,11 @@
 import { cn } from '@utils';
-import { overlayBackdropStyles } from '@styles/overlay';
 
 export interface StoriesOverlayStyleProps {
   visible?: boolean | undefined;
 }
 
 export const storiesOverlayStyles = ({ visible }: StoriesOverlayStyleProps): string =>
-  cn(overlayBackdropStyles, 'items-center', visible ? 'opacity-100' : 'opacity-0');
+  cn('panel__backdrop transition-panel', 'items-center', visible ? 'opacity-100' : 'opacity-0');
 
 export interface StoriesPanelStyleProps {
   visible?: boolean | undefined;
@@ -16,8 +15,8 @@ export interface StoriesPanelStyleProps {
 export const storiesPanelStyles = ({ visible, className }: StoriesPanelStyleProps): string =>
   cn(
     'relative flex h-dvh w-full flex-col overflow-hidden overscroll-contain bg-(--stories-surface,#000) text-(--stories-text,#fff)',
-    'sm:h-[min(90dvh,540px)] sm:w-auto sm:aspect-9/16 sm:rounded-2xl sm:shadow-lg',
-    'transition-all duration-200 ease-out motion-reduce:transition-none',
+    'sm:h-[min(90dvh,540px)] sm:w-auto sm:aspect-9/16 sm:rounded-media sm:shadow-lg',
+    'transition-panel',
     'focus-visible:outline-hidden',
     visible ? 'scale-100 opacity-100' : 'scale-95 opacity-0',
     className,
@@ -33,8 +32,8 @@ export const storiesScrimStyles = [
 ].join(' ');
 
 export const storiesHeaderStyles = [
-  'relative z-20 flex flex-col gap-2 px-3 pt-[calc(theme(spacing.2)_+_env(safe-area-inset-top))]',
-  'pl-[calc(theme(spacing.2)_+_env(safe-area-inset-left))] pr-[calc(theme(spacing.2)_+_env(safe-area-inset-right))]',
+  'relative z-20 flex flex-col gap-2 px-3 pt-safe-2',
+  'pl-safe-2 pr-safe-2',
 ].join(' ');
 
 export const storiesBarsStyles = 'flex gap-1';
@@ -64,7 +63,7 @@ export const storiesNextStyles = 'w-2/3';
 
 export const storiesContentStyles = [
   'pointer-events-none relative z-10 mt-auto flex flex-col items-start gap-2 px-5',
-  'pb-[calc(theme(spacing.4)_+_env(safe-area-inset-bottom))] pl-[calc(theme(spacing.3)_+_env(safe-area-inset-left))] pr-[calc(theme(spacing.3)_+_env(safe-area-inset-right))]',
+  'pb-safe-4 pl-safe-3 pr-safe-3',
 ].join(' ');
 
 export const storiesTitleStyles = 'text-inherit';

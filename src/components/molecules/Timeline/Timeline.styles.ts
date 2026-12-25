@@ -12,7 +12,6 @@ export const timelineDescriptionListStyles = 'mt-1 flex flex-col gap-1';
 
 export const timelineDescriptionStyles = 'text-sm text-(--text-secondary)';
 
-export const timelineMediaStyles =
-  'mt-3 w-full max-w-md overflow-hidden rounded-xl border border-(--border-default) bg-(--surface-secondary)';
+export const timelineMediaStyles = 'mt-3 w-full max-w-md overflow-hidden panel rounded-card';
 
 export const timelineImageStyles = 'aspect-4/3 w-full';

@@ -1,18 +1,16 @@
-import { focusRingStyles } from '@styles/focus';
-
 export const listItemStyles = [
-  'flex w-full min-h-16 gap-3 rounded-lg bg-(--surface-secondary) px-4 py-3 text-left',
+  'flex w-full min-h-16 gap-3 rounded-item bg-(--surface-secondary) px-4 py-3 text-left',
 ].join(' ');
 
 export const listItemInteractiveStyles = [
-  'transition-colors motion-reduce:transition-none hover:bg-(--surface-tertiary)',
-  focusRingStyles,
+  'transition-control hover:bg-(--surface-tertiary)',
+  'focus-ring',
 ].join(' ');
 
 export const listItemLeadingStyles = 'flex shrink-0';
 
 export const listItemIconStyles = [
-  'inline-flex size-10 shrink-0 items-center justify-center rounded-full',
+  'inline-center size-10 shrink-0 rounded-full',
   'bg-[rgb(var(--color-primary-100))] text-[rgb(var(--color-primary-700))]',
   'in-data-[color-scheme=dark]:bg-[rgb(var(--color-primary-900))] in-data-[color-scheme=dark]:text-[rgb(var(--color-primary-100))]',
 ].join(' ');

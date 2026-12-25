@@ -13,7 +13,7 @@ export interface LinkStyleProps {
 
 export const linkStyles = ({ underline = 'hover', className }: LinkStyleProps): string =>
   cn(
-    'text-(--text-link) transition-colors duration-150 ease-in-out',
+    'text-(--text-link) transition-control',
     'hover:text-(--text-link-hover)',
     UNDERLINES[underline],
     className,

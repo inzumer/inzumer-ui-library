@@ -6,18 +6,13 @@ export interface CardStyleProps {
 }
 
 export const cardStyles = ({ padding = true, className }: CardStyleProps): string =>
-  cn(
-    'rounded-xl border border-(--border-default) bg-(--surface-secondary)',
-    'shadow-xs',
-    padding && 'p-6',
-    className,
-  );
+  cn('panel rounded-card shadow-xs', padding && 'p-6', className);
 
 export const cardHeaderStyles = 'flex flex-col gap-1.5 p-6';
 
-export const cardTitleStyles = 'text-lg font-semibold leading-none text-(--text-primary)';
+export const cardTitleStyles = 'panel__title leading-none';
 
-export const cardDescriptionStyles = 'text-sm text-(--text-secondary)';
+export const cardDescriptionStyles = 'panel__description';
 
 export const cardContentStyles = 'px-6 pb-6';
 

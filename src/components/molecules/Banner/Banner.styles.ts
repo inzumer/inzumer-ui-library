@@ -102,7 +102,7 @@ export const bannerStyles = ({
   className,
 }: BannerStyleProps): string =>
   cn(
-    'relative flex flex-col gap-6 overflow-hidden rounded-2xl bg-cover bg-center px-6 py-10 md:flex-row md:items-center md:px-12',
+    'relative flex flex-col gap-6 overflow-hidden rounded-media bg-cover bg-center px-6 py-10 md:flex-row md:items-center md:px-12',
     APPEARANCES[appearance],
     ALIGNS[align],
     isolated && 'isolate',

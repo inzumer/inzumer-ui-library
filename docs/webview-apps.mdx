@@ -43,7 +43,7 @@ The insets only exist when the page asks to draw under the notch:
 
 - **Pinned to an edge** (`fixed`/`sticky` at the top, bottom or a side): add the matching
   `env(safe-area-inset-*)` to its padding or offset, on top of the normal spacing
-  (`pb-[calc(theme(spacing.4)_+_env(safe-area-inset-bottom))]`).
+  (`pb-safe-4`).
 - **Scrolls inside an overlay**: `overscroll-contain`.
 - **Sized to the screen**: `dvh`, never `vh` or `h-screen`.
 - **Gestures**: always with a button or key that does the same; `touch-none` only on the drag area,

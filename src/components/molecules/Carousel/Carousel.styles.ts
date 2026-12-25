@@ -1,5 +1,4 @@
 import { cn } from '@utils';
-import { focusRingStyles } from '@styles/focus';
 
 export const carouselStyles = 'relative flex flex-col gap-3';
 
@@ -8,7 +7,7 @@ export const carouselViewportStyles = 'relative';
 export const carouselTrackStyles = [
   'flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-1 px-1 pb-2',
   'scrollbar-none [&::-webkit-scrollbar]:hidden',
-  focusRingStyles,
+  'focus-ring',
 ].join(' ');
 
 export const carouselSlideStyles = 'shrink-0 snap-start';
@@ -34,7 +33,7 @@ export const carouselIndicatorsStyles = 'flex flex-wrap items-center justify-cen
 
 export const carouselIndicatorStyles = [
   'flex h-6 min-w-6 items-center justify-center rounded-full',
-  focusRingStyles,
+  'focus-ring',
 ].join(' ');
 
 export interface CarouselDotStyleProps {

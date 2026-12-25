@@ -1,11 +1,9 @@
-import { focusRingStyles } from '@styles/focus';
-
 export const accordionStyles = 'group';
 
 export const accordionSummaryStyles = [
-  'flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-3',
-  'font-semibold text-(--text-primary) transition-colors hover:bg-(--surface-secondary)',
-  focusRingStyles,
+  'flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-item px-3',
+  'font-semibold text-(--text-primary) transition-control hover:bg-(--surface-secondary)',
+  'focus-ring',
   '[&::-webkit-details-marker]:hidden',
 ].join(' ');
 

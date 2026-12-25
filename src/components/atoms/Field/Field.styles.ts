@@ -1,9 +1,6 @@
-import { focusRingStyles } from '@styles/focus';
-
 export const fieldControlStyles = [
-  'flex w-full rounded-md border border-(--input-border) bg-(--input-bg) text-(--input-text)',
-  'transition-colors duration-150 ease-in-out',
-  focusRingStyles,
+  'flex w-full rounded-control border border-(--input-border) bg-(--input-bg) text-(--input-text)',
+  'transition-control focus-ring',
   'focus-visible:border-(--input-border-focus)',
   'disabled:cursor-not-allowed disabled:opacity-50',
 ].join(' ');

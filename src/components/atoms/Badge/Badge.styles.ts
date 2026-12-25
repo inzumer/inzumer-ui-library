@@ -35,4 +35,4 @@ export const badgeStyles = ({
     className,
   );
 
-export const badgeIconStyles = 'inline-flex size-[1.25em] shrink-0 items-center justify-center';
+export const badgeIconStyles = 'inline-center size-[1.25em] shrink-0';

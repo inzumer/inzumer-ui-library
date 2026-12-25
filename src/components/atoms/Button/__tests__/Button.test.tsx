@@ -51,7 +51,7 @@ describe('Button', () => {
 
   it('should apply a custom className alongside its own classes', () => {
     render(<Button className="custom-class">Click me</Button>);
-    expect(screen.getByRole('button')).toHaveClass('custom-class', 'inline-flex');
+    expect(screen.getByRole('button')).toHaveClass('custom-class', 'inline-center');
   });
 
   it('should export buttonStyles for styling other elements', () => {

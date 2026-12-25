@@ -10,7 +10,7 @@ export const dropdownChevronStyles = 'transition-transform duration-150 ease-out
 
 export const dropdownPanelStyles = [
   'absolute top-full z-50 mt-2 p-1',
-  'rounded-md border border-(--input-border) bg-(--input-bg) shadow-lg',
+  'rounded-control border border-(--input-border) bg-(--input-bg) shadow-lg',
   'focus:outline-hidden',
 ].join(' ');
 
@@ -24,7 +24,7 @@ export interface DropdownOptionStyleProps {
 export const dropdownOptionStyles = ({ active, selected }: DropdownOptionStyleProps): string =>
   cn(
     'flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded px-3',
-    active ? 'bg-(--btn-primary-bg) text-(--btn-primary-text)' : 'text-(--input-text)',
+    active ? 'btn-fill--primary' : 'text-(--input-text)',
     selected && 'font-semibold',
   );
 

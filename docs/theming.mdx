@@ -47,6 +47,39 @@ import { InzumerProvider } from '@inzumer/tokens';
 It writes inline variables, which win over any stylesheet: a `semantic` color set here is the same in
 light and dark.
 
+## Grouped classes
+
+They come with the tokens, so your project can use them too. Names are BEM: `block`, `block__part`,
+`block--variant`.
+
+| Class                                     | What it does                                               |
+| ----------------------------------------- | ---------------------------------------------------------- |
+| `focus-ring`                              | Focus ring, only with the keyboard                         |
+| `focus-ring--inset`                       | The same ring, inside the element                          |
+| `focus-ring--peer`                        | The ring of a hidden `peer` input, drawn on its sibling    |
+| `rounded-control`                         | Corners of buttons and fields: `--radius-control`          |
+| `rounded-item`                            | Corners of rows and tables: `--radius-item`                |
+| `rounded-card`                            | Corners of cards and dialogs: `--radius-card`              |
+| `rounded-media`                           | Corners of banners and photos: `--radius-media`            |
+| `transition-control`                      | Color changes, 150 ms, off with reduced motion             |
+| `transition-panel`                        | Dialogs coming in and out, 200 ms, off with reduced motion |
+| `inline-center`                           | Inline box with its content centered                       |
+| `btn-fill--primary`                       | Background and text of the primary button                  |
+| `panel`                                   | Border and background of cards and dialogs                 |
+| `panel__title`, `panel__description`      | Their texts                                                |
+| `panel__body`, `panel__footer`            | The part that scrolls, and the row of actions              |
+| `panel__backdrop`                         | The dark layer behind a dialog                             |
+| `pt-safe-*`, `pr-`, `pb-` and `pl-safe-*` | Padding of the scale plus the safe area of the phone       |
+
+Change the corners of a whole project with one variable each:
+
+```css
+:root {
+  --radius-control: 0;
+  --radius-card: 2rem;
+}
+```
+
 ## One component
 
 `className` always wins: `<Button className="px-8" />`.

@@ -1,5 +1,4 @@
 import { cn } from '@utils';
-import { peerFocusRingStyles } from '@styles/focus';
 
 export const switchLabelStyles = 'inline-flex items-center gap-2';
 
@@ -18,8 +17,8 @@ export interface SwitchTrackStyleProps {
 
 export const switchTrackStyles = ({ checked, className }: SwitchTrackStyleProps): string =>
   cn(
-    'absolute inset-0 rounded-full transition-colors duration-150 ease-in-out',
-    peerFocusRingStyles,
+    'absolute inset-0 rounded-full transition-control',
+    'focus-ring--peer',
     'peer-disabled:cursor-not-allowed peer-disabled:opacity-50',
     checked ? 'bg-(--btn-primary-bg)' : 'bg-(--border-strong)',
     className,

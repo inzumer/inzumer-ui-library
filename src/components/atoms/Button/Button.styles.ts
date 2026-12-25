@@ -1,9 +1,8 @@
 import { cn } from '@utils';
-import { focusRingStyles } from '@styles/focus';
 
 const VARIANTS = {
   primary:
-    'border-(--btn-primary-border) bg-(--btn-primary-bg) text-(--btn-primary-text) hover:bg-(--btn-primary-bg-hover) active:bg-(--btn-primary-bg-active)',
+    'border-(--btn-primary-border) btn-fill--primary hover:bg-(--btn-primary-bg-hover) active:bg-(--btn-primary-bg-active)',
   secondary:
     'border-(--btn-secondary-border) bg-(--btn-secondary-bg) text-(--btn-secondary-text) hover:bg-(--btn-secondary-bg-hover) active:bg-(--btn-secondary-bg-active)',
   ghost:
@@ -51,13 +50,12 @@ export const buttonStyles = ({
   className,
 }: ButtonStyleProps = {}): string =>
   cn(
-    'inline-flex items-center justify-center gap-2 border font-medium select-none',
-    'transition-colors duration-150 ease-in-out',
-    focusRingStyles,
+    'inline-center gap-2 border font-medium select-none',
+    'transition-control focus-ring',
     VARIANTS[variant],
     SIZES[size],
     edge && EDGES[edge],
-    rounded ? 'rounded-full' : 'rounded-md',
+    rounded ? 'rounded-full' : 'rounded-control',
     fullWidth && 'w-full',
     disabled && DISABLED,
     loading && LOADING,

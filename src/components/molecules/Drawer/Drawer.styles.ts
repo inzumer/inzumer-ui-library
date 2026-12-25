@@ -1,5 +1,4 @@
 import { cn } from '@utils';
-import { insetFocusRingStyles } from '@styles/focus';
 
 export interface DrawerOverlayStyleProps {
   visible?: boolean | undefined;
@@ -7,13 +6,13 @@ export interface DrawerOverlayStyleProps {
 
 export const drawerOverlayStyles = ({ visible }: DrawerOverlayStyleProps): string =>
   cn(
-    'absolute inset-0 bg-(--surface-overlay) transition-opacity duration-200 ease-out motion-reduce:transition-none',
+    'absolute inset-0 bg-(--surface-overlay) transition-panel',
     visible ? 'opacity-100' : 'opacity-0',
   );
 
 const SIDES = {
-  left: 'left-0 border-r pl-[calc(theme(spacing.4)_+_env(safe-area-inset-left))]',
-  right: 'right-0 border-l pr-[calc(theme(spacing.4)_+_env(safe-area-inset-right))]',
+  left: 'left-0 border-r pl-safe-4',
+  right: 'right-0 border-l pr-safe-4',
 };
 
 const HIDDEN = {
@@ -43,10 +42,9 @@ export const drawerPanelStyles = ({
 }: DrawerPanelStyleProps): string =>
   cn(
     'absolute inset-y-0 flex w-full flex-col gap-6 overflow-y-auto overscroll-contain',
-    'pt-[calc(theme(spacing.4)_+_env(safe-area-inset-top))] pb-[calc(theme(spacing.4)_+_env(safe-area-inset-bottom))]',
+    'pt-safe-4 pb-safe-4',
     'border-(--border-default) bg-(--surface-primary) p-6 shadow-xl',
-    'transition-transform duration-200 ease-out motion-reduce:transition-none',
-    insetFocusRingStyles,
+    'transition-panel focus-ring--inset',
     SIDES[side],
     visible ? 'translate-x-0' : HIDDEN[side],
     SIZES[size],
@@ -55,6 +53,6 @@ export const drawerPanelStyles = ({
 
 export const drawerHeaderStyles = 'flex items-center justify-between gap-4';
 
-export const drawerTitleStyles = 'text-lg font-semibold text-(--text-primary)';
+export const drawerTitleStyles = 'panel__title';
 
 export const drawerFooterStyles = 'mt-auto flex flex-col gap-4';

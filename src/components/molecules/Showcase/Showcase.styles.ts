@@ -13,7 +13,7 @@ export interface ShowcaseStyleProps {
 
 export const showcaseStyles = ({ aspect = 'portrait', className }: ShowcaseStyleProps): string =>
   cn(
-    'group relative isolate flex flex-col justify-end overflow-hidden rounded-2xl bg-(--surface-tertiary) shadow-xs',
+    'group relative isolate flex flex-col justify-end overflow-hidden rounded-media bg-(--surface-tertiary) shadow-xs',
     ASPECTS[aspect],
     className,
   );
@@ -37,7 +37,7 @@ export const showcaseSubtitleStyles = 'text-sm text-inherit opacity-90';
 
 export const showcaseLinkStyles = [
   'text-inherit no-underline hover:text-inherit',
-  'after:absolute after:inset-0 after:z-1 after:rounded-2xl after:content-[""]',
+  'after:absolute after:inset-0 after:z-1 after:rounded-media after:content-[""]',
   'focus-visible:outline-hidden focus-visible:after:ring-4 focus-visible:after:ring-inset focus-visible:after:ring-(--border-focus)',
 ].join(' ');
 

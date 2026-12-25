@@ -53,7 +53,7 @@ describe('Link', () => {
     );
     expect(screen.getByRole('link', { name: 'About' })).toHaveClass(
       'custom-class',
-      'transition-colors',
+      'transition-control',
     );
   });
 });

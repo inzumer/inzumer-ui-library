@@ -1,7 +1,7 @@
 import { cn } from '@utils';
-import { focusRingStyles } from '@styles/focus';
 
-const shapeStyles = (rounded: boolean | undefined) => (rounded ? 'rounded-full' : 'rounded-md');
+const shapeStyles = (rounded: boolean | undefined) =>
+  rounded ? 'rounded-full' : 'rounded-control';
 
 export const calendarHeaderStyles = 'flex items-center justify-between gap-1';
 
@@ -37,7 +37,7 @@ const CELL_KINDS = {
 };
 
 const CELL_TONES = {
-  selected: 'border-transparent bg-(--btn-primary-bg) font-semibold text-(--btn-primary-text)',
+  selected: 'border-transparent btn-fill--primary font-semibold',
   current: 'border-(--border-focus) font-semibold text-(--text-link)',
   today: 'border-transparent font-semibold text-(--text-link)',
   outside: 'border-transparent text-(--text-tertiary)',
@@ -68,9 +68,8 @@ export const calendarCellStyles = ({
   marked = false,
 }: CalendarCellStyleProps): string =>
   cn(
-    'relative inline-flex items-center justify-center border text-sm tabular-nums',
-    'transition-colors duration-150 ease-in-out motion-reduce:transition-none',
-    focusRingStyles,
+    'relative inline-center border text-sm tabular-nums',
+    'transition-control focus-ring',
     'focus-visible:ring-offset-0',
     CELL_KINDS[kind],
     marked ? MARKED[tone === 'selected' ? 'picked' : 'plain'] : CELL_TONES[tone],

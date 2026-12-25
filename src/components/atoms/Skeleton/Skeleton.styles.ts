@@ -1,7 +1,7 @@
 import { cn } from '@utils';
 
 const SHAPES = {
-  rectangle: 'rounded-md',
+  rectangle: 'rounded-control',
   circle: 'rounded-full',
   text: 'rounded-sm',
 };

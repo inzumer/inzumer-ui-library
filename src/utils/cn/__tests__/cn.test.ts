@@ -21,4 +21,27 @@ describe('cn', () => {
   it('lets a later className override an earlier conflicting one', () => {
     expect(cn('bg-red-500 text-white', 'bg-blue-500')).toBe('text-white bg-blue-500');
   });
+
+  it.each([
+    ['rounded-control', 'rounded-full'],
+    ['rounded-full', 'rounded-card'],
+    ['pb-safe-4', 'pb-6'],
+    ['p-6', 'p-2'],
+    ['transition-control', 'transition-panel'],
+    ['transition-control', 'transition-none'],
+    ['focus-ring', 'focus-ring--inset'],
+    ['font-semibold leading-none text-lg', 'panel__title'],
+  ])('should replace %s with %s', (first, last) => {
+    expect(cn(first, last)).toBe(last);
+  });
+
+  it.each([
+    ['panel__title', 'text-sm'],
+    ['inline-center', 'justify-start'],
+    ['panel', 'border-b-0'],
+    ['focus-ring', 'focus-visible:ring-offset-0'],
+    ['p-6', 'pb-safe-4'],
+  ])('should keep %s when %s only changes a part of it', (grouped, single) => {
+    expect(cn(grouped, single)).toBe(`${grouped} ${single}`);
+  });
 });

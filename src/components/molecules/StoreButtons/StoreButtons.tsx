@@ -1,6 +1,5 @@
 import { cn, idAttributes } from '@utils';
 import { useId } from 'react';
-import { focusRingStyles } from '@styles/focus';
 
 export type Store = 'appStore' | 'googlePlay';
 
@@ -83,7 +82,7 @@ export const StoreButtons = ({
         );
         const shared = {
           ...idAttributes(id, track),
-          className: cn('inline-flex h-12 shrink-0 rounded-[8px]', focusRingStyles),
+          className: cn('inline-flex h-12 shrink-0 rounded-[8px]', 'focus-ring'),
         };
 
         return href ? (
