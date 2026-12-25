@@ -54,7 +54,7 @@ describe('Snackbar', () => {
     render(
       <Snackbar open onClose={vi.fn()} message="Saved!" duration={0} className="custom-class" />,
     );
-    expect(screen.getByText('Saved!')).toHaveClass('custom-class', 'rounded-md');
+    expect(screen.getByText('Saved!')).toHaveClass('custom-class', 'rounded-control');
   });
 
   it('renders no action button without an action', () => {

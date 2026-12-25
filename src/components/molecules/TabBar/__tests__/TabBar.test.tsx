@@ -93,6 +93,6 @@ describe('TabBar', () => {
     const nav = screen.getByRole('navigation');
 
     expect(nav).toHaveClass('custom-class', 'fixed');
-    expect(nav.className).toContain('safe-area-inset-bottom');
+    expect(nav.className).toContain('pb-safe-2');
   });
 });

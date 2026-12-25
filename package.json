@@ -318,7 +318,7 @@
     "changeset:publish": "pnpm build && changeset publish"
   },
   "peerDependencies": {
-    "@inzumer/tokens": "^1.3.0",
+    "@inzumer/tokens": "^1.4.0",
     "clsx": "^2.0.0",
     "react": ">=18",
     "react-dom": ">=18",
@@ -329,7 +329,7 @@
     "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
     "@inzumer/eslint": "^2.0.1",
     "@inzumer/prettier": "^1.0.0",
-    "@inzumer/tokens": "^1.3.0",
+    "@inzumer/tokens": "^1.4.0",
     "@inzumer/tsconfig": "^1.0.0",
     "@storybook/addon-a11y": "^11.1.0",
     "@storybook/addon-docs": "^11.1.0",

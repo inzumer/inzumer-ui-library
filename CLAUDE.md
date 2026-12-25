@@ -21,7 +21,9 @@ While you work, run only the tests you touched. Run everything once at the end.
 1. **Accessibility is WCAG AAA, always.** See [accessibility](./docs/accessibility.mdx).
 2. **Focus goes to what we highlight**: a message, sheet or dialog takes it when it opens and gives
    it back when it closes. Only someone typing keeps it.
-3. **Styles** are one flat `cn(...)`, like `Button`. No `cva`.
+3. **Styles** are one flat `cn(...)`, like `Button`. No `cva`. Use the
+   [grouped classes](./docs/theming.mdx) (`focus-ring`, `rounded-control`, `panel`) instead of
+   repeating their utilities. A new one goes in `inzumer-tokens` and, if it can clash, in `cn`.
 4. **No comments and no JSDoc.** Describe props in the `argTypes` of the story.
 5. **Stories** react to every prop: `render` always uses its `args`.
 6. **Light**: check `pnpm size` before adding anything.
@@ -34,7 +36,7 @@ While you work, run only the tests you touched. Run everything once at the end.
 
 ```ts
 export const chipStyles = ({ size = 'md', disabled, className }: ChipStyleProps): string =>
-  cn('inline-flex items-center rounded-full', SIZES[size], disabled && DISABLED, className);
+  cn('inline-center rounded-full focus-ring', SIZES[size], disabled && DISABLED, className);
 ```
 
 Steps for a new component: [components](./docs/components.mdx).

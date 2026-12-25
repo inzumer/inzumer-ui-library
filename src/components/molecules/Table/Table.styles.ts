@@ -1,7 +1,7 @@
 import { cn } from '@utils';
 
 export const tableContainerStyles =
-  'overflow-x-auto rounded-lg border border-(--border-default) bg-(--surface-primary)';
+  'overflow-x-auto rounded-item border border-(--border-default) bg-(--surface-primary)';
 
 export const tableStyles = 'w-full min-w-80 text-left tabular-nums';
 

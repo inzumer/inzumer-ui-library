@@ -29,7 +29,7 @@ export const buttonStyles = ({
   className,
 }: ButtonStyleProps): string =>
   cn(
-    'inline-flex items-center justify-center border',
+    'inline-center border focus-ring transition-control',
     VARIANTS[variant],
     SIZES[size],
     disabled && DISABLED,
@@ -37,6 +37,7 @@ export const buttonStyles = ({
   );
 ```
 
+- Use the [grouped classes](?path=/docs/documentation-theming--docs#grouped-classes) before repeating the same utilities.
 - States come from props, not from `disabled:` classes.
 - Colors: `bg-(--surface-primary)`. Never a fixed color, and never `dark:`.
 - Sizes: the spacing scale (`p-4`), or `theme(spacing.4)` inside a `calc`. A loose `rem` breaks in

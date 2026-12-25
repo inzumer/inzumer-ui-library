@@ -1,11 +1,8 @@
-import { focusRingStyles } from '@styles/focus';
-
 export const fieldControlStyles = [
-  'flex w-full rounded-md border border-(--input-border) bg-(--input-bg) text-(--input-text)',
-  'transition-colors duration-150 ease-in-out',
-  focusRingStyles,
+  'flex w-full rounded-control border border-(--input-border) bg-(--input-bg) text-(--input-text)',
+  'transition-control focus-ring',
   'focus-visible:border-(--input-border-focus)',
-  'disabled:cursor-not-allowed disabled:opacity-50',
+  'disabled-state--self',
 ].join(' ');
 
 export const FIELD_STATES = {
@@ -14,9 +11,9 @@ export const FIELD_STATES = {
 };
 
 export const FIELD_SIZES = {
-  sm: 'h-8 px-2 text-xs',
-  md: 'h-10 px-3 text-sm',
-  lg: 'h-12 px-4 text-base',
+  sm: 'control-height--sm px-2 text-xs',
+  md: 'control-height--md px-3 text-sm',
+  lg: 'control-height--lg px-4 text-base',
 };
 
 export interface FieldControlStyleProps {

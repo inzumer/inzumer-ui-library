@@ -1,3 +1,5 @@
 @import '@inzumer/tokens/css/variables' layer(base);
 
+@plugin '@inzumer/tokens/tailwind/utilities';
+
 @source './**/*.js';

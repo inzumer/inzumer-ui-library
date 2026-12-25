@@ -1,5 +1,4 @@
 import { cn } from '@utils';
-import { focusRingStyles } from '@styles/focus';
 
 export const carouselStyles = 'relative flex flex-col gap-3';
 
@@ -8,7 +7,7 @@ export const carouselViewportStyles = 'relative';
 export const carouselTrackStyles = [
   'flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-1 px-1 pb-2',
   'scrollbar-none [&::-webkit-scrollbar]:hidden',
-  focusRingStyles,
+  'focus-ring',
 ].join(' ');
 
 export const carouselSlideStyles = 'shrink-0 snap-start';
@@ -34,7 +33,7 @@ export const carouselIndicatorsStyles = 'flex flex-wrap items-center justify-cen
 
 export const carouselIndicatorStyles = [
   'flex h-6 min-w-6 items-center justify-center rounded-full',
-  focusRingStyles,
+  'focus-ring',
 ].join(' ');
 
 export interface CarouselDotStyleProps {
@@ -48,11 +47,11 @@ export const carouselDotStyles = ({ active }: CarouselDotStyleProps): string =>
   );
 
 export const carouselCounterStyles =
-  'flex h-11 items-center px-1 tracking-[0.2em] text-(--text-tertiary) tabular-nums';
+  'flex touch-target--height items-center px-1 tracking-[0.2em] text-(--text-tertiary) tabular-nums';
 
 export const carouselCounterCurrentStyles = 'text-(--text-primary)';
 
-export const carouselButtonStyles = 'rounded-full shadow-md disabled:shadow-none';
+export const carouselButtonStyles = 'rounded-full elevation-floating disabled:shadow-none';
 
 const FADE_START = 'mask-l-from-[calc(100%-64px)] mask-l-to-100%';
 const FADE_END = 'mask-r-from-[calc(100%-64px)] mask-r-to-100%';
@@ -78,7 +77,7 @@ export interface CarouselSideButtonStyleProps {
 
 export const carouselSideButtonStyles = ({ side, hidden }: CarouselSideButtonStyleProps): string =>
   cn(
-    'absolute top-[var(--carousel-buttons-top,50%)] z-10 h-11 w-11 -translate-y-1/2 rounded-full shadow-md',
+    'absolute top-[var(--carousel-buttons-top,50%)] z-10 touch-target -translate-y-1/2 rounded-full elevation-floating',
     'bg-(--surface-secondary) text-(--text-link)',
     SIDES[side],
     hidden && 'invisible',

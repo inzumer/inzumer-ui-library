@@ -6,11 +6,11 @@ export const dropdownValueStyles = 'truncate';
 
 export const dropdownPlaceholderStyles = 'text-(--input-placeholder)';
 
-export const dropdownChevronStyles = 'transition-transform duration-150 ease-out';
+export const dropdownChevronStyles = 'transition-icon';
 
 export const dropdownPanelStyles = [
-  'absolute top-full z-50 mt-2 p-1',
-  'rounded-md border border-(--input-border) bg-(--input-bg) shadow-lg',
+  'absolute top-full layer-overlay mt-2 p-1',
+  'rounded-control border border-(--input-border) bg-(--input-bg) elevation-overlay',
   'focus:outline-hidden',
 ].join(' ');
 
@@ -23,8 +23,8 @@ export interface DropdownOptionStyleProps {
 
 export const dropdownOptionStyles = ({ active, selected }: DropdownOptionStyleProps): string =>
   cn(
-    'flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded px-3',
-    active ? 'bg-(--btn-primary-bg) text-(--btn-primary-text)' : 'text-(--input-text)',
+    'flex touch-target--height cursor-pointer items-center justify-between gap-3 rounded px-3',
+    active ? 'btn-fill--primary' : 'text-(--input-text)',
     selected && 'font-semibold',
   );
 

@@ -81,7 +81,7 @@ describe('Modal', () => {
         Content
       </Modal>,
     );
-    expect(screen.getByRole('dialog')).toHaveClass('custom-class', 'rounded-xl');
+    expect(screen.getByRole('dialog')).toHaveClass('custom-class', 'rounded-card');
   });
 
   it('takes 90% of the width up to 768px and scrolls its body past 80% of the height', () => {
@@ -92,9 +92,9 @@ describe('Modal', () => {
     );
     const dialog = screen.getByRole('dialog');
     expect(dialog).toHaveClass('w-[90vw]', 'max-w-[768px]', 'max-h-[80dvh]', 'flex-col');
-    expect(screen.getByText('Long content')).toHaveClass('overflow-y-auto', 'flex-1');
+    expect(screen.getByText('Long content')).toHaveClass('panel__body');
     expect(screen.getByRole('heading', { name: 'Details' })).toHaveClass('shrink-0');
-    expect(screen.getByRole('button', { name: 'OK' }).parentElement).toHaveClass('shrink-0');
+    expect(screen.getByRole('button', { name: 'OK' }).parentElement).toHaveClass('panel__footer');
   });
 
   it('scrolls its body on the panel edge, clear of the rounded corners', () => {
@@ -104,7 +104,7 @@ describe('Modal', () => {
       </Modal>,
     );
     expect(screen.getByRole('dialog')).toHaveClass('relative', 'overflow-hidden');
-    expect(screen.getByText('Long content')).toHaveClass('-mx-6', 'px-6');
+    expect(screen.getByText('Long content')).toHaveClass('panel__body');
   });
 
   it('closes from an optional button in the top end corner', async () => {

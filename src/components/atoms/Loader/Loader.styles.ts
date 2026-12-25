@@ -1,5 +1,4 @@
 import { cn } from '@utils';
-import { overlayBackdropStyles } from '@styles/overlay';
 
 const LAYOUTS = {
   inline: 'flex-row',
@@ -24,8 +23,8 @@ export const loaderStyles = ({ layout = 'inline', screen, className }: LoaderSty
   );
 
 const EFFECTS = {
-  spin: 'animate-spin motion-reduce:animate-[pulse_2.4s_ease-in-out_infinite]',
-  pulse: 'animate-pulse motion-reduce:animate-[pulse_2.4s_ease-in-out_infinite]',
+  spin: 'loading-state--spin',
+  pulse: 'loading-state',
 };
 
 const SIZES = {
@@ -37,8 +36,8 @@ const SIZES = {
 
 const SPEEDS = {
   normal: '',
-  slow: '[animation-duration:2s]',
-  fast: '[animation-duration:0.6s]',
+  slow: 'motion-safe:[animation-duration:2s]',
+  fast: 'motion-safe:[animation-duration:0.6s]',
 };
 
 export interface LoaderMarkStyleProps {
@@ -53,7 +52,7 @@ export const loaderMarkStyles = ({
   speed = 'normal',
 }: LoaderMarkStyleProps): string =>
   cn(
-    'inline-flex shrink-0 items-center justify-center *:size-full [&>img]:object-contain',
+    'inline-center shrink-0 *:size-full [&>img]:object-contain',
     EFFECTS[effect],
     SIZES[size],
     SPEEDS[speed],
@@ -65,7 +64,7 @@ export const loaderRingStyles =
 export const loaderMessageStyles = 'min-h-[3em] max-w-72 text-center text-(--text-secondary)';
 
 export const loaderScreenStyles = cn(
-  overlayBackdropStyles,
+  'panel__backdrop transition-panel',
   'items-center bg-black/75 backdrop-blur-md',
 );
 

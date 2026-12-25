@@ -47,8 +47,8 @@ describe('Card', () => {
       </Card>,
     );
     expect(screen.getByText('Title').parentElement).toHaveClass('custom-header', 'flex');
-    expect(screen.getByText('Title')).toHaveClass('custom-title', 'font-semibold');
-    expect(screen.getByText('Description')).toHaveClass('custom-description', 'text-sm');
+    expect(screen.getByText('Title')).toHaveClass('custom-title', 'panel__title');
+    expect(screen.getByText('Description')).toHaveClass('custom-description', 'panel__description');
     expect(screen.getByText('Content')).toHaveClass('custom-content', 'px-6');
     expect(screen.getByText('Footer')).toHaveClass('custom-footer', 'flex');
   });

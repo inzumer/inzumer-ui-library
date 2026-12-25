@@ -53,7 +53,7 @@ describe('Select', () => {
     );
     const select = screen.getByRole('combobox');
     expect(select).toHaveAttribute('id', 'currency');
-    expect(select).toHaveClass('custom-class', 'rounded-md');
+    expect(select).toHaveClass('custom-class', 'rounded-control');
   });
 
   it('applies a full border radius when rounded is true', () => {

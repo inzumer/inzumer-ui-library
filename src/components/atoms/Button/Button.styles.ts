@@ -1,9 +1,8 @@
 import { cn } from '@utils';
-import { focusRingStyles } from '@styles/focus';
 
 const VARIANTS = {
   primary:
-    'border-(--btn-primary-border) bg-(--btn-primary-bg) text-(--btn-primary-text) hover:bg-(--btn-primary-bg-hover) active:bg-(--btn-primary-bg-active)',
+    'border-(--btn-primary-border) btn-fill--primary hover:bg-(--btn-primary-bg-hover) active:bg-(--btn-primary-bg-active)',
   secondary:
     'border-(--btn-secondary-border) bg-(--btn-secondary-bg) text-(--btn-secondary-text) hover:bg-(--btn-secondary-bg-hover) active:bg-(--btn-secondary-bg-active)',
   ghost:
@@ -13,10 +12,10 @@ const VARIANTS = {
 };
 
 const SIZES = {
-  sm: 'h-8 px-3 text-xs',
-  md: 'h-10 px-4 text-sm',
-  lg: 'h-12 px-6 text-base',
-  icon: 'h-10 w-10 text-sm leading-none',
+  sm: 'control-height--sm px-3 text-xs',
+  md: 'control-height--md px-4 text-sm',
+  lg: 'control-height--lg px-6 text-base',
+  icon: 'control-height--md w-[var(--control-height-md,theme(spacing.10))] text-sm leading-none',
 };
 
 const EDGES = {
@@ -24,10 +23,9 @@ const EDGES = {
   end: '-me-4 pe-4',
 };
 
-const DISABLED = 'pointer-events-none opacity-50';
+const DISABLED = 'pointer-events-none disabled-state';
 
-const LOADING =
-  'pointer-events-none animate-pulse opacity-80 motion-reduce:animate-[pulse_2.4s_ease-in-out_infinite]';
+const LOADING = 'pointer-events-none loading-state opacity-80';
 
 export interface ButtonStyleProps {
   variant?: keyof typeof VARIANTS | undefined;
@@ -51,13 +49,12 @@ export const buttonStyles = ({
   className,
 }: ButtonStyleProps = {}): string =>
   cn(
-    'inline-flex items-center justify-center gap-2 border font-medium select-none',
-    'transition-colors duration-150 ease-in-out',
-    focusRingStyles,
+    'inline-center gap-2 border font-medium select-none',
+    'transition-control focus-ring',
     VARIANTS[variant],
     SIZES[size],
     edge && EDGES[edge],
-    rounded ? 'rounded-full' : 'rounded-md',
+    rounded ? 'rounded-full' : 'rounded-control',
     fullWidth && 'w-full',
     disabled && DISABLED,
     loading && LOADING,

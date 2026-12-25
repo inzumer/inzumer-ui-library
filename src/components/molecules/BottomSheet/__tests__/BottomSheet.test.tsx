@@ -77,7 +77,7 @@ describe('BottomSheet', () => {
     );
     expect(screen.getByRole('dialog')).toHaveClass('max-h-[80dvh]', 'overflow-hidden', 'flex-col');
     expect(screen.getByRole('dialog')).not.toHaveClass('overflow-y-auto');
-    expect(screen.getByText('Long content')).toHaveClass('overflow-y-auto', 'flex-1', '-mx-6');
+    expect(screen.getByText('Long content')).toHaveClass('panel__body');
     expect(screen.getByRole('heading', { name: 'Filters' })).toHaveClass('shrink-0');
   });
 

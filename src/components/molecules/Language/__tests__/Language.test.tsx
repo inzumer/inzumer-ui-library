@@ -119,8 +119,8 @@ describe('Language', () => {
 
   it('should paint the selected option itself so it reads before hydration', () => {
     render(<Language options={options} value="en" onChange={vi.fn()} />);
-    expect(screen.getByRole('radio', { name: 'EN' })).toHaveClass('bg-(--btn-primary-bg)');
-    expect(screen.getByRole('radio', { name: 'ES' })).not.toHaveClass('bg-(--btn-primary-bg)');
+    expect(screen.getByRole('radio', { name: 'EN' })).toHaveClass('btn-fill--primary');
+    expect(screen.getByRole('radio', { name: 'ES' })).not.toHaveClass('btn-fill--primary');
   });
 
   it('should apply a custom className alongside its own classes', () => {

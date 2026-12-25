@@ -43,7 +43,10 @@ describe('Input', () => {
 
   it('applies a custom className alongside its own classes', () => {
     render(<Input className="custom-class" placeholder="Enter text" />);
-    expect(screen.getByPlaceholderText('Enter text')).toHaveClass('custom-class', 'rounded-md');
+    expect(screen.getByPlaceholderText('Enter text')).toHaveClass(
+      'custom-class',
+      'rounded-control',
+    );
   });
 
   it('applies a full border radius when rounded is true', () => {

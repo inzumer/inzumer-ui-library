@@ -12,7 +12,7 @@ describe('Button', () => {
   it('should be disabled when the disabled prop is set', () => {
     render(<Button disabled>Disabled</Button>);
     expect(screen.getByRole('button')).toBeDisabled();
-    expect(screen.getByRole('button')).toHaveClass('pointer-events-none', 'opacity-50');
+    expect(screen.getByRole('button')).toHaveClass('pointer-events-none', 'disabled-state');
   });
 
   it('should call onClick when clicked', async () => {
@@ -51,7 +51,7 @@ describe('Button', () => {
 
   it('should apply a custom className alongside its own classes', () => {
     render(<Button className="custom-class">Click me</Button>);
-    expect(screen.getByRole('button')).toHaveClass('custom-class', 'inline-flex');
+    expect(screen.getByRole('button')).toHaveClass('custom-class', 'inline-center');
   });
 
   it('should export buttonStyles for styling other elements', () => {
@@ -104,8 +104,8 @@ describe('Button', () => {
     const button = screen.getByRole('button', { name: 'Save' });
     expect(button).toBeDisabled();
     expect(button).toHaveAttribute('aria-busy', 'true');
-    expect(button).not.toHaveClass('opacity-50');
-    expect(button).toHaveClass('animate-pulse', 'opacity-80');
+    expect(button).not.toHaveClass('disabled-state');
+    expect(button).toHaveClass('loading-state', 'opacity-80');
     await userEvent.click(button);
     expect(onClick).not.toHaveBeenCalled();
   });
