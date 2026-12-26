@@ -90,6 +90,25 @@ Change a whole project with one variable each:
 }
 ```
 
+## Borders, shadows and corners
+
+`Card`, `ListItem`, `Accordion` and `Table` take the four props. `Badge`, `Chip`, `Banner` and
+`Showcase` take all but `background`, because they have their own colors.
+
+| Prop         | Values                                                                          |
+| ------------ | ------------------------------------------------------------------------------- |
+| `border`     | `none`, `default`, `strong`                                                     |
+| `elevation`  | `none`, `card`, `floating`, `overlay`                                           |
+| `radius`     | `none`, `sm`, `md`, `lg`, `full`, or by use: `control`, `item`, `card`, `media` |
+| `background` | `none`, `primary`, `secondary`, `tertiary`                                      |
+
+Without them, each component keeps its own look. For your own elements, `surfaceStyles` gives the same
+classes:
+
+```tsx
+<section className={surfaceStyles({ border: 'default', radius: 'card' })} />
+```
+
 ## One component
 
 `className` always wins: `<Button className="px-8" />`.

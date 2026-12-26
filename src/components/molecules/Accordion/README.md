@@ -17,6 +17,8 @@ import { Accordion } from '@inzumer/ui-library';
 
 - `summary` — the always-visible header (`ReactNode`)
 - `open` — native attribute: start expanded
+- `border`, `elevation`, `radius`, `background` — its frame, see Theming. With a frame, add
+  `contentClassName="pb-3"`
 - `summaryClassName` / `contentClassName` — restyle the header row or the content wrapper
 - Accepts every native `<details>` attribute (`onToggle`, `name` for exclusive groups…) and
   forwards its ref

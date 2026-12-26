@@ -21,6 +21,7 @@ import { ListItem } from '@inzumer/ui-library';
 - `icon?` — an `IconName` drawn in a tinted circle; `leading?` replaces it with any node (an avatar)
 - `href?` renders a link, `onClick?` a button, neither a static row
 - `trailing?` — replaces the chevron (a badge, a switch, a value)
+- `border`, `elevation`, `radius`, `background` — the frame of the row, none by default, see Theming
 - `id?` and `track?` — `id` + `data-testid`, and `data-track` for GTM
 
 ## Notes
@@ -28,4 +29,5 @@ import { ListItem } from '@inzumer/ui-library';
 - Rows are at least 64px tall, above the 44px touch target.
 - With a subtitle, the icon circle starts at the height of the title, never above it, and the trailing
   content sits on the first line of the title, however long the texts are.
+- With `radius="none"` the focus ring is drawn inside, so a `Card` does not cut it.
 - With only a title, the row is centered.

@@ -32,6 +32,7 @@ import { Button, Showcase } from '@inzumer/ui-library';
 - `href` / `linkId` / `linkTrack` — the whole card becomes one link, named by the title, with its id and `data-track` name
 - `badge` — short label ("New", "Featured") right above the title
 - `actions` — buttons on the top-right corner that stay clickable above the link
+- `border`, `elevation`, `radius` — its frame, see Theming
 - `aspect` — `portrait` (3:4, default), `square` or `landscape` (4:3)
 
 ## Notes

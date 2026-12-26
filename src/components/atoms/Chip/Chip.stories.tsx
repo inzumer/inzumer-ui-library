@@ -1,4 +1,4 @@
-import { sharedArgTypes } from '@/test/sharedArgTypes';
+import { frameArgTypes, sharedArgTypes } from '@/test/sharedArgTypes';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Chip } from './Chip';
 import readme from './README.md?raw';
@@ -21,7 +21,8 @@ const meta = {
     },
   },
   argTypes: {
-    ...sharedArgTypes('radius', 'icon', 'tone', 'colors'),
+    ...frameArgTypes,
+    ...sharedArgTypes('icon', 'tone', 'colors'),
     pressed: { description: 'Marks a toggle chip as selected (`aria-pressed`).' },
   },
 
@@ -39,5 +40,13 @@ export const WithColors: Story = {
   args: {
     pressed: true,
     colors: { background: 'rgb(var(--color-primary-100))', text: 'rgb(var(--color-primary-900))' },
+  },
+};
+
+export const Outlined: Story = {
+  args: {
+    border: 'strong',
+    radius: 'control',
+    colors: { background: 'transparent', text: 'var(--text-primary)' },
   },
 };

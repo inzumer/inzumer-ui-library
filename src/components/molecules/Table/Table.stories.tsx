@@ -1,3 +1,4 @@
+import { surfaceArgTypes } from '@/test/sharedArgTypes';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, within } from 'storybook/test';
 import readme from './README.md?raw';
@@ -15,6 +16,7 @@ const meta = {
     },
   },
   argTypes: {
+    ...surfaceArgTypes,
     caption: { description: 'Title of the table, always announced.', control: 'text' },
     captionHidden: { description: 'Hides the title visually.', control: 'boolean' },
     containerClassName: { description: 'Classes for the scrolling container.' },
@@ -63,4 +65,8 @@ export const Default: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole('table', { name: 'Cost per ingredient' })).toBeInTheDocument();
   },
+};
+
+export const Flat: Story = {
+  args: { ...Default.args, border: 'none', radius: 'none', background: 'none' },
 };

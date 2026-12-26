@@ -1,12 +1,12 @@
-import { cn } from '@utils';
+import { cn, surfaceStyles, type SurfaceProps } from '@utils';
 
-export interface CardStyleProps {
+export interface CardStyleProps extends SurfaceProps {
   padding?: boolean | undefined;
   className?: string | undefined;
 }
 
-export const cardStyles = ({ padding = true, className }: CardStyleProps): string =>
-  cn('panel rounded-card elevation-card', padding && 'p-6', className);
+export const cardStyles = ({ padding = true, className, ...surface }: CardStyleProps): string =>
+  cn('panel rounded-card elevation-card', padding && 'p-6', surfaceStyles(surface), className);
 
 export const cardHeaderStyles = 'flex flex-col gap-1.5 p-6';
 

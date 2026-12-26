@@ -23,7 +23,7 @@ import { Badge } from '@inzumer/ui-library';
 ## Props
 
 - `size` — `sm` (default, small label) or `md` (same size as a `Chip`)
-- `radius` — `none`, `sm`, `md`, `lg` or `full` (default)
+- `border`, `elevation`, `radius` — its frame, see Theming. `radius` is `full` by default
 - `uppercase` — uppercase text with a little letter spacing; off by default
 - `icon` — any node before the label, hidden from assistive tech: a library icon
   (`<Icon name="…" />`, see Icons) or a project's own

@@ -1,4 +1,4 @@
-import { cn, idAttributes } from '@utils';
+import { cn, idAttributes, type SurfaceProps } from '@utils';
 import type { ReactNode } from 'react';
 import { Icon } from '@components/atoms/Icon';
 import { iconStyles } from '@components/atoms/Icon/Icon.styles';
@@ -6,7 +6,6 @@ import { ChevronRightIcon, type IconName } from '@components/atoms/Icons';
 import { RichText } from '@components/atoms/RichText';
 import {
   listItemIconStyles,
-  listItemInteractiveStyles,
   listItemLeadingStyles,
   listItemStyles,
   listItemSubtitleStyles,
@@ -15,7 +14,7 @@ import {
   listItemTrailingStyles,
 } from './ListItem.styles';
 
-export interface ListItemProps {
+export interface ListItemProps extends SurfaceProps {
   id?: string;
   track?: string;
   title: string;
@@ -38,15 +37,22 @@ export const ListItem = ({
   trailing,
   href,
   onClick,
+  border,
+  elevation,
+  radius,
+  background,
   className,
 }: ListItemProps) => {
   const interactive = Boolean(href ?? onClick);
-  const classes = cn(
-    listItemStyles,
-    subtitle ? 'items-start' : 'items-center',
-    interactive && listItemInteractiveStyles,
+  const classes = listItemStyles({
+    centered: !subtitle,
+    interactive,
+    border,
+    elevation,
+    radius,
+    background,
     className,
-  );
+  });
   const end =
     trailing ?? (interactive && <ChevronRightIcon className={iconStyles({ size: 'lg' })} />);
   const start =

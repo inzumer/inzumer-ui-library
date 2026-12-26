@@ -35,6 +35,7 @@ import {
 
 - `Table` — `caption` (names the table), `captionHidden` (screen readers only),
   `containerClassName` for the scroll container; other props go to `<table>`
+- `border`, `elevation`, `radius`, `background` — the frame of the container, see Theming
 - `TableHead`, `TableBody`, `TableRow` — styled `<thead>`, `<tbody>`, `<tr>`
 - `TableHeaderCell` — `<th>` with `scope="col"` by default (`scope="row"` for row headers)
 - `TableCell` — `<td>`

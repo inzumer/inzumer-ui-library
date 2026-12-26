@@ -1,4 +1,11 @@
-export const accordionStyles = 'group';
+import { cn, surfaceStyles, type SurfaceProps } from '@utils';
+
+export interface AccordionStyleProps extends SurfaceProps {
+  className?: string | undefined;
+}
+
+export const accordionStyles = ({ className, ...surface }: AccordionStyleProps): string =>
+  cn('group', surfaceStyles(surface), className);
 
 export const accordionSummaryStyles = [
   'flex touch-target--height cursor-pointer list-none items-center justify-between gap-3 rounded-item px-3',

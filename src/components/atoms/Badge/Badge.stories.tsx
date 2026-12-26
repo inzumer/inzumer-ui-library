@@ -1,4 +1,4 @@
-import { sharedArgTypes } from '@/test/sharedArgTypes';
+import { frameArgTypes, sharedArgTypes } from '@/test/sharedArgTypes';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Badge } from './Badge';
 import readme from './README.md?raw';
@@ -15,7 +15,8 @@ const meta = {
     },
   },
   argTypes: {
-    ...sharedArgTypes('className', 'radius', 'icon', 'tone', 'colors'),
+    ...frameArgTypes,
+    ...sharedArgTypes('className', 'icon', 'tone', 'colors'),
     size: { description: 'Padding and text size.' },
     uppercase: { description: 'Shows the text in capital letters.' },
   },
@@ -48,5 +49,13 @@ export const WithColorsAndRadius: Story = {
     radius: 'md',
     children: 'Sweet',
     colors: { background: 'rgb(var(--color-primary-100))', text: 'rgb(var(--color-primary-900))' },
+  },
+};
+
+export const Outlined: Story = {
+  args: {
+    border: 'strong',
+    radius: 'control',
+    colors: { background: 'transparent', text: 'var(--text-primary)' },
   },
 };

@@ -11,6 +11,12 @@ const twMerge = extendTailwindMerge<'focus-ring' | 'panel-description' | 'panel-
       pr: [{ pr: [isSafeArea] }],
       pb: [{ pb: [isSafeArea] }],
       pl: [{ pl: [isSafeArea] }],
+      shadow: [
+        'elevation-card',
+        'elevation-floating',
+        'elevation-overlay',
+        'elevation-overlay--side',
+      ],
       size: ['touch-target'],
       h: ['control-height--sm', 'control-height--md', 'control-height--lg'],
       'min-h': ['touch-target--height'],

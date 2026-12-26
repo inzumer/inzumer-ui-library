@@ -79,4 +79,16 @@ describe('ListItem', () => {
     expect(link).toHaveClass('items-center');
     expect(link.firstElementChild).not.toHaveClass('mt-1.5');
   });
+
+  it('should draw the focus ring inside when its corners are square', () => {
+    render(<ListItem title="Security" href="/user/security" radius="none" />);
+
+    expect(screen.getByRole('link')).toHaveClass('focus-ring--inset');
+  });
+
+  it('should keep the hover visible over a tertiary background', () => {
+    render(<ListItem title="Security" href="/user/security" background="tertiary" />);
+
+    expect(screen.getByRole('link')).toHaveClass('hover:bg-(--surface-secondary)');
+  });
 });
