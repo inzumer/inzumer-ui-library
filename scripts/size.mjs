@@ -21,6 +21,7 @@ const LIMITS_KB = {
   './modal': 16,
   './navbar': 17,
   './search-dropdown': 15,
+  './signature-input': 16,
   './stories': 17,
   './tab-bar': 25,
   './top-bar': 25,
