@@ -178,6 +178,10 @@
       "types": "./dist/components/molecules/Showcase/index.d.ts",
       "import": "./dist/components/molecules/Showcase/index.js"
     },
+    "./signature-input": {
+      "types": "./dist/components/molecules/SignatureInput/index.d.ts",
+      "import": "./dist/components/molecules/SignatureInput/index.js"
+    },
     "./snackbar": {
       "types": "./dist/components/molecules/Snackbar/index.d.ts",
       "import": "./dist/components/molecules/Snackbar/index.js"
