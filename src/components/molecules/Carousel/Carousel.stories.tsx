@@ -1,5 +1,5 @@
 import { sharedArgTypes } from '@/test/sharedArgTypes';
-import { Showcase } from '@components';
+import { RichText, Showcase } from '@components';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import { photos } from '../Showcase/Showcase.stories';
@@ -130,5 +130,30 @@ export const ButtonsOnTheSides: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.queryByRole('button', { name: 'Previous recipes' })).toBeNull();
     await expect(canvas.getByRole('button', { name: 'Next recipes' })).toBeVisible();
+  },
+};
+
+export const UpToTheEdge: Story = {
+  args: {
+    ...Recipes.args,
+    buttons: false,
+    className: '[--carousel-bleed:16px]',
+    children: recipes.map(([title, subtitle]) => (
+      <div
+        key={title}
+        className="flex h-full flex-col gap-2 rounded-lg bg-(--surface-secondary) p-4 shadow-lg"
+      >
+        <RichText as="h3">{title}</RichText>
+        <RichText as="p">{subtitle}</RichText>
+      </div>
+    )),
+  },
+  play: async ({ canvasElement }) => {
+    const track = canvasElement.querySelector('[data-carousel-track]');
+    const card = track?.firstElementChild?.getBoundingClientRect();
+    const area = track?.getBoundingClientRect();
+    await expect((card?.left ?? 0) - (area?.left ?? 0)).toBe(16);
+    await expect((card?.top ?? 0) - (area?.top ?? 0)).toBe(12);
+    await expect((area?.bottom ?? 0) - (card?.bottom ?? 0)).toBe(20);
   },
 };
