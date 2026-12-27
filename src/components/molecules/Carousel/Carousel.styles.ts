@@ -80,7 +80,7 @@ export interface CarouselSideButtonStyleProps {
 export const carouselSideButtonStyles = ({ side, hidden }: CarouselSideButtonStyleProps): string =>
   cn(
     'absolute top-[var(--carousel-buttons-top,50%)] z-10 touch-target -translate-y-1/2 rounded-full elevation-floating',
-    'bg-(--surface-secondary) text-(--text-link)',
+    'bg-(--surface-secondary) text-[var(--carousel-buttons-color,var(--text-link))]',
     SIDES[side],
     hidden && 'invisible',
   );
