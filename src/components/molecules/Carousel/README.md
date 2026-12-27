@@ -64,5 +64,10 @@ import { Carousel, Showcase } from '@inzumer/ui-library';
   `--carousel-buttons-top` moves them, for example to line up with a picture above a label.
   If the focused one gets hidden at the edge,
   the focus moves to the track, so keyboard users keep their place.
+- The cards keep room above and below so their shadows are never cut. On the sides, set `--carousel-bleed` to the
+  padding of the page (`className="[--carousel-bleed:16px]"`): the cards line up with the rest of the page, scroll to the
+  edge of the screen and keep their whole shadow. Do not set more than that padding, or the page scrolls sideways.
+- `--carousel-gap` changes the space between cards (16px). When one card fills the whole width, set it wider than the
+  bleed plus the shadow, so the shadow of the next card does not show.
 - With `prefers-reduced-motion`, pages jump instead of scrolling smoothly and the indicators don't
   animate.
