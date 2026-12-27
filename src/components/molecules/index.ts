@@ -16,6 +16,7 @@ export * from './Marquee';
 export * from './Modal';
 export * from './SearchDropdown';
 export * from './Showcase';
+export * from './SignatureInput';
 export * from './Snackbar';
 export * from './SocialLinks';
 export * from './StoreButtons';

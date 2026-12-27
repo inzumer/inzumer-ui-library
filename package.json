@@ -1,6 +1,6 @@
 {
   "name": "@inzumer/ui-library",
-  "version": "6.18.1",
+  "version": "6.19.0",
   "private": false,
   "description": "React UI component library for the Inzumer design system",
   "license": "MIT",
@@ -177,6 +177,10 @@
     "./showcase": {
       "types": "./dist/components/molecules/Showcase/index.d.ts",
       "import": "./dist/components/molecules/Showcase/index.js"
+    },
+    "./signature-input": {
+      "types": "./dist/components/molecules/SignatureInput/index.d.ts",
+      "import": "./dist/components/molecules/SignatureInput/index.js"
     },
     "./snackbar": {
       "types": "./dist/components/molecules/Snackbar/index.d.ts",
