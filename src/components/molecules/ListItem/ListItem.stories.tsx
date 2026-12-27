@@ -1,6 +1,7 @@
-import { sharedArgTypes } from '@/test/sharedArgTypes';
+import { sharedArgTypes, surfaceArgTypes } from '@/test/sharedArgTypes';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
+import { Badge } from '@components/atoms/Badge';
 import { ListItem } from './ListItem';
 import readme from './README.md?raw';
 
@@ -12,11 +13,18 @@ const meta = {
     docs: { description: { component: readme.replace(/^#[^\n]*\n+/, '') } },
   },
   argTypes: {
+    ...surfaceArgTypes,
     ...sharedArgTypes('id', 'title', 'icon', 'href', 'className'),
     track: { description: '`data-track` of the row.' },
     subtitle: { description: 'Secondary text.' },
     leading: { description: 'Element before the text, instead of the icon.' },
     trailing: { description: 'Element at the end of the row.' },
+    trailingAlign: {
+      description:
+        'Where `trailing` sits: on the first line of the title, or centered in the row, for a radio.',
+      control: 'inline-radio',
+      options: ['title', 'center'],
+    },
     onClick: { description: 'Runs when pressed. Renders a button.' },
   },
 } satisfies Meta<typeof ListItem>;
@@ -52,20 +60,38 @@ export const Static: Story = {
 
 export const Menu: Story = {
   args: { title: 'Personal data' },
-  render: () => (
+  render: (args) => (
     <ul className="flex flex-col gap-2">
       <li>
-        <ListItem title="Personal data" icon="person" href="#personal" />
+        <ListItem {...args} title="Personal data" icon="person" href="#personal" />
       </li>
       <li>
-        <ListItem title="Health data" icon="medication" href="#health" />
+        <ListItem {...args} title="Health data" icon="medication" href="#health" />
       </li>
       <li>
-        <ListItem title="Family" icon="family" href="#family" />
+        <ListItem {...args} title="Family" icon="family" href="#family" />
       </li>
       <li>
-        <ListItem title="Security" icon="lock" href="#security" />
+        <ListItem {...args} title="Security" icon="lock" href="#security" />
       </li>
     </ul>
   ),
+};
+
+export const Outlined: Story = {
+  args: { ...Link.args, border: 'default', background: 'none' },
+};
+
+export const Raised: Story = {
+  args: { ...Link.args, elevation: 'floating', radius: 'card' },
+};
+
+export const CenteredTrailing: Story = {
+  args: {
+    title: 'Seven days',
+    subtitle: 'For a treatment or a second visit with the same professional',
+    icon: 'calendar',
+    trailing: <Badge>Chosen</Badge>,
+    trailingAlign: 'center',
+  },
 };

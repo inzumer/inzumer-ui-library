@@ -1,4 +1,4 @@
-import { cn } from '@utils';
+import { cn, surfaceStyles, type FrameProps } from '@utils';
 
 const rgb = (token: string, alpha = 1) => `rgb(var(${token}) / ${alpha})`;
 
@@ -84,7 +84,7 @@ const ALIGNS = {
   end: 'text-right',
 };
 
-export interface BannerStyleProps {
+export interface BannerStyleProps extends FrameProps {
   appearance?: keyof typeof APPEARANCES | undefined;
   align?: keyof typeof ALIGNS | undefined;
   overlayColor?: BannerOverlayColor | undefined;
@@ -100,6 +100,7 @@ export const bannerStyles = ({
   overlayPosition = 'left',
   isolated,
   className,
+  ...frame
 }: BannerStyleProps): string =>
   cn(
     'relative flex flex-col gap-6 overflow-hidden rounded-media bg-cover bg-center px-6 py-10 md:flex-row md:items-center md:px-12',
@@ -109,6 +110,7 @@ export const bannerStyles = ({
     appearance === 'image' && IMAGE,
     appearance === 'image' && BANNER_IMAGE_PLACEMENT[overlayPosition],
     appearance === 'image' && (overlayColor === 'white' ? DARK_TEXT : 'text-white'),
+    surfaceStyles(frame),
     className,
   );
 

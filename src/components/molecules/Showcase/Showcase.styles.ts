@@ -1,4 +1,4 @@
-import { cn } from '@utils';
+import { cn, surfaceStyles, type FrameProps } from '@utils';
 
 const ASPECTS = {
   portrait: 'aspect-3/4',
@@ -6,15 +6,20 @@ const ASPECTS = {
   landscape: 'aspect-4/3',
 };
 
-export interface ShowcaseStyleProps {
+export interface ShowcaseStyleProps extends FrameProps {
   aspect?: keyof typeof ASPECTS | undefined;
   className?: string | undefined;
 }
 
-export const showcaseStyles = ({ aspect = 'portrait', className }: ShowcaseStyleProps): string =>
+export const showcaseStyles = ({
+  aspect = 'portrait',
+  className,
+  ...frame
+}: ShowcaseStyleProps): string =>
   cn(
     'group relative isolate flex flex-col justify-end overflow-hidden rounded-media bg-(--surface-tertiary) elevation-card',
     ASPECTS[aspect],
+    surfaceStyles(frame),
     className,
   );
 
@@ -29,15 +34,15 @@ export const showcaseScrimStyles = [
 ].join(' ');
 
 export const showcaseContentStyles =
-  'flex flex-col items-start gap-1 p-4 text-(--showcase-text,#fff)';
+  'flex flex-col items-start gap-1 rounded-[inherit] p-4 text-(--showcase-text,#fff)';
 
-export const showcaseTitleStyles = 'text-lg font-bold leading-tight text-inherit';
+export const showcaseTitleStyles = 'rounded-[inherit] text-lg font-bold leading-tight text-inherit';
 
 export const showcaseSubtitleStyles = 'text-sm text-inherit opacity-90';
 
 export const showcaseLinkStyles = [
-  'text-inherit no-underline hover:text-inherit',
-  'after:absolute after:inset-0 after:z-1 after:rounded-media after:content-[""]',
+  'rounded-[inherit] text-inherit no-underline hover:text-inherit',
+  'after:absolute after:inset-0 after:z-1 after:rounded-[inherit] after:content-[""]',
   'focus-visible:outline-hidden focus-visible:after:ring-4 focus-visible:after:ring-inset focus-visible:after:ring-(--border-focus)',
 ].join(' ');
 

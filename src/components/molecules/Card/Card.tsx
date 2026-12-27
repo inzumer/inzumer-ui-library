@@ -1,4 +1,4 @@
-import { cn } from '@utils';
+import { cn, type SurfaceProps } from '@utils';
 import { forwardRef, type ForwardedRef, type HTMLAttributes } from 'react';
 import { RichText } from '@components/atoms/RichText';
 import {
@@ -10,13 +10,25 @@ import {
   cardTitleStyles,
 } from './Card.styles';
 
-export type CardProps = HTMLAttributes<HTMLDivElement> & {
-  noPadding?: boolean;
-};
+export type CardProps = HTMLAttributes<HTMLDivElement> &
+  SurfaceProps & {
+    noPadding?: boolean;
+  };
 
 export const Card = forwardRef<HTMLDivElement, CardProps>(
-  ({ className, noPadding = false, ...props }, ref) => (
-    <div ref={ref} className={cardStyles({ padding: !noPadding, className })} {...props} />
+  ({ className, noPadding = false, border, elevation, radius, background, ...props }, ref) => (
+    <div
+      ref={ref}
+      className={cardStyles({
+        padding: !noPadding,
+        border,
+        elevation,
+        radius,
+        background,
+        className,
+      })}
+      {...props}
+    />
   ),
 );
 Card.displayName = 'Card';

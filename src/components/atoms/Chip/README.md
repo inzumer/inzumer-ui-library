@@ -22,6 +22,7 @@ import { Chip } from '@inzumer/ui-library';
 
 - `pressed` — toggle state (`aria-pressed`); the pressed chip gets an inset ring in its text color.
   Leave it out for a plain action chip
+- `border`, `elevation`, `radius` — its frame, see Theming
 - `icon` — any node before the label, hidden from assistive tech: a library icon
   (`<Icon name="…" />`, see Icons) or a project's own
 - `tone` — preset colors, as in `Badge` (`neutral` by default, or `info`, `success`, `error`,

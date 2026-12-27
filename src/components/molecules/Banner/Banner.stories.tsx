@@ -1,4 +1,4 @@
-import { sharedArgTypes } from '@/test/sharedArgTypes';
+import { frameArgTypes, sharedArgTypes } from '@/test/sharedArgTypes';
 import { Button, Image } from '@components';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, within } from 'storybook/test';
@@ -18,6 +18,7 @@ const meta = {
     },
   },
   argTypes: {
+    ...frameArgTypes,
     ...sharedArgTypes('className', 'title', 'actions'),
     appearance: {
       description: 'Background style.',
@@ -128,4 +129,8 @@ export const WithDecoration: Story = {
       <span className="absolute top-1/2 left-1/2 size-[480px] -translate-1/2 rounded-full border border-white/20" />
     ),
   },
+};
+
+export const Framed: Story = {
+  args: { border: 'strong', elevation: 'card', radius: 'card' },
 };

@@ -62,6 +62,9 @@ export const Banner = forwardRef<HTMLElement, BannerProps>(
       appearance = 'subtle',
       align,
       titleVariant = 'h2',
+      border,
+      elevation,
+      radius,
       className,
       style,
       ...props
@@ -83,6 +86,9 @@ export const Banner = forwardRef<HTMLElement, BannerProps>(
           overlayColor,
           overlayPosition,
           isolated: Boolean(decoration),
+          border,
+          elevation,
+          radius,
           className,
         })}
         style={{ ...(background && { backgroundImage: background }), ...style } as CSSProperties}

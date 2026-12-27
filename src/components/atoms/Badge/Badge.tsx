@@ -32,10 +32,26 @@ export type BadgeProps = HTMLAttributes<HTMLSpanElement> &
   };
 
 export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
-  ({ size, radius, uppercase, icon, tone, colors, className, style, children, ...props }, ref) => (
+  (
+    {
+      size,
+      border,
+      elevation,
+      radius,
+      uppercase,
+      icon,
+      tone,
+      colors,
+      className,
+      style,
+      children,
+      ...props
+    },
+    ref,
+  ) => (
     <span
       ref={ref}
-      className={badgeStyles({ size, radius, uppercase, className })}
+      className={badgeStyles({ size, border, elevation, radius, uppercase, className })}
       style={badgeColorStyle({ colors, tone }, style)}
       {...props}
     >

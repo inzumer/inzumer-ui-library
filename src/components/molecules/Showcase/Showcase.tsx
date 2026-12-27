@@ -51,13 +51,20 @@ export const Showcase = forwardRef<HTMLElement, ShowcaseProps>(
       badge,
       actions,
       aspect,
+      border,
+      elevation,
+      radius,
       className,
       ...props
     },
     ref,
   ) => {
     return (
-      <article ref={ref} className={showcaseStyles({ aspect, className })} {...props}>
+      <article
+        ref={ref}
+        className={showcaseStyles({ aspect, border, elevation, radius, className })}
+        {...props}
+      >
         {media ?? (src && <Image src={src} alt={alt} className={showcaseImageStyles} />)}
         <div aria-hidden="true" className={showcaseScrimStyles} />
         <div className={showcaseContentStyles}>

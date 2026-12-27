@@ -1,21 +1,21 @@
-import { cn, idAttributes } from '@utils';
+import { cn, idAttributes, type SurfaceProps } from '@utils';
 import type { ReactNode } from 'react';
 import { Icon } from '@components/atoms/Icon';
-import { iconStyles } from '@components/atoms/Icon/Icon.styles';
 import { ChevronRightIcon, type IconName } from '@components/atoms/Icons';
 import { RichText } from '@components/atoms/RichText';
 import {
+  listItemChevronStyles,
   listItemIconStyles,
-  listItemInteractiveStyles,
   listItemLeadingStyles,
   listItemStyles,
   listItemSubtitleStyles,
   listItemTextStyles,
   listItemTitleStyles,
   listItemTrailingStyles,
+  type ListItemTrailingAlign,
 } from './ListItem.styles';
 
-export interface ListItemProps {
+export interface ListItemProps extends SurfaceProps {
   id?: string;
   track?: string;
   title: string;
@@ -23,6 +23,7 @@ export interface ListItemProps {
   icon?: IconName;
   leading?: ReactNode;
   trailing?: ReactNode;
+  trailingAlign?: ListItemTrailingAlign;
   href?: string;
   onClick?: () => void;
   className?: string;
@@ -36,19 +37,26 @@ export const ListItem = ({
   icon,
   leading,
   trailing,
+  trailingAlign = 'title',
   href,
   onClick,
+  border,
+  elevation,
+  radius,
+  background,
   className,
 }: ListItemProps) => {
   const interactive = Boolean(href ?? onClick);
-  const classes = cn(
-    listItemStyles,
-    subtitle ? 'items-start' : 'items-center',
-    interactive && listItemInteractiveStyles,
+  const classes = listItemStyles({
+    centered: !subtitle,
+    interactive,
+    border,
+    elevation,
+    radius,
+    background,
     className,
-  );
-  const end =
-    trailing ?? (interactive && <ChevronRightIcon className={iconStyles({ size: 'lg' })} />);
+  });
+  const end = trailing ?? (interactive && <ChevronRightIcon className={listItemChevronStyles} />);
   const start =
     leading ??
     (icon && (
@@ -71,7 +79,7 @@ export const ListItem = ({
           </RichText>
         )}
       </span>
-      {end && <span className={listItemTrailingStyles}>{end}</span>}
+      {end && <span className={listItemTrailingStyles({ align: trailingAlign })}>{end}</span>}
     </>
   );
 

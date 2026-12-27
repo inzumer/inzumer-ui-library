@@ -1,4 +1,4 @@
-import { sharedArgTypes } from '@/test/sharedArgTypes';
+import { frameArgTypes, sharedArgTypes } from '@/test/sharedArgTypes';
 import { Button } from '@components';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, within } from 'storybook/test';
@@ -51,6 +51,7 @@ const meta = {
     },
   },
   argTypes: {
+    ...frameArgTypes,
     ...sharedArgTypes('className', 'title', 'href', 'actions'),
     aspect: {
       description: 'Shape of the photo.',
@@ -133,4 +134,8 @@ export const Landscape: Story = {
     badge: 'Guide',
     aspect: 'landscape',
   },
+};
+
+export const Framed: Story = {
+  args: { ...Landscape.args, border: 'strong', elevation: 'floating', radius: 'control' },
 };

@@ -1,4 +1,5 @@
-import { Button } from '@components';
+import { surfaceArgTypes } from '@/test/sharedArgTypes';
+import { Button, ListItem } from '@components';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from './Card';
 import readme from './README.md?raw';
@@ -15,6 +16,7 @@ const meta = {
     },
   },
   argTypes: {
+    ...surfaceArgTypes,
     noPadding: { description: 'Removes the inner space.' },
   },
 } satisfies Meta<typeof Card>;
@@ -54,4 +56,33 @@ export const NoPadding: Story = {
       </CardHeader>
     </Card>
   ),
+};
+
+export const WithList: Story = {
+  args: { noPadding: true, border: 'strong', elevation: 'none' },
+  render: (args) => (
+    <Card {...args} className="w-80 overflow-hidden">
+      <ul className="divide-y divide-(--border-default)">
+        <li>
+          <ListItem title="Personal data" icon="person" href="#personal" radius="none" />
+        </li>
+        <li>
+          <ListItem title="Health data" icon="medication" href="#health" radius="none" />
+        </li>
+        <li>
+          <ListItem title="Security" icon="lock" href="#security" radius="none" />
+        </li>
+      </ul>
+    </Card>
+  ),
+};
+
+export const Flat: Story = {
+  args: {
+    border: 'none',
+    elevation: 'none',
+    background: 'tertiary',
+    radius: 'media',
+    children: 'Without border or shadow',
+  },
 };

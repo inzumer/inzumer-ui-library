@@ -1,7 +1,15 @@
-import { cn } from '@utils';
+import { cn, surfaceStyles, type SurfaceProps } from '@utils';
 
-export const tableContainerStyles =
-  'overflow-x-auto rounded-item border border-(--border-default) bg-(--surface-primary)';
+export interface TableContainerStyleProps extends SurfaceProps {
+  className?: string | undefined;
+}
+
+export const tableContainerStyles = ({ className, ...surface }: TableContainerStyleProps): string =>
+  cn(
+    'overflow-x-auto rounded-item border border-(--border-default) bg-(--surface-primary)',
+    surfaceStyles(surface),
+    className,
+  );
 
 export const tableStyles = 'w-full min-w-80 text-left tabular-nums';
 
