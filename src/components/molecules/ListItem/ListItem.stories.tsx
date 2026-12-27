@@ -1,6 +1,7 @@
 import { sharedArgTypes, surfaceArgTypes } from '@/test/sharedArgTypes';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
+import { Badge } from '@components/atoms/Badge';
 import { ListItem } from './ListItem';
 import readme from './README.md?raw';
 
@@ -18,6 +19,12 @@ const meta = {
     subtitle: { description: 'Secondary text.' },
     leading: { description: 'Element before the text, instead of the icon.' },
     trailing: { description: 'Element at the end of the row.' },
+    trailingAlign: {
+      description:
+        'Where `trailing` sits: on the first line of the title, or centered in the row, for a radio.',
+      control: 'inline-radio',
+      options: ['title', 'center'],
+    },
     onClick: { description: 'Runs when pressed. Renders a button.' },
   },
 } satisfies Meta<typeof ListItem>;
@@ -77,4 +84,14 @@ export const Outlined: Story = {
 
 export const Raised: Story = {
   args: { ...Link.args, elevation: 'floating', radius: 'card' },
+};
+
+export const CenteredTrailing: Story = {
+  args: {
+    title: 'Seven days',
+    subtitle: 'For a treatment or a second visit with the same professional',
+    icon: 'calendar',
+    trailing: <Badge>Chosen</Badge>,
+    trailingAlign: 'center',
+  },
 };

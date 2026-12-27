@@ -12,6 +12,7 @@ import {
   listItemTextStyles,
   listItemTitleStyles,
   listItemTrailingStyles,
+  type ListItemTrailingAlign,
 } from './ListItem.styles';
 
 export interface ListItemProps extends SurfaceProps {
@@ -22,6 +23,7 @@ export interface ListItemProps extends SurfaceProps {
   icon?: IconName;
   leading?: ReactNode;
   trailing?: ReactNode;
+  trailingAlign?: ListItemTrailingAlign;
   href?: string;
   onClick?: () => void;
   className?: string;
@@ -35,6 +37,7 @@ export const ListItem = ({
   icon,
   leading,
   trailing,
+  trailingAlign = 'title',
   href,
   onClick,
   border,
@@ -77,7 +80,7 @@ export const ListItem = ({
           </RichText>
         )}
       </span>
-      {end && <span className={listItemTrailingStyles}>{end}</span>}
+      {end && <span className={listItemTrailingStyles({ align: trailingAlign })}>{end}</span>}
     </>
   );
 

@@ -72,6 +72,26 @@ describe('ListItem', () => {
     expect(link.lastElementChild).toHaveClass('h-6', 'items-center');
   });
 
+  it('should center the trailing content in the row only when asked to', () => {
+    const { container, rerender } = render(
+      <ListItem title="Seven days" subtitle="For a treatment" trailing={<span>Chosen</span>} />,
+    );
+    const trailing = () => container.firstElementChild?.lastElementChild;
+
+    expect(trailing()).not.toHaveClass('self-center');
+
+    rerender(
+      <ListItem
+        title="Seven days"
+        subtitle="For a treatment"
+        trailing={<span>Chosen</span>}
+        trailingAlign="center"
+      />,
+    );
+
+    expect(trailing()).toHaveClass('self-center');
+  });
+
   it('should center a row that only has a title', () => {
     render(<ListItem title="Allergies" icon="allergies" href="/history/allergies" />);
     const link = screen.getByRole('link', { name: 'Allergies' });

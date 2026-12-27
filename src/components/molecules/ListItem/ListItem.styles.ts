@@ -1,5 +1,7 @@
 import { cn, surfaceStyles, type SurfaceProps } from '@utils';
 
+export type ListItemTrailingAlign = 'title' | 'center';
+
 export interface ListItemStyleProps extends SurfaceProps {
   centered?: boolean | undefined;
   interactive?: boolean | undefined;
@@ -39,4 +41,9 @@ export const listItemTitleStyles = 'font-medium';
 
 export const listItemSubtitleStyles = 'text-(--text-secondary)';
 
-export const listItemTrailingStyles = 'flex h-6 shrink-0 items-center text-(--text-secondary)';
+export interface ListItemTrailingStyleProps {
+  align?: ListItemTrailingAlign | undefined;
+}
+
+export const listItemTrailingStyles = ({ align }: ListItemTrailingStyleProps = {}): string =>
+  cn('flex h-6 shrink-0 items-center text-(--text-secondary)', align === 'center' && 'self-center');
