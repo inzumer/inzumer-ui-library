@@ -92,6 +92,14 @@ describe('ListItem', () => {
     expect(trailing()).toHaveClass('self-center');
   });
 
+  it('should draw the chevron in the color of the icon', () => {
+    const { container } = render(<ListItem title="Security" icon="lock" href="/user/security" />);
+    const color = 'text-[rgb(var(--color-primary-700))]';
+
+    expect(container.querySelector('a > span:first-child > span')).toHaveClass(color);
+    expect(container.querySelector('a > span:last-child > svg')).toHaveClass(color);
+  });
+
   it('should center a row that only has a title', () => {
     render(<ListItem title="Allergies" icon="allergies" href="/history/allergies" />);
     const link = screen.getByRole('link', { name: 'Allergies' });

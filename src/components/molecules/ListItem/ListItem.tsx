@@ -1,10 +1,10 @@
 import { cn, idAttributes, type SurfaceProps } from '@utils';
 import type { ReactNode } from 'react';
 import { Icon } from '@components/atoms/Icon';
-import { iconStyles } from '@components/atoms/Icon/Icon.styles';
 import { ChevronRightIcon, type IconName } from '@components/atoms/Icons';
 import { RichText } from '@components/atoms/RichText';
 import {
+  listItemChevronStyles,
   listItemIconStyles,
   listItemLeadingStyles,
   listItemStyles,
@@ -56,8 +56,7 @@ export const ListItem = ({
     background,
     className,
   });
-  const end =
-    trailing ?? (interactive && <ChevronRightIcon className={iconStyles({ size: 'lg' })} />);
+  const end = trailing ?? (interactive && <ChevronRightIcon className={listItemChevronStyles} />);
   const start =
     leading ??
     (icon && (

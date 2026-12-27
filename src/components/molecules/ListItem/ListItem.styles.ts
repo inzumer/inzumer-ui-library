@@ -1,4 +1,5 @@
 import { cn, surfaceStyles, type SurfaceProps } from '@utils';
+import { iconStyles } from '@components/atoms/Icon/Icon.styles';
 
 export type ListItemTrailingAlign = 'title' | 'center';
 
@@ -29,11 +30,16 @@ export const listItemStyles = ({
 
 export const listItemLeadingStyles = 'flex shrink-0';
 
-export const listItemIconStyles = [
-  'inline-center size-10 shrink-0 rounded-full',
-  'bg-[rgb(var(--color-primary-100))] text-[rgb(var(--color-primary-700))]',
-  'in-data-[color-scheme=dark]:bg-[rgb(var(--color-primary-900))] in-data-[color-scheme=dark]:text-[rgb(var(--color-primary-100))]',
-].join(' ');
+const ACCENT =
+  'text-[rgb(var(--color-primary-700))] in-data-[color-scheme=dark]:text-[rgb(var(--color-primary-100))]';
+
+export const listItemIconStyles = cn(
+  'inline-center size-10 shrink-0 rounded-full bg-[rgb(var(--color-primary-100))]',
+  'in-data-[color-scheme=dark]:bg-[rgb(var(--color-primary-900))]',
+  ACCENT,
+);
+
+export const listItemChevronStyles = cn(iconStyles({ size: 'lg' }), ACCENT);
 
 export const listItemTextStyles = 'flex min-w-0 flex-1 flex-col gap-0.5';
 
