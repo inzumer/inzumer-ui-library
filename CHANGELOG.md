@@ -1,5 +1,15 @@
 # @inzumer/ui-library
 
+## 6.21.0
+
+### Minor Changes
+
+- e19f9aa: `--carousel-buttons-color` changes the color of the side chevrons of `Carousel`.
+
+### Patch Changes
+
+- e19f9aa: The chevron of `ListItem` goes back to its secondary color.
+
 ## 6.20.0
 
 ### Minor Changes
