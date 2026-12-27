@@ -32,5 +32,4 @@ import { ListItem } from '@inzumer/ui-library';
   content sits on the first line of the title, however long the texts are, unless `trailingAlign` is
   `center`.
 - With `radius="none"` the focus ring is drawn inside, so a `Card` does not cut it.
-- The chevron has the color of the icon.
 - With only a title, the row is centered.

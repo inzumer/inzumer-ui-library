@@ -242,6 +242,15 @@ describe('Carousel', () => {
     expect(track.scrollBy).toHaveBeenCalledWith({ left: -270, behavior: 'smooth' });
   });
 
+  it('should let the page choose the color of the side chevrons', () => {
+    setup({ buttonsPosition: 'sides', indicators: false });
+    layout(0);
+    const next = screen.getByRole('button', { name: 'Next' });
+
+    expect(next).toHaveClass('text-[var(--carousel-buttons-color,var(--text-link))]');
+    expect(next).not.toHaveClass('text-(--btn-secondary-text)');
+  });
+
   it('fades only the sides that hide more cards, and nothing without side buttons', () => {
     const { unmount } = setup({ buttonsPosition: 'sides' });
     const track = layout(0);

@@ -62,6 +62,7 @@ import { Carousel, Showcase } from '@inzumer/ui-library';
   while the keyboard is on the cards, so the focus ring is always whole.
 - With `buttonsPosition="sides"` the buttons are 44px, with a 32px chevron. They sit halfway up the cards;
   `--carousel-buttons-top` moves them, for example to line up with a picture above a label.
+  `--carousel-buttons-color` changes the color of their chevrons.
   If the focused one gets hidden at the edge,
   the focus moves to the track, so keyboard users keep their place.
 - The cards keep room above and below so their shadows are never cut. On the sides, set `--carousel-bleed` to the
