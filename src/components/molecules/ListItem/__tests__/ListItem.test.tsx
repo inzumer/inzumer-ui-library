@@ -72,11 +72,43 @@ describe('ListItem', () => {
     expect(link.lastElementChild).toHaveClass('h-6', 'items-center');
   });
 
+  it('should center the trailing content in the row only when asked to', () => {
+    const { container, rerender } = render(
+      <ListItem title="Seven days" subtitle="For a treatment" trailing={<span>Chosen</span>} />,
+    );
+    const trailing = () => container.firstElementChild?.lastElementChild;
+
+    expect(trailing()).not.toHaveClass('self-center');
+
+    rerender(
+      <ListItem
+        title="Seven days"
+        subtitle="For a treatment"
+        trailing={<span>Chosen</span>}
+        trailingAlign="center"
+      />,
+    );
+
+    expect(trailing()).toHaveClass('self-center');
+  });
+
   it('should center a row that only has a title', () => {
     render(<ListItem title="Allergies" icon="allergies" href="/history/allergies" />);
     const link = screen.getByRole('link', { name: 'Allergies' });
 
     expect(link).toHaveClass('items-center');
     expect(link.firstElementChild).not.toHaveClass('mt-1.5');
+  });
+
+  it('should draw the focus ring inside when its corners are square', () => {
+    render(<ListItem title="Security" href="/user/security" radius="none" />);
+
+    expect(screen.getByRole('link')).toHaveClass('focus-ring--inset');
+  });
+
+  it('should keep the hover visible over a tertiary background', () => {
+    render(<ListItem title="Security" href="/user/security" background="tertiary" />);
+
+    expect(screen.getByRole('link')).toHaveClass('hover:bg-(--surface-secondary)');
   });
 });

@@ -1,5 +1,27 @@
 # @inzumer/ui-library
 
+## 6.21.0
+
+### Minor Changes
+
+- e19f9aa: `--carousel-buttons-color` changes the color of the side chevrons of `Carousel`.
+
+### Patch Changes
+
+- e19f9aa: The chevron of `ListItem` goes back to its secondary color.
+
+## 6.20.0
+
+### Minor Changes
+
+- 24f10d6: `Carousel` no longer cuts the shadows of its cards above and below. On the sides, the new `--carousel-bleed` variable lets the cards scroll to the edge of the screen with their whole shadow. `--carousel-gap` changes the space between them.
+- ded7bdd: `ListItem` takes `trailingAlign="center"` to center its trailing content in the row, for a radio.
+- 2b1c979: The chevron of `ListItem` has the color of its icon, in light and dark.
+- 619a77e: `Card`, `ListItem`, `Accordion`, `Table`, `Badge`, `Chip`, `Banner` and `Showcase` take `border`,
+  `elevation` and `radius`, and the first four also `background`. Without them nothing changes.
+  `surfaceStyles` gives the same classes for your own elements. A shadow in `className` now replaces the
+  one of the component.
+
 ## 6.19.0
 
 ### Minor Changes

@@ -29,10 +29,25 @@ import {
 </Card>;
 ```
 
+## A list inside
+
+The card has the border and the rows have none:
+
+```tsx
+<Card noPadding border="strong" elevation="none" className="overflow-hidden">
+  <ul className="divide-y divide-(--border-default)">
+    <li>
+      <ListItem radius="none" title="Security" icon="lock" href="/user/security" />
+    </li>
+  </ul>
+</Card>
+```
+
 ## Pieces
 
 - `Card` — the outer container. `noPadding` removes the default padding when you want to lay out
   the sub-components (or your own content) manually.
+- `border`, `elevation`, `radius`, `background` — its frame, see Theming
 - `CardHeader`, `CardContent`, `CardFooter` — plain layout sections with the right spacing baked in
 - `CardTitle` — renders `<h3>` by default; override with `as` (`h1`–`h6`)
 - `CardDescription` — secondary text under the title

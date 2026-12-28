@@ -1,11 +1,31 @@
-export const listItemStyles = [
-  'flex w-full min-h-16 gap-3 rounded-item bg-(--surface-secondary) px-4 py-3 text-left',
-].join(' ');
+import { cn, surfaceStyles, type SurfaceProps } from '@utils';
 
-export const listItemInteractiveStyles = [
-  'transition-control hover:bg-(--surface-tertiary)',
-  'focus-ring',
-].join(' ');
+export type ListItemTrailingAlign = 'title' | 'center';
+
+export interface ListItemStyleProps extends SurfaceProps {
+  centered?: boolean | undefined;
+  interactive?: boolean | undefined;
+  className?: string | undefined;
+}
+
+export const listItemStyles = ({
+  centered,
+  interactive,
+  className,
+  ...surface
+}: ListItemStyleProps): string =>
+  cn(
+    'flex w-full min-h-16 gap-3 rounded-item bg-(--surface-secondary) px-4 py-3 text-left',
+    centered ? 'items-center' : 'items-start',
+    interactive && 'transition-control focus-ring',
+    interactive && surface.radius === 'none' && 'focus-ring--inset',
+    interactive &&
+      (surface.background === 'tertiary'
+        ? 'hover:bg-(--surface-secondary)'
+        : 'hover:bg-(--surface-tertiary)'),
+    surfaceStyles(surface),
+    className,
+  );
 
 export const listItemLeadingStyles = 'flex shrink-0';
 
@@ -21,4 +41,9 @@ export const listItemTitleStyles = 'font-medium';
 
 export const listItemSubtitleStyles = 'text-(--text-secondary)';
 
-export const listItemTrailingStyles = 'flex h-6 shrink-0 items-center text-(--text-secondary)';
+export interface ListItemTrailingStyleProps {
+  align?: ListItemTrailingAlign | undefined;
+}
+
+export const listItemTrailingStyles = ({ align }: ListItemTrailingStyleProps = {}): string =>
+  cn('flex h-6 shrink-0 items-center text-(--text-secondary)', align === 'center' && 'self-center');

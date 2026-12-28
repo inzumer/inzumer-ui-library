@@ -1,37 +1,28 @@
-import { cn } from '@utils';
+import { cn, surfaceStyles, type FrameProps } from '@utils';
 
 const SIZES = {
   sm: 'gap-1.5 px-2.5 py-1 text-xs font-bold',
   md: 'touch-target--height gap-2 px-4 text-sm font-semibold',
 };
 
-const RADII = {
-  none: 'rounded-none',
-  sm: 'rounded-sm',
-  md: 'rounded-md',
-  lg: 'rounded-lg',
-  full: 'rounded-full',
-};
-
-export interface BadgeStyleProps {
+export interface BadgeStyleProps extends FrameProps {
   size?: keyof typeof SIZES | undefined;
-  radius?: keyof typeof RADII | undefined;
   uppercase?: boolean | undefined;
   className?: string | undefined;
 }
 
 export const badgeStyles = ({
   size = 'sm',
-  radius = 'full',
   uppercase,
   className,
+  ...frame
 }: BadgeStyleProps): string =>
   cn(
-    'inline-flex items-center',
+    'inline-flex items-center rounded-full',
     'bg-(--badge-bg,var(--surface-secondary)) text-(--badge-text,var(--text-primary))',
     SIZES[size],
-    RADII[radius],
     uppercase && 'uppercase tracking-wide',
+    surfaceStyles(frame),
     className,
   );
 

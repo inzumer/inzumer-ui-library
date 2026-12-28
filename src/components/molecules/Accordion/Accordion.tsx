@@ -1,4 +1,4 @@
-import { cn, idAttributes } from '@utils';
+import { cn, idAttributes, type SurfaceProps } from '@utils';
 import { forwardRef, type DetailsHTMLAttributes, type ReactNode } from 'react';
 import { iconStyles } from '@components/atoms/Icon/Icon.styles';
 import { ExpandMoreIcon } from '@components/atoms/Icons';
@@ -9,13 +9,14 @@ import {
   accordionSummaryStyles,
 } from './Accordion.styles';
 
-export type AccordionProps = Omit<DetailsHTMLAttributes<HTMLDetailsElement>, 'title'> & {
-  summary: ReactNode;
-  summaryId?: string;
-  summaryTrack?: string;
-  summaryClassName?: string;
-  contentClassName?: string;
-};
+export type AccordionProps = Omit<DetailsHTMLAttributes<HTMLDetailsElement>, 'title'> &
+  SurfaceProps & {
+    summary: ReactNode;
+    summaryId?: string;
+    summaryTrack?: string;
+    summaryClassName?: string;
+    contentClassName?: string;
+  };
 
 export const Accordion = forwardRef<HTMLDetailsElement, AccordionProps>(
   (
@@ -25,13 +26,21 @@ export const Accordion = forwardRef<HTMLDetailsElement, AccordionProps>(
       summaryTrack,
       summaryClassName,
       contentClassName,
+      border,
+      elevation,
+      radius,
+      background,
       className,
       children,
       ...props
     },
     ref,
   ) => (
-    <details ref={ref} className={cn(accordionStyles, className)} {...props}>
+    <details
+      ref={ref}
+      className={accordionStyles({ border, elevation, radius, background, className })}
+      {...props}
+    >
       <summary
         {...idAttributes(summaryId, summaryTrack)}
         className={cn(accordionSummaryStyles, summaryClassName)}

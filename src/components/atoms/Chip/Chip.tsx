@@ -4,19 +4,34 @@ import { badgeColorStyle, BadgeIcon, type BadgeColors } from '@components/atoms/
 import { chipStyles, type ChipStyleProps } from './Chip.styles';
 
 export type ChipProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type'> &
-  Pick<ChipStyleProps, 'radius' | 'pressed'> & {
+  Omit<ChipStyleProps, 'className'> & {
     icon?: ReactNode | undefined;
     tone?: PillTone | undefined;
     colors?: BadgeColors | undefined;
   };
 
 export const Chip = forwardRef<HTMLButtonElement, ChipProps>(
-  ({ pressed, radius, icon, tone, colors, className, style, children, ...props }, ref) => (
+  (
+    {
+      pressed,
+      border,
+      elevation,
+      radius,
+      icon,
+      tone,
+      colors,
+      className,
+      style,
+      children,
+      ...props
+    },
+    ref,
+  ) => (
     <button
       ref={ref}
       type="button"
       aria-pressed={pressed}
-      className={chipStyles({ radius, pressed, className })}
+      className={chipStyles({ pressed, border, elevation, radius, className })}
       style={badgeColorStyle({ colors, tone }, style)}
       data-testid={props.id}
       {...props}

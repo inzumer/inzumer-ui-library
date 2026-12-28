@@ -50,3 +50,30 @@ export const sharedArgTypes = <Prop extends SharedProp>(...props: Prop[]): ArgTy
   Object.fromEntries(
     props.map((prop) => [prop, { description: DESCRIPTIONS[prop] }]),
   ) as ArgTypes<Prop>;
+
+export const frameArgTypes = {
+  border: {
+    description: 'Line around it. `none` removes it.',
+    control: 'select',
+    options: ['none', 'default', 'strong'],
+  },
+  elevation: {
+    description: 'Shadow. `none` removes it.',
+    control: 'select',
+    options: ['none', 'card', 'floating', 'overlay'],
+  },
+  radius: {
+    description: DESCRIPTIONS.radius,
+    control: 'select',
+    options: ['none', 'sm', 'md', 'lg', 'full', 'control', 'item', 'card', 'media'],
+  },
+} as const;
+
+export const surfaceArgTypes = {
+  ...frameArgTypes,
+  background: {
+    description: 'Surface color. `none` shows what is behind.',
+    control: 'select',
+    options: ['none', 'primary', 'secondary', 'tertiary'],
+  },
+} as const;

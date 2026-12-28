@@ -1,4 +1,4 @@
-import { cn } from '@utils';
+import { cn, type SurfaceProps } from '@utils';
 import {
   forwardRef,
   type HTMLAttributes,
@@ -17,15 +17,38 @@ import {
   type TableCellStyleProps,
 } from './Table.styles';
 
-export type TableProps = TableHTMLAttributes<HTMLTableElement> & {
-  caption?: ReactNode;
-  captionHidden?: boolean;
-  containerClassName?: string;
-};
+export type TableProps = Omit<TableHTMLAttributes<HTMLTableElement>, 'border'> &
+  SurfaceProps & {
+    caption?: ReactNode;
+    captionHidden?: boolean;
+    containerClassName?: string;
+  };
 
 export const Table = forwardRef<HTMLTableElement, TableProps>(
-  ({ caption, captionHidden = false, containerClassName, className, children, ...props }, ref) => (
-    <div className={cn(tableContainerStyles, containerClassName)}>
+  (
+    {
+      caption,
+      captionHidden = false,
+      containerClassName,
+      border,
+      elevation,
+      radius,
+      background,
+      className,
+      children,
+      ...props
+    },
+    ref,
+  ) => (
+    <div
+      className={tableContainerStyles({
+        border,
+        elevation,
+        radius,
+        background,
+        className: containerClassName,
+      })}
+    >
       <table ref={ref} className={cn(tableStyles, className)} {...props}>
         {caption && (
           <caption className={tableCaptionStyles({ hidden: captionHidden })}>{caption}</caption>

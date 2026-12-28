@@ -1,3 +1,4 @@
+import { surfaceArgTypes } from '@/test/sharedArgTypes';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import { Accordion } from './Accordion';
@@ -15,6 +16,7 @@ const meta = {
     },
   },
   argTypes: {
+    ...surfaceArgTypes,
     summary: { description: 'Text of the row that opens the content.', control: 'text' },
     summaryId: { description: '`id` and `data-testid` of the row.' },
     summaryTrack: { description: '`data-track` of the row.' },
@@ -47,4 +49,15 @@ export const Default: Story = {
 
 export const OpenByDefault: Story = {
   args: { ...Default.args, open: true },
+};
+
+export const Framed: Story = {
+  args: {
+    ...Default.args,
+    open: true,
+    border: 'default',
+    radius: 'item',
+    background: 'primary',
+    contentClassName: 'pb-3',
+  },
 };

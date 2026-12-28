@@ -25,6 +25,8 @@ describe('cn', () => {
   it.each([
     ['rounded-control', 'rounded-full'],
     ['rounded-full', 'rounded-card'],
+    ['elevation-card', 'shadow-none'],
+    ['shadow-md', 'elevation-overlay'],
     ['pb-safe-4', 'pb-6'],
     ['p-6', 'p-2'],
     ['transition-control', 'transition-panel'],
