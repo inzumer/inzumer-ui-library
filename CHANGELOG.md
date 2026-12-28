@@ -1,5 +1,11 @@
 # @inzumer/ui-library
 
+## 6.21.1
+
+### Patch Changes
+
+- 95b9473: The `pediatrics` icon is now a baby's face.
+
 ## 6.21.0
 
 ### Minor Changes
