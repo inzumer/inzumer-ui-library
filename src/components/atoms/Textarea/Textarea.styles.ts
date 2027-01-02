@@ -1,5 +1,6 @@
 import { cn } from '@utils';
 import { FIELD_STATES, fieldControlStyles } from '@components/atoms/Field/Field.styles';
+import { scrollbarStyles } from '@styles/scrollbar';
 
 const SIZES = {
   sm: 'min-h-8 text-xs',
@@ -28,6 +29,7 @@ export const textareaStyles = ({
   cn(
     fieldControlStyles,
     'max-h-80 px-3 py-2',
+    scrollbarStyles,
     'placeholder:text-(--input-placeholder)',
     FIELD_STATES[state],
     SIZES[inputSize],

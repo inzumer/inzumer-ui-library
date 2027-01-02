@@ -1,4 +1,5 @@
 import { cn, surfaceStyles, type SurfaceProps } from '@utils';
+import { scrollbarStyles } from '@styles/scrollbar';
 
 export interface TableContainerStyleProps extends SurfaceProps {
   className?: string | undefined;
@@ -7,6 +8,7 @@ export interface TableContainerStyleProps extends SurfaceProps {
 export const tableContainerStyles = ({ className, ...surface }: TableContainerStyleProps): string =>
   cn(
     'overflow-x-auto rounded-item border border-(--border-default) bg-(--surface-primary)',
+    scrollbarStyles,
     surfaceStyles(surface),
     className,
   );
