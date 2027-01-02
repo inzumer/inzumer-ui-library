@@ -44,3 +44,4 @@ import { SearchDropdown } from '@inzumer/ui-library';
 - The text cursor only shows while the list is open: after picking, the field keeps the focus and its
   ring, without a blinking cursor.
 - The panel scrolls into view when it opens and when the phone keyboard changes the visible area.
+- The list fades and slides when it opens and closes, like the one of `Dropdown`.

@@ -15,10 +15,24 @@ export const dropdownPanelStyles = [
   'focus:outline-hidden',
 ].join(' ');
 
+export const dropdownScrollStyles = cn(
+  'max-h-[240px] overflow-y-auto pointer-fine:has-[li:nth-child(6)]:pr-px',
+  scrollbarStyles,
+);
+
+export const DROPDOWN_EXIT_MS = 200;
+
+export const dropdownMotionStyles = [
+  'transition-[opacity,translate,display] transition-discrete duration-200 ease-out motion-reduce:transition-none',
+  'starting:-translate-y-2 starting:opacity-0',
+  '[&[hidden]]:pointer-events-none [&[hidden]]:-translate-y-2 [&[hidden]]:opacity-0',
+].join(' ');
+
 export const dropdownListStyles = cn(
   dropdownPanelStyles,
-  'right-0 left-0 max-h-[240px] overflow-y-auto',
-  scrollbarStyles,
+  dropdownScrollStyles,
+  dropdownMotionStyles,
+  'right-0 left-0',
 );
 
 export interface DropdownOptionStyleProps {

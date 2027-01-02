@@ -2,6 +2,7 @@ import { useDismissableLayer, useEmailSuggestions } from '@hooks';
 import {
   forwardRef,
   useCallback,
+  useEffect,
   useId,
   useRef,
   useState,
@@ -71,6 +72,15 @@ export const EmailInput = forwardRef<HTMLInputElement, EmailInputProps>(
     const [activeIndex, setActiveIndex] = useState(-1);
     const activeOptionIndex = activeIndex < suggestions.length ? activeIndex : -1;
     const isOpen = open && suggestions.length > 0 && !disabled;
+
+    const lastSuggestions = useRef(suggestions);
+    const listedSuggestions = isOpen ? suggestions : lastSuggestions.current;
+
+    useEffect(() => {
+      if (isOpen) {
+        lastSuggestions.current = suggestions;
+      }
+    }, [isOpen, suggestions]);
 
     const close = useCallback(() => setOpen(false), []);
     useDismissableLayer(isOpen, close, containerRef);
@@ -182,7 +192,7 @@ export const EmailInput = forwardRef<HTMLInputElement, EmailInputProps>(
             hidden={!isOpen}
             className={dropdownListStyles}
           >
-            {suggestions.map((suggestion, index) => (
+            {listedSuggestions.map((suggestion, index) => (
               <li
                 key={suggestion}
                 id={`${id}-option-${index}`}

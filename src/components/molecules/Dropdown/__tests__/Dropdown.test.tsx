@@ -36,6 +36,7 @@ describe('Dropdown', () => {
     await userEvent.click(trigger());
     expect(screen.getByRole('listbox')).toHaveClass(
       'overflow-y-auto',
+      'pointer-fine:has-[li:nth-child(6)]:pr-px',
       'scrollbar-thin',
       'scrollbar-thumb-(--input-border)',
       'scrollbar-track-transparent',
