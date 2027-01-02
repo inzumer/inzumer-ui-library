@@ -1,5 +1,5 @@
 import { SearchDropdown } from '@components';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -58,6 +58,21 @@ describe('SearchDropdown', () => {
     expect(screen.getByRole('option', { name: 'Argentina' })).toHaveAttribute(
       'data-track',
       'profile.data.option.ar',
+    );
+  });
+
+  it('keeps the filtered options while the list fades out, and then removes them', async () => {
+    const user = userEvent.setup();
+    render(<Harness />);
+    await user.click(field());
+    await user.keyboard('jap');
+    await user.keyboard('{Escape}');
+
+    const fading = screen.getAllByRole('option', { hidden: true });
+    expect(fading.map((option) => option.textContent)).toEqual(['Japón']);
+    expect(field()).not.toHaveAttribute('aria-activedescendant');
+    await waitFor(() =>
+      expect(screen.queryByRole('option', { hidden: true })).not.toBeInTheDocument(),
     );
   });
 

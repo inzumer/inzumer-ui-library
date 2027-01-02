@@ -20,7 +20,20 @@ export const dropdownScrollStyles = cn(
   scrollbarStyles,
 );
 
-export const dropdownListStyles = cn(dropdownPanelStyles, dropdownScrollStyles, 'right-0 left-0');
+export const DROPDOWN_EXIT_MS = 200;
+
+export const dropdownMotionStyles = [
+  'transition-[opacity,translate,display] transition-discrete duration-200 ease-out motion-reduce:transition-none',
+  'starting:-translate-y-2 starting:opacity-0',
+  '[&[hidden]]:pointer-events-none [&[hidden]]:-translate-y-2 [&[hidden]]:opacity-0',
+].join(' ');
+
+export const dropdownListStyles = cn(
+  dropdownPanelStyles,
+  dropdownScrollStyles,
+  dropdownMotionStyles,
+  'right-0 left-0',
+);
 
 export interface DropdownOptionStyleProps {
   active?: boolean | undefined;

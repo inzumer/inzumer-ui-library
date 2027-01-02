@@ -1,11 +1,16 @@
 import { cn } from '@utils';
-import { dropdownPanelStyles, dropdownScrollStyles } from '../Dropdown/Dropdown.styles';
+import {
+  dropdownMotionStyles,
+  dropdownPanelStyles,
+  dropdownScrollStyles,
+} from '../Dropdown/Dropdown.styles';
 
 export const searchDropdownFieldStyles = 'cursor-pointer truncate pr-10';
 
 export const searchDropdownPanelStyles = cn(
   dropdownPanelStyles,
   dropdownScrollStyles,
+  dropdownMotionStyles,
   'inset-x-0 scroll-mb-24 overscroll-contain',
 );
 

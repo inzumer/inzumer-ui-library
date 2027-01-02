@@ -41,6 +41,18 @@ describe('EmailInput', () => {
     expect(input).toHaveAttribute('aria-expanded', 'false');
   });
 
+  it('keeps the suggestions while the list fades out', async () => {
+    const user = userEvent.setup();
+    render(<Harness />);
+    const input = screen.getByRole('combobox', { name: 'Email' });
+
+    await user.type(input, 'ana@gm');
+    await user.clear(input);
+
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+    expect(screen.getByRole('option', { name: 'ana@gmail.com', hidden: true })).toBeInTheDocument();
+  });
+
   it('selects a suggestion with a pointer', async () => {
     const user = userEvent.setup();
     render(<Harness />);

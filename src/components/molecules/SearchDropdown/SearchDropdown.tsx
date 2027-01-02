@@ -1,4 +1,4 @@
-import { useDismissableLayer } from '@hooks';
+import { useDelayedUnmount, useDismissableLayer } from '@hooks';
 import { cn, idAttributes } from '@utils';
 import {
   forwardRef,
@@ -22,6 +22,7 @@ import { RichText } from '@components/atoms/RichText';
 import { selectChevronStyles } from '@components/atoms/Select/Select.styles';
 import type { DropdownOption } from '../Dropdown';
 import {
+  DROPDOWN_EXIT_MS,
   dropdownCheckStyles,
   dropdownChevronStyles,
   dropdownOptionStyles,
@@ -88,16 +89,19 @@ export const SearchDropdown = forwardRef<HTMLInputElement, SearchDropdownProps>(
     const panelRef = useRef<HTMLDivElement>(null);
     const listRef = useRef<HTMLUListElement>(null);
     const [query, setQuery] = useState<string | null>(null);
+    const [lastQuery, setLastQuery] = useState('');
     const [activeIndex, setActiveIndex] = useState(0);
 
     const open = query !== null;
+    const { mounted } = useDelayedUnmount(open, DROPDOWN_EXIT_MS);
+    const listed = open || mounted;
     const fallback = placeholder ? undefined : options[0];
     const selected = options.find((option) => option.value === value) ?? fallback;
     const selectedLabel = selected?.label ?? '';
-    const results = open
-      ? options.filter((option) => searchable(option.label).includes(searchable(query)))
+    const results = listed
+      ? options.filter((option) => searchable(option.label).includes(searchable(lastQuery)))
       : [];
-    const activeOption = results[activeIndex];
+    const activeOption = open ? results[activeIndex] : undefined;
     const labelInset = rounded ? fieldLabelInsets[inputSize ?? 'md'] : undefined;
 
     const closeList = useCallback(() => setQuery(null), []);
@@ -122,9 +126,14 @@ export const SearchDropdown = forwardRef<HTMLInputElement, SearchDropdownProps>(
       listRef.current?.children[activeIndex]?.scrollIntoView?.({ block: 'nearest' });
     }, [activeIndex, query]);
 
+    const filterBy = (text: string) => {
+      setQuery(text);
+      setLastQuery(text);
+    };
+
     const openList = () => {
       setActiveIndex(selected ? options.indexOf(selected) : 0);
-      setQuery('');
+      filterBy('');
     };
 
     const toggleList = open ? closeList : openList;
@@ -139,7 +148,7 @@ export const SearchDropdown = forwardRef<HTMLInputElement, SearchDropdownProps>(
 
     const search = ({ target }: ChangeEvent<HTMLInputElement>) => {
       setActiveIndex(0);
-      setQuery(open ? target.value : target.value.replace(selectedLabel, ''));
+      filterBy(open ? target.value : target.value.replace(selectedLabel, ''));
     };
 
     const closedKeys: Record<string, () => void> = {
@@ -242,7 +251,7 @@ export const SearchDropdown = forwardRef<HTMLInputElement, SearchDropdownProps>(
               ))}
             </ul>
             <div role="status">
-              {open && results.length === 0 && (
+              {listed && results.length === 0 && (
                 <RichText variant="s3" className={searchDropdownEmptyStyles}>
                   {emptyText}
                 </RichText>

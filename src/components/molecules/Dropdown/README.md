@@ -42,3 +42,4 @@ import { Dropdown } from '@inzumer/ui-library';
 - Keyboard: arrows, Home/End, Enter/Space to open and pick, Escape or Tab to close, and a letter
   jumps to the next option starting with it.
 - Short lists only (no search). With more than five options, use `SearchDropdown`.
+- The list fades and slides when it opens and closes, 200 ms, and appears at once with reduced motion.
