@@ -37,7 +37,7 @@ describe('Dropdown', () => {
     expect(screen.getByRole('listbox')).toHaveClass(
       'overflow-y-auto',
       'scrollbar-thin',
-      'scrollbar-thumb-(--input-border)',
+      'scrollbar-thumb-(--btn-primary-bg)',
       'scrollbar-track-transparent',
     );
   });
