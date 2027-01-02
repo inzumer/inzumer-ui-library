@@ -46,6 +46,10 @@
       "types": "./dist/components/atoms/Button/index.d.ts",
       "import": "./dist/components/atoms/Button/index.js"
     },
+    "./chart-legend": {
+      "types": "./dist/components/atoms/ChartLegend/index.d.ts",
+      "import": "./dist/components/atoms/ChartLegend/index.js"
+    },
     "./checkbox": {
       "types": "./dist/components/atoms/Checkbox/index.d.ts",
       "import": "./dist/components/atoms/Checkbox/index.js"
@@ -98,6 +102,10 @@
       "types": "./dist/components/atoms/Skeleton/index.d.ts",
       "import": "./dist/components/atoms/Skeleton/index.js"
     },
+    "./stat": {
+      "types": "./dist/components/atoms/Stat/index.d.ts",
+      "import": "./dist/components/atoms/Stat/index.js"
+    },
     "./switch": {
       "types": "./dist/components/atoms/Switch/index.d.ts",
       "import": "./dist/components/atoms/Switch/index.js"
@@ -113,6 +121,10 @@
     "./banner": {
       "types": "./dist/components/molecules/Banner/index.d.ts",
       "import": "./dist/components/molecules/Banner/index.js"
+    },
+    "./bar-chart": {
+      "types": "./dist/components/molecules/BarChart/index.d.ts",
+      "import": "./dist/components/molecules/BarChart/index.js"
     },
     "./bottom-sheet": {
       "types": "./dist/components/molecules/BottomSheet/index.d.ts",
@@ -134,6 +146,10 @@
       "types": "./dist/components/molecules/Carousel/index.d.ts",
       "import": "./dist/components/molecules/Carousel/index.js"
     },
+    "./column-chart": {
+      "types": "./dist/components/molecules/ColumnChart/index.d.ts",
+      "import": "./dist/components/molecules/ColumnChart/index.js"
+    },
     "./date-input": {
       "types": "./dist/components/molecules/DateInput/index.d.ts",
       "import": "./dist/components/molecules/DateInput/index.js"
@@ -150,6 +166,10 @@
       "types": "./dist/components/molecules/EmailInput/index.d.ts",
       "import": "./dist/components/molecules/EmailInput/index.js"
     },
+    "./figure": {
+      "types": "./dist/components/molecules/Figure/index.d.ts",
+      "import": "./dist/components/molecules/Figure/index.js"
+    },
     "./filter": {
       "types": "./dist/components/molecules/Filter/index.d.ts",
       "import": "./dist/components/molecules/Filter/index.js"
@@ -157,6 +177,10 @@
     "./language": {
       "types": "./dist/components/molecules/Language/index.d.ts",
       "import": "./dist/components/molecules/Language/index.js"
+    },
+    "./line-chart": {
+      "types": "./dist/components/molecules/LineChart/index.d.ts",
+      "import": "./dist/components/molecules/LineChart/index.js"
     },
     "./list-item": {
       "types": "./dist/components/molecules/ListItem/index.d.ts",
@@ -169,6 +193,10 @@
     "./modal": {
       "types": "./dist/components/molecules/Modal/index.d.ts",
       "import": "./dist/components/molecules/Modal/index.js"
+    },
+    "./pie-chart": {
+      "types": "./dist/components/molecules/PieChart/index.d.ts",
+      "import": "./dist/components/molecules/PieChart/index.js"
     },
     "./search-dropdown": {
       "types": "./dist/components/molecules/SearchDropdown/index.d.ts",
