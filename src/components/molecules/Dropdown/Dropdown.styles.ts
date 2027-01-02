@@ -15,11 +15,12 @@ export const dropdownPanelStyles = [
   'focus:outline-hidden',
 ].join(' ');
 
-export const dropdownListStyles = cn(
-  dropdownPanelStyles,
-  'right-0 left-0 max-h-[240px] overflow-y-auto',
+export const dropdownScrollStyles = cn(
+  'max-h-[240px] overflow-y-auto pointer-fine:has-[li:nth-child(6)]:pr-px',
   scrollbarStyles,
 );
+
+export const dropdownListStyles = cn(dropdownPanelStyles, dropdownScrollStyles, 'right-0 left-0');
 
 export interface DropdownOptionStyleProps {
   active?: boolean | undefined;
