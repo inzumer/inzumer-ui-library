@@ -4,7 +4,7 @@ import { build } from 'vite';
 
 const DEFAULT_LIMIT_KB = 13;
 const LIMITS_KB = {
-  '.': 62,
+  '.': 66,
   './bottom-sheet': 15,
   './calendar': 18,
   './carousel': 16,
@@ -14,12 +14,15 @@ const LIMITS_KB = {
   './drawer': 15,
   './dropdown': 15,
   './email-input': 15,
+  './figure': 15,
   './filter': 15,
   './icon': 24,
   './input': 17,
+  './line-chart': 15,
   './list-item': 25,
   './modal': 16,
   './navbar': 17,
+  './pie-chart': 15,
   './search-dropdown': 15,
   './signature-input': 16,
   './stories': 17,

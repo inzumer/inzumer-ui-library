@@ -1,5 +1,6 @@
 export * from './Badge';
 export * from './Button';
+export * from './ChartLegend';
 export * from './Checkbox';
 export * from './Chip';
 export * from './Field';
@@ -13,5 +14,6 @@ export * from './Loader';
 export * from './RichText';
 export * from './Select';
 export * from './Skeleton';
+export * from './Stat';
 export * from './Switch';
 export * from './Textarea';

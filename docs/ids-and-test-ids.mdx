@@ -99,6 +99,9 @@ itself have their own props:
 | `Calendar`                           | `buttonIds` (`previous`, `next`, `title`, `today`, `clear`) | `buttonTracks` (same keys); days are never tracked                        |
 | `Input type="calendar"`              | `buttonIds` (those of `Calendar` and `open`)                | `buttonTracks` (same keys); days are never tracked                        |
 | `SignatureInput`                     | `id`, `buttonIds` (`upload`, `clear`)                       | `data-track`, `buttonTracks` (same keys)                                  |
+| `Figure`                             | `tableButtonId`                                             | `tableButtonTrack`                                                        |
+| `LineChart`                          | `inputId`                                                   | `inputTrack`                                                              |
+| `PieChart`                           | `items[].buttonId`, `backId`                                | `items[].track`, `backTrack`                                              |
 | `Dropdown`, `SearchDropdown` options | `<id>-option-<n>`                                           | `options[].track`                                                         |
 
 ## In Google Tag Manager
