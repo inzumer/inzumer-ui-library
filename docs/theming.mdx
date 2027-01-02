@@ -34,14 +34,14 @@ Texts need 7:1 of contrast: `--text-*`, `--btn-*-text` over its background, `--b
 
 ## Scrollbars
 
-Areas that scroll inside a component have a thin bar in the main color, `--btn-primary-bg`. The page
+Areas that scroll inside a component have a thin bar in the color of `--input-border`. The page
 and your own areas keep the one of the browser. To match them:
 
 ```css
 @layer base {
   * {
     scrollbar-width: thin;
-    scrollbar-color: var(--btn-primary-bg) transparent;
+    scrollbar-color: var(--input-border) transparent;
   }
 }
 ```

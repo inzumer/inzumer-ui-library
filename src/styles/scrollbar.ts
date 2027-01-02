@@ -1,2 +1,2 @@
 export const scrollbarStyles =
-  'scrollbar-thin scrollbar-thumb-(--btn-primary-bg) scrollbar-track-transparent';
+  'scrollbar-thin scrollbar-thumb-(--input-border) scrollbar-track-transparent';
