@@ -1,5 +1,12 @@
 # @inzumer/ui-library
 
+## 6.21.3
+
+### Patch Changes
+
+- 0b80c09: The options of `Dropdown`, `SearchDropdown` and `EmailInput` leave less space before the scrollbar.
+- 562eca1: The lists of `Dropdown`, `SearchDropdown` and `EmailInput` fade and slide when they open and close, in 200 ms. With reduced motion they appear at once.
+
 ## 6.21.2
 
 ### Patch Changes
