@@ -1,5 +1,11 @@
 # @inzumer/ui-library
 
+## 6.21.2
+
+### Patch Changes
+
+- 7bf6775: Scrolling areas use a thin scrollbar with the colors of the theme instead of the one of the browser: the lists of `Dropdown`, `SearchDropdown` and `EmailInput`, and `Calendar`, `Modal`, `BottomSheet`, `Drawer`, `Table`, `Textarea`, `Navbar` and `Marquee`. The bar reads `--input-border`.
+
 ## 6.21.1
 
 ### Patch Changes
