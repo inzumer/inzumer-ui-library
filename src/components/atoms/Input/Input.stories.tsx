@@ -1,7 +1,7 @@
 import { sharedArgTypes } from '@/test/sharedArgTypes';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { EmailInput } from '@components/molecules/EmailInput';
 import { Input } from './Input';
 import readme from './README.md?raw';
@@ -164,7 +164,9 @@ export const Email: Story = {
     const canvas = within(canvasElement);
     const input = canvas.getByRole('combobox', { name: 'Email' });
     await userEvent.type(input, 'ana@gm');
-    await expect(canvas.getByRole('option', { name: 'ana@gmail.com' })).toBeVisible();
+    await waitFor(() =>
+      expect(canvas.getByRole('option', { name: 'ana@gmail.com' })).toBeVisible(),
+    );
     await userEvent.keyboard('{ArrowDown}{Enter}');
     await expect(input).toHaveValue('ana@gmail.com');
   },
