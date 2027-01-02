@@ -1,4 +1,5 @@
 import { cn } from '@utils';
+import { scrollbarStyles } from '@styles/scrollbar';
 
 export interface ModalOverlayStyleProps {
   visible?: boolean | undefined;
@@ -33,6 +34,6 @@ export const modalPanelStyles = ({
 
 export const modalTitleStyles = 'mb-4 shrink-0 panel__title';
 
-export const modalBodyStyles = 'panel__body focus-ring--inset';
+export const modalBodyStyles = cn('panel__body focus-ring--inset', scrollbarStyles);
 
 export const modalFooterStyles = 'panel__footer flex-wrap';

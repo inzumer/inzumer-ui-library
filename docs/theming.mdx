@@ -32,6 +32,15 @@ Texts need 7:1 of contrast: `--text-*`, `--btn-*-text` over its background, `--b
 <html data-color-scheme="dark"></html>
 ```
 
+## Scrollbars
+
+Areas that scroll inside a component have a thin bar in the color of `--input-border`. The page and
+your own areas keep the one of the browser. To match them:
+
+```css
+@import '@inzumer/tokens/css/scrollbar' layer(base);
+```
+
 ## At runtime
 
 For a theme picker, or colors that arrive from an API:

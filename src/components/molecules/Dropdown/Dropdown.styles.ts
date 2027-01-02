@@ -1,4 +1,5 @@
 import { cn } from '@utils';
+import { scrollbarStyles } from '@styles/scrollbar';
 
 export const dropdownTriggerStyles = 'items-center text-left';
 
@@ -14,7 +15,11 @@ export const dropdownPanelStyles = [
   'focus:outline-hidden',
 ].join(' ');
 
-export const dropdownListStyles = `${dropdownPanelStyles} left-0 right-0 max-h-[240px] overflow-y-auto`;
+export const dropdownListStyles = cn(
+  dropdownPanelStyles,
+  'right-0 left-0 max-h-[240px] overflow-y-auto',
+  scrollbarStyles,
+);
 
 export interface DropdownOptionStyleProps {
   active?: boolean | undefined;

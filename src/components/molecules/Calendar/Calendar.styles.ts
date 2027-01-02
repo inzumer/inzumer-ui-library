@@ -1,4 +1,5 @@
 import { cn } from '@utils';
+import { scrollbarStyles } from '@styles/scrollbar';
 
 const shapeStyles = (rounded: boolean | undefined) =>
   rounded ? 'rounded-full' : 'rounded-control';
@@ -27,8 +28,10 @@ export const calendarDayCellStyles = 'relative p-0 text-center';
 export const calendarMonthsStyles =
   'grid h-[calc(theme(spacing.72)_+_theme(spacing.2))] grid-cols-3 content-evenly gap-2';
 
-export const calendarYearsStyles =
-  'relative grid h-[calc(theme(spacing.72)_+_theme(spacing.2))] grid-cols-4 content-start gap-1 overflow-y-auto overscroll-contain p-1';
+export const calendarYearsStyles = cn(
+  'relative grid h-[calc(theme(spacing.72)_+_theme(spacing.2))] grid-cols-4 content-start gap-1 overflow-y-auto overscroll-contain p-1',
+  scrollbarStyles,
+);
 
 const CELL_KINDS = {
   day: 'touch-target max-w-full',

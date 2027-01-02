@@ -31,6 +31,17 @@ const Harness = ({ onChange = vi.fn(), ...props }: Partial<Parameters<typeof Dro
 const trigger = () => screen.getByRole('combobox', { name: /Currency/ });
 
 describe('Dropdown', () => {
+  it('scrolls its list with the scrollbar of the theme', async () => {
+    render(<Harness />);
+    await userEvent.click(trigger());
+    expect(screen.getByRole('listbox')).toHaveClass(
+      'overflow-y-auto',
+      'scrollbar-thin',
+      'scrollbar-thumb-(--input-border)',
+      'scrollbar-track-transparent',
+    );
+  });
+
   it('shows the label and the selected option, closed', () => {
     render(<Harness />);
     expect(trigger()).toHaveTextContent('ARS — Argentine peso');

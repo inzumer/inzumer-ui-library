@@ -1,4 +1,5 @@
 import { cn } from '@utils';
+import { scrollbarStyles } from '@styles/scrollbar';
 
 export interface BottomSheetOverlayStyleProps {
   visible?: boolean | undefined;
@@ -40,6 +41,6 @@ export const bottomSheetHandleStyles = 'h-1.5 w-10 rounded-full bg-(--border-str
 
 export const bottomSheetTitleStyles = 'mb-4 shrink-0 panel__title';
 
-export const bottomSheetBodyStyles = 'panel__body focus-ring--inset';
+export const bottomSheetBodyStyles = cn('panel__body focus-ring--inset', scrollbarStyles);
 
 export const bottomSheetFooterStyles = 'panel__footer';

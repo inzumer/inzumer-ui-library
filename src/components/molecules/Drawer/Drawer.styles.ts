@@ -1,4 +1,5 @@
 import { cn } from '@utils';
+import { scrollbarStyles } from '@styles/scrollbar';
 
 export interface DrawerOverlayStyleProps {
   visible?: boolean | undefined;
@@ -42,6 +43,7 @@ export const drawerPanelStyles = ({
 }: DrawerPanelStyleProps): string =>
   cn(
     'absolute inset-y-0 flex w-full flex-col gap-6 overflow-y-auto overscroll-contain',
+    scrollbarStyles,
     'pt-safe-4 pb-safe-4',
     'border-(--border-default) bg-(--surface-primary) p-6 elevation-overlay--side',
     'transition-panel focus-ring--inset',

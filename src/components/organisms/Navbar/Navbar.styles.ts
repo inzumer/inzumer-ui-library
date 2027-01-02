@@ -1,4 +1,5 @@
 import { cn } from '@utils';
+import { scrollbarStyles } from '@styles/scrollbar';
 
 const navbarHoverStyles = [
   'hover:bg-[rgb(var(--color-primary-50))] hover:text-[rgb(var(--color-primary-800))]',
@@ -19,7 +20,7 @@ export interface NavbarListStyleProps {
 }
 
 export const navbarListStyles = ({ align = 'end' }: NavbarListStyleProps): string =>
-  cn('flex gap-1 overflow-x-auto whitespace-nowrap', ALIGNS[align]);
+  cn('flex gap-1 overflow-x-auto whitespace-nowrap', scrollbarStyles, ALIGNS[align]);
 
 export const navbarLinkStyles = [
   'inline-flex touch-target--height items-center rounded-control px-3 text-(--text-secondary)',
